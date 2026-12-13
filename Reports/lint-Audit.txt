@@ -1,0 +1,205 @@
+Axiom audit passed for 28 chapters and 3072 imported constants, including 2531 theorem entries. Union of axioms: [Quot.sound,
+ Classical.choice,
+ propext].
+OddZeta.Asym.seventh_unconditional :
+  (Asymptotics.IsEquivalent Filter.atTop (OddZeta.Kernel.gridPhase 4 0) fun n => 128 / 225 * Real.log 2 ^ 4 * ↑n) ∧
+    (∀ᶠ (n : ℕ) in Filter.atTop,
+        Int.fract ↑(OddZeta.Asym.phase n) + 1 / ↑n < OddZeta.Kernel.gridPhase 4 0 n - ↑(OddZeta.Asym.predicted n) ∧
+          OddZeta.Kernel.gridPhase 4 0 n - ↑(OddZeta.Asym.predicted n) < Int.fract ↑(OddZeta.Asym.phase n) + 2 / ↑n) ∧
+      (∀ (p : ℕ), Filter.Tendsto (fun N => ↑(OddZeta.Asym.successes p N) / ↑N) Filter.atTop (nhds 1)) ∧
+        (∀ᶠ (n : ℕ) in Filter.atTop,
+            OddZeta.Asym.Pass n →
+              0 < (-1) ^ n * (OddZeta.zetaReal 7 - OddZeta.Asym.corrected 4 n (OddZeta.Asym.predicted n)) ∧
+                (-1) ^ n * (OddZeta.zetaReal 7 - OddZeta.Asym.corrected 4 n (OddZeta.Asym.predicted n + 1)) < 0) ∧
+          ∀ p < 2,
+            ∃ᶠ (n : ℕ) in Filter.atTop,
+              n % 2 = p ∧
+                1 / (↑n * ↑(OddZeta.Kernel.gridSize n)) <
+                    (-1) ^ n * (OddZeta.zetaReal 7 - OddZeta.Asym.corrected 4 n (OddZeta.Asym.predicted n)) ∧
+                  (-1) ^ n * (OddZeta.zetaReal 7 - OddZeta.Asym.corrected 4 n (OddZeta.Asym.predicted n)) <
+                    14 / (↑n * ↑(OddZeta.Kernel.gridSize n))
+OddZeta.Asym.seventh_conditional (C : OddZeta.Curve.CoordinateSubspace) {ε : ℝ} (hε : 0 < ε) :
+  (∀ᶠ (n : ℕ) in Filter.atTop, ↑n ^ (-1 - ε) < OddZeta.distZ (OddZeta.Kernel.gridPhase 4 0 n)) ∧
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ∀ (D : ℕ),
+        D = 1 ∨ D = 2 →
+          ∀ (a : ℤ),
+            (∀ n ∈ OddZeta.Asym.block X D a, X ^ (-1 - ε) < OddZeta.distZ (OddZeta.Kernel.gridPhase 4 0 n)) ∧
+              ∃ n ∈ OddZeta.Asym.block X D a, OddZeta.distZ (OddZeta.Kernel.gridPhase 4 0 n) ≤ X ^ (-1 + ε)
+OddZeta.Asym.joint_distribution {ι : Type} [Fintype ι] [Nonempty ι] (C : OddZeta.Curve.CoordinateSubspace) {s : ι → ℕ}
+  (hi : Function.Injective s) (hs : ∀ (i : ι), 4 ≤ s i) {θ : ι → ℝ}
+  (hθ : ∀ (i : ι), ↑(θ i) ∈ OddZeta.Curve.curvePeriodField) (S : Finset Nat.Primes) :
+  OddZeta.Asym.Discrepancy S (OddZeta.Asym.gridFamily s) ∧
+    OddZeta.Asym.ProductLower S (OddZeta.Asym.gridFamily s) θ ∧
+      OddZeta.Asym.ProductMin S (OddZeta.Asym.gridFamily s) θ ∧ OddZeta.Asym.MaxMin S (OddZeta.Asym.gridFamily s) θ
+OddZeta.Curve.CoordinateSubspace.prescribed (hyp : OddZeta.Curve.CoordinateSubspace) (S : Finset Nat.Primes) {ξ : ℝ}
+  (hp : 0 < ξ) (hx : ↑ξ ∈ OddZeta.Curve.curvePeriodField) (hi : Irrational ξ) :
+  OddZeta.Curve.Prescribed S ξ ∧ OddZeta.Curve.Plane.Best S ξ
+OddZeta.Kernel.rectangle (k n : ℕ) {u : ℕ} (hu : 0 < u) :
+  OddZeta.Kernel.J k u n = ↑(OddZeta.Kernel.Z n) * (OddZeta.zetaReal (k + 3) - ↑(OddZeta.Kernel.R k u n))
+OddZeta.PrimeLogs.prime_rank {P : Type} [Fintype P] {p : P → Nat.Primes} (hp : Function.Injective p) :
+  Submodule.span ℚ_[2] (Set.range fun g i => OddZeta.PrimeLogs.dualEntry (p i) (OddZeta.PrimeLogs.delta g)⁻¹) = ⊤
+OddZeta.PrimeLogs.GeometricInput.joint_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.PrimeLogs.GeometricInput R) (test : R.DualTest) :
+  AlgebraicIndependent ↥OddZeta.AlgNumbers fun i => ↑(OddZeta.PrimeLogs.realValues i)
+OddZeta.PrimeLogs.GeometricInput.seventh_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.PrimeLogs.GeometricInput R) (test : R.DualTest) :
+  Transcendental ℚ (riemannZeta 7) ∧ Transcendental ℚ (OddZeta.zetaReal 7) ∧ Irrational (OddZeta.zetaReal 7)
+OddZeta.Kernel.joint_errors {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} (E : OddZeta.PrimeLogs.GeometricInput T)
+  (test : T.FixedLine) {P S : Type} {p : P → Nat.Primes} {s : S → OddZeta.Order} (hp : Function.Injective p)
+  (hs : Function.Injective s) (u n : S → ℕ) (hu : ∀ (i : S), 0 < u i) (replaceTwo : Bool) :
+  AlgebraicIndependent ↥OddZeta.AlgNumbers fun j =>
+    j.elim (↑Real.pi)
+      (Sum.elim (fun i => ↑(OddZeta.PrimeLogs.logValue replaceTwo (p i))) fun i =>
+        ↑(OddZeta.Kernel.J (↑(s i) - 3) (u i) (n i)))
+OddZeta.Kernel.Den.adjacent_rows {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (i j : ℤ),
+      (28 - 10 * Real.log 2 - ε) * ↑n ≤
+        Real.log
+          ↑((OddZeta.Kernel.R 4 n n + ↑i / ↑(OddZeta.Kernel.gridSize n)).den *
+              (OddZeta.Kernel.R 4 (n + 1) n + ↑j / ↑(OddZeta.Kernel.gridSize n)).den)
+OddZeta.Approx.density_one :
+  Filter.Tendsto
+      (fun N => ↑(OddZeta.Kernel.Den.bothCount (OddZeta.Kernel.Den.phase7 0) (OddZeta.Kernel.Den.phase7 1) N) / ↑N)
+      Filter.atTop (nhds 1) ∧
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          OddZeta.Kernel.Den.Safe (OddZeta.Kernel.Den.phase7 0) n →
+            OddZeta.Kernel.Den.Safe (OddZeta.Kernel.Den.phase7 1) n →
+              ∀ (i j : ℤ),
+                Real.exp ((OddZeta.Kernel.Den.primitiveRate - ε) * ↑n) ≤
+                  max (OddZeta.Kernel.Den.defect n 0 i) (OddZeta.Kernel.Den.defect n 1 j)
+OddZeta.Approx.every_correction (C : OddZeta.Curve.CoordinateSubspace) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (i j : ℤ),
+      Real.exp ((OddZeta.Kernel.Den.primitiveRate - ε) * ↑n) ≤
+        max (OddZeta.Kernel.Den.defect n 0 i) (OddZeta.Kernel.Den.defect n 1 j)
+OddZeta.Approx.shifted_product {ι : Type} [Fintype ι] (C : OddZeta.Curve.CoordinateSubspace) {k : ι → ℕ}
+  (hi : Function.Injective k) (hk : ∀ (i : ι), 0 < k i) {θ : ι → ℝ}
+  (hθ : ∀ (i : ι), ↑(θ i) ∈ OddZeta.Curve.curvePeriodField) (S : Finset Nat.Primes) (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ↑n ^ (-ε) / (↑n / ↑(OddZeta.Curve.sPart S n)) < ∏ i, OddZeta.distZ (OddZeta.Kernel.gridPhase (k i) 0 n - θ i)
+OddZeta.Approx.rounding (C : OddZeta.Curve.CoordinateSubspace) {k : ℕ} (hk : 0 < k) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ⌊OddZeta.Kernel.gridPhase k 0 n⌋ = ⌊OddZeta.Approx.predictor k n⌋ ∧
+      round (OddZeta.Kernel.gridPhase k 0 n) = round (OddZeta.Approx.predictor k n)
+OddZeta.Asym.selection_hits (C : OddZeta.Curve.CoordinateSubspace) {b : ℝ} (hb : 0 < b) (hb' : b < 1) :
+  (∀ (a : ℤ),
+      Asymptotics.IsEquivalent Filter.atTop (fun X => ↑(OddZeta.Asym.hitCount X b a)) fun X => X ^ (1 - b) / 2) ∧
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ∀ (a : ℤ),
+        ∀ n ∈ OddZeta.Asym.block X 2 a,
+          OddZeta.Asym.Hit X b n →
+            X ^ (-b) < OddZeta.Kernel.gridPhase 4 0 n - ↑(OddZeta.Asym.predicted n) ∧
+              OddZeta.Kernel.gridPhase 4 0 n - ↑(OddZeta.Asym.predicted n) < 2 * X ^ (-b)
+OddZeta.Curve.curve_formula {s : ℕ} (hs : 2 ≤ s) :
+  riemannZeta ↑s = (-1) ^ s / ((1 - 2 ^ (1 - ↑s)) * OddZeta.tau) * OddZeta.Curve.integral s ∧
+    riemannZeta ↑s ∈ OddZeta.Curve.curvePeriodField
+OddZeta.Curve.CoordinateSubspace.seven_from_irrational (hyp : OddZeta.Curve.CoordinateSubspace)
+  (hi : Irrational (OddZeta.zetaReal 7)) :
+  (OddZeta.Curve.reducedExponent (OddZeta.zetaReal 7) = 2 ∧
+      OddZeta.Curve.irrationalityExponent (OddZeta.zetaReal 7) = 2) ∧
+    (∀ (S : Finset Nat.Primes),
+        OddZeta.Curve.Prescribed S (OddZeta.zetaReal 7) ∧ OddZeta.Curve.Plane.Best S (OddZeta.zetaReal 7)) ∧
+      ∀ (n u : ℕ),
+        0 < u →
+          (OddZeta.Curve.reducedExponent (OddZeta.Kernel.J 4 u n) = 2 ∧
+              OddZeta.Curve.irrationalityExponent (OddZeta.Kernel.J 4 u n) = 2) ∧
+            ∀ (S : Finset Nat.Primes),
+              OddZeta.Curve.Prescribed S (OddZeta.Kernel.J 4 u n) ∧ OddZeta.Curve.Plane.Best S (OddZeta.Kernel.J 4 u n)
+OddZeta.Curve.CoordinateSubspace.seven_corollary {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (hyp : OddZeta.Curve.CoordinateSubspace) (E : OddZeta.PrimeLogs.GeometricInput T) (test : T.FixedLine) :
+  (OddZeta.Curve.reducedExponent (OddZeta.zetaReal 7) = 2 ∧
+      OddZeta.Curve.irrationalityExponent (OddZeta.zetaReal 7) = 2) ∧
+    (∀ (S : Finset Nat.Primes),
+        OddZeta.Curve.Prescribed S (OddZeta.zetaReal 7) ∧ OddZeta.Curve.Plane.Best S (OddZeta.zetaReal 7)) ∧
+      ∀ (n u : ℕ),
+        0 < u →
+          (OddZeta.Curve.reducedExponent (OddZeta.Kernel.J 4 u n) = 2 ∧
+              OddZeta.Curve.irrationalityExponent (OddZeta.Kernel.J 4 u n) = 2) ∧
+            ∀ (S : Finset Nat.Primes),
+              OddZeta.Curve.Prescribed S (OddZeta.Kernel.J 4 u n) ∧ OddZeta.Curve.Plane.Best S (OddZeta.Kernel.J 4 u n)
+OddZeta.Curve.CoordinateSubspace.mixed_corollary {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (C : OddZeta.Curve.CoordinateSubspace) (E : OddZeta.PrimeLogs.GeometricInput T) (test : T.FixedLine) :
+  OddZeta.Curve.Simultaneous ∧ OddZeta.Curve.MixedMinimum
+'OddZeta.fixed_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.finite_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.origin_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.arbitrary_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.arbitrary_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.certificate' depends on axioms: [propext, Quot.sound]
+'OddZeta.Kernel.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.R_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.quotient_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.two_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Forward.lapK_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Inverse.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Inverse.lapL_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.J_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.R_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.step_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.step_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.clearing_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.Moments.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Entropy.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Entropy.optimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Entropy.best_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.prime_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.prime_rank_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.RowTheory.dual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.GeometricInput.complex_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.GeometricInput.joint_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.GeometricInput.seventh_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Triangular.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.seven_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.seven_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.joint_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.LogTwo.transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.coefficients_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.diagonal_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.seventh_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.seventh_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.predictor_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.selection_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.unconditional_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.joint_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.full_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.smaller_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.grid_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.row_valuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.corrected_valuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.primorial_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.adjacent_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.phase_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.translated_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Approx.density_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.primitive_uncorrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Approx.every_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Approx.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Approx.shifted_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Approx.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.ridout_iff_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.RidoutStrip.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.IntegerSubspace.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.curve_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.zeta_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.loop_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.seven_from_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.seven_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.IntegerSubspace.seven_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.mixed_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.IntegerSubspace.mixed_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Approx.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.seven_of_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.GeometricInput.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.GeometricInput.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.joint_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.grid_best' depends on axioms: [propext, Classical.choice, Quot.sound]
