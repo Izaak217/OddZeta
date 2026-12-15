@@ -16,7 +16,7 @@ public import OddZeta.Minima
 public import OddZeta.LogTwo
 public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 
-/-! # OddZeta.JointEstimates · v0.2.0 -/
+/-! # OddZeta.JointEstimates · v0.3.1 -/
 
 @[expose] public section
 
@@ -414,7 +414,7 @@ theorem diagonal_expansion {s : ℕ} (hs : 4 ≤ s) :
     rho (s-3) ∈ Algebra.adjoin ℚ ({Real.log 2} : Set ℝ) :=
   ⟨phase_expansion (by omega),coefficients_log _⟩
 
-/-- The unconditional assertions of Theorem 1.1. The sequence phase takes
+/-- The unconditional assertions of Theorem 4.5(i). The sequence phase takes
 values in the rationals and predicted is its exact floor. -/
 theorem seventh_unconditional :
     (gridPhase 4 0 ~[atTop] (fun n : ℕ => (128/225:ℝ) * (Real.log 2)^4 * n)) ∧
@@ -432,7 +432,7 @@ theorem seventh_unconditional :
   rw [← kappa_seven]
   exact grid_equivalent (by decide)
 
-/-- The remaining assertions of Theorem 1.1 under (C), for every error loss.
+/-- The assertions of Theorem 4.5(ii) under (C), for every error loss.
 The minimum is witnessed by a row in the stated block. -/
 theorem seventh_conditional (C : CoordinateSubspace) {ε : ℝ} (hε : 0 < ε) :
     (∀ᶠ n : ℕ in atTop, (n:ℝ)^(-1-ε) < distZ (gridPhase 4 0 n)) ∧
@@ -480,7 +480,7 @@ theorem unconditional_distribution {s : ι → ℕ} (hi : Function.Injective s)
   grid_uniform (shifted_orders hi hs) (fun i => Nat.sub_pos_of_lt (hs i))
     LogTwo.transcendental hd r
 
-/-- Theorem 1.2 under (C), for real block endpoints. The four conclusions
+/-- Theorem 7.3 under (C), for real block endpoints. The four conclusions
 are discrepancy, pointwise product bound, product minimum and maximum-distance
 minimum. The estimates are uniform over the supported moduli. -/
 theorem joint_distribution [Nonempty ι] (C : CoordinateSubspace)

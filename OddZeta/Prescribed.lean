@@ -18,7 +18,7 @@ public import OddZeta.Subspace
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic.FunProp
 
-/-! # OddZeta.Prescribed · v0.2.0 -/
+/-! # OddZeta.Prescribed · v0.3.1 -/
 
 @[expose] public section
 
@@ -611,7 +611,7 @@ theorem CoordinateSubspace.seven_from_irrational (hyp : CoordinateSubspace)
   exact ⟨hyp.exponent (error_mem 4 n hu) hirr,
     fun S => hyp.prescribed S (J_pos 4 n hu) (error_mem 4 n hu) hirr⟩
 
-/-- Corollary 9.2 under precisely the coordinate version of (C)
+/-- Corollary 9.1 under precisely the coordinate version of (C)
 and the geometric and fixed-line inputs from the single-column argument. -/
 theorem CoordinateSubspace.seven_corollary (hyp : CoordinateSubspace)
     (E : GeometricInput T) (test : T.FixedLine) :

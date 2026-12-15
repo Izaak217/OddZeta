@@ -2,7 +2,7 @@ import OddZeta
 import Lean.Util.CollectAxioms
 import Lean.Elab.Command
 
-/-! # Audit of the OddZeta exports, v0.2.0
+/-! # Audit of the OddZeta exports, v0.3.1
 
 Load full proof bodies and check the constants of the project modules. Print the
 types of selected endpoints, so that geometric and arithmetic hypotheses
@@ -22,7 +22,7 @@ run_cmd do
       let some id := env.getModuleIdx? m | throwError "Cannot locate {m}"
       count := count + 1
       let names := env.header.moduleData[id]!.constNames
-      if names.isEmpty then throwError "Empty chapter {m}"
+      if names.isEmpty then throwError "Empty module {m}"
       for name in names do
         let some info := env.find? name | throwError "Cannot read {name}"
         if info.isUnsafe then throwError "Unsafe declaration {name}"
@@ -33,8 +33,8 @@ run_cmd do
           unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
             throwError "Unexpected axiom {ax} in {name}"
           used := used.insert ax
-  if count != 28 || thms == 0 then throwError "Only {count} chapters and {thms} theorems found"
-  logInfo m!"Axiom audit passed for {count} chapters and {total} imported constants, including {thms} theorem entries. Union of axioms: {used.toList}."
+  if count != 430 || thms == 0 then throwError "Only {count} modules and {thms} theorems found"
+  logInfo m!"Axiom audit passed for {count} modules and {total} imported constants, including {thms} theorem entries. Union of axioms: {used.toList}."
 
 /- Representative statements, including the hypotheses left as arguments. -/
 #check OddZeta.Asym.seventh_unconditional
@@ -137,3 +137,165 @@ run_cmd do
 #print axioms OddZeta.PrimeLogs.GeometricInput.seventh
 #print axioms OddZeta.Curve.CoordinateSubspace.joint_exponent
 #print axioms OddZeta.Asym.grid_best
+
+/- Supported congruences, exact S-parts and their minima on dyadic blocks. -/
+#check OddZeta.Approx.local_product_lower
+#print axioms OddZeta.Approx.local_product_lower
+#check OddZeta.Asym.scaled_dual
+#print axioms OddZeta.Asym.scaled_dual
+#check OddZeta.Asym.weighted_reciprocal_power
+#print axioms OddZeta.Asym.weighted_reciprocal_power
+#check OddZeta.Asym.scaled_discrepancy
+#print axioms OddZeta.Asym.scaled_discrepancy
+#check OddZeta.Asym.residue_discrepancy
+#print axioms OddZeta.Asym.residue_discrepancy
+#check OddZeta.Asym.exact_discrepancy
+#print axioms OddZeta.Asym.exact_discrepancy
+#check OddZeta.Asym.local_estimates
+#print axioms OddZeta.Asym.local_estimates
+#check OddZeta.Asym.grid_local_estimates
+#print axioms OddZeta.Asym.grid_local_estimates
+#check OddZeta.Asym.together_local_estimates
+#print axioms OddZeta.Asym.together_local_estimates
+#check OddZeta.Recovery.small_vector
+#print axioms OddZeta.Recovery.small_vector
+#check OddZeta.Recovery.unique_small_correction
+#print axioms OddZeta.Recovery.unique_small_correction
+#check OddZeta.BlockDigits.weighted
+#print axioms OddZeta.BlockDigits.weighted
+#check OddZeta.BlockDigits.two_digits
+#print axioms OddZeta.BlockDigits.two_digits
+#check OddZeta.RowInverse.Tails.support
+#print axioms OddZeta.RowInverse.Tails.support
+#check OddZeta.RowInverse.Tails.injective
+#print axioms OddZeta.RowInverse.Tails.injective
+#check OddZeta.RowInverse.Tails.decision
+#print axioms OddZeta.RowInverse.Tails.decision
+
+/- Integral extension, simultaneous selection, graph and search endpoints. -/
+#check OddZeta.IntegralExtension.separated
+#print axioms OddZeta.IntegralExtension.separated
+#check OddZeta.IntegralExtension.nontorsion
+#print axioms OddZeta.IntegralExtension.nontorsion
+#check OddZeta.IntegralExtension.Comparison.nonsplit
+#print axioms OddZeta.IntegralExtension.Comparison.nonsplit
+#check OddZeta.IntegralExtension.Comparison.zero_row
+#print axioms OddZeta.IntegralExtension.Comparison.zero_row
+#check OddZeta.IntegralExtension.Input.complex_dual
+#print axioms OddZeta.IntegralExtension.Input.complex_dual
+#check OddZeta.IntegralExtension.Input.joint_dual
+#print axioms OddZeta.IntegralExtension.Input.joint_dual
+#check OddZeta.IntegralExtension.Input.seventh_dual
+#print axioms OddZeta.IntegralExtension.Input.seventh_dual
+#check OddZeta.Asym.Ray.ray_phase
+#print axioms OddZeta.Asym.Ray.ray_phase
+#check OddZeta.Asym.Ray.rho_ne
+#print axioms OddZeta.Asym.Ray.rho_ne
+#check OddZeta.Asym.Ray.delay_degrees
+#print axioms OddZeta.Asym.Ray.delay_degrees
+#check OddZeta.Asym.Ray.delay_eval
+#print axioms OddZeta.Asym.Ray.delay_eval
+#check OddZeta.Asym.Ray.joint_slopes
+#print axioms OddZeta.Asym.Ray.joint_slopes
+#check OddZeta.Asym.Ray.uniform_fixed
+#print axioms OddZeta.Asym.Ray.uniform_fixed
+#check OddZeta.Asym.Ray.uniform_starts
+#print axioms OddZeta.Asym.Ray.uniform_starts
+#check OddZeta.SingleRow.two_carry
+#print axioms OddZeta.SingleRow.two_carry
+#check OddZeta.SingleRow.individual_rows_real
+#print axioms OddZeta.SingleRow.individual_rows_real
+#check OddZeta.SingleRow.single_cost_real
+#print axioms OddZeta.SingleRow.single_cost_real
+#check OddZeta.SingleRow.three_consecutive
+#print axioms OddZeta.SingleRow.three_consecutive
+#check OddZeta.SingleRow.cost_global_real
+#print axioms OddZeta.SingleRow.cost_global_real
+#check OddZeta.SingleRow.diagonal_mean_real
+#print axioms OddZeta.SingleRow.diagonal_mean_real
+#check OddZeta.SingleRow.diagonal_tail_real
+#print axioms OddZeta.SingleRow.diagonal_tail_real
+#check OddZeta.SingleRow.diagonal_local_real
+#print axioms OddZeta.SingleRow.diagonal_local_real
+#check OddZeta.SingleRow.moving_mean
+#print axioms OddZeta.SingleRow.moving_mean
+#check OddZeta.SingleRow.carry_simultaneous
+#print axioms OddZeta.SingleRow.carry_simultaneous
+#check OddZeta.SingleRow.fixed_mass
+#print axioms OddZeta.SingleRow.fixed_mass
+#check OddZeta.SingleRow.all_delays_real
+#print axioms OddZeta.SingleRow.all_delays_real
+#check OddZeta.GraphSieve.fixed_real
+#print axioms OddZeta.GraphSieve.fixed_real
+#check OddZeta.GraphSieve.phase_minima
+#print axioms OddZeta.GraphSieve.phase_minima
+#check OddZeta.GraphSieve.linear_minima
+#print axioms OddZeta.GraphSieve.linear_minima
+#check OddZeta.GraphSieve.Units.sieved
+#print axioms OddZeta.GraphSieve.Units.sieved
+#check OddZeta.GraphSieve.FiniteType.count
+#print axioms OddZeta.GraphSieve.FiniteType.count
+#check OddZeta.GraphSieve.TypedCount.relative
+#print axioms OddZeta.GraphSieve.TypedCount.relative
+#check OddZeta.GraphSieve.grid_typed_orders
+#print axioms OddZeta.GraphSieve.grid_typed_orders
+#check OddZeta.Asym.Primitive.count
+#print axioms OddZeta.Asym.Primitive.count
+#check OddZeta.Asym.Primitive.minima
+#print axioms OddZeta.Asym.Primitive.minima
+#check OddZeta.Asym.Primitive.for_periods
+#print axioms OddZeta.Asym.Primitive.for_periods
+#check OddZeta.Asym.Primitive.periods
+#print axioms OddZeta.Asym.Primitive.periods
+#check OddZeta.Asym.Ray.simultaneous
+#print axioms OddZeta.Asym.Ray.simultaneous
+#check OddZeta.Asym.Ray.simultaneous_fixed
+#print axioms OddZeta.Asym.Ray.simultaneous_fixed
+#check OddZeta.Asym.Ray.Executable.choose_eq
+#print axioms OddZeta.Asym.Ray.Executable.choose_eq
+#check OddZeta.Asym.Ray.Executable.fixed
+#print axioms OddZeta.Asym.Ray.Executable.fixed
+#check OddZeta.Asym.Ray.Executable.mixed
+#print axioms OddZeta.Asym.Ray.Executable.mixed
+#check OddZeta.Asym.Ray.cleared_real
+#print axioms OddZeta.Asym.Ray.cleared_real
+#check OddZeta.Search.horizontal_local
+#print axioms OddZeta.Search.horizontal_local
+#check OddZeta.Search.height_ranges
+#print axioms OddZeta.Search.height_ranges
+#check OddZeta.Search.clearing_short
+#print axioms OddZeta.Search.clearing_short
+#check OddZeta.Search.recovery_ratio
+#print axioms OddZeta.Search.recovery_ratio
+#check OddZeta.Search.Phase.approx_error
+#print axioms OddZeta.Search.Phase.approx_error
+#check OddZeta.Search.Phase.no_five
+#print axioms OddZeta.Search.Phase.no_five
+#check OddZeta.Search.Phase.unique
+#print axioms OddZeta.Search.Phase.unique
+#check OddZeta.Search.Phase.through_spec
+#print axioms OddZeta.Search.Phase.through_spec
+#check OddZeta.Search.Phase.through_card
+#print axioms OddZeta.Search.Phase.through_card
+#check OddZeta.Search.Phase.Bisect.dyadic_bits
+#print axioms OddZeta.Search.Phase.Bisect.dyadic_bits
+#check OddZeta.Search.Phase.range_cost
+#print axioms OddZeta.Search.Phase.range_cost
+#check OddZeta.Search.denominator_spec
+#print axioms OddZeta.Search.denominator_spec
+#check OddZeta.Search.denominator_spacing
+#print axioms OddZeta.Search.denominator_spacing
+#check OddZeta.Search.answers_complete
+#print axioms OddZeta.Search.answers_complete
+#check OddZeta.Search.bounded_list
+#print axioms OddZeta.Search.bounded_list
+#check OddZeta.Search.Split.batch_eq
+#print axioms OddZeta.Search.Split.batch_eq
+#check OddZeta.Search.Split.bounded_list
+#print axioms OddZeta.Search.Split.bounded_list
+#check OddZeta.Search.Split.cut_input_bound
+#print axioms OddZeta.Search.Split.cut_input_bound
+#check OddZeta.Search.Queries.clipped_dyadic
+#print axioms OddZeta.Search.Queries.clipped_dyadic
+#check OddZeta.Search.Work.total_bound
+#print axioms OddZeta.Search.Work.total_bound

@@ -1,0 +1,1136 @@
+OddZeta.Asym.Ray.simultaneous {ι : Type} [Fintype ι] [Nonempty ι] {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  {G : Finset (Option ι × Option ι)} {δ ε : ℝ} (C : OddZeta.Curve.CoordinateSubspace)
+  (E : OddZeta.IntegralExtension.Input T) (test : T.DualTest) {l : ι → OddZeta.Asym.Ray.Label}
+  (hl : Function.Injective l) (S : Finset Nat.Primes) (hG : ∀ e ∈ G, e.1 ≠ e.2) (hδ : 0 < δ) (hε : 0 < ε) :
+  OddZeta.Asym.Ray.RealInfima G S (fun n i => OddZeta.Asym.Ray.value (l i) n) δ ε ∧
+    OddZeta.Asym.Ray.RealSelected G S (fun n i => OddZeta.Asym.Ray.value (l i) n)
+        (fun n i => OddZeta.Asym.Ray.denominator (l i) n) (fun n i => OddZeta.Asym.Ray.heightCenter (l i) n)
+        (fun i => OddZeta.Asym.Ray.rate (l i)) δ ε ∧
+      OddZeta.Asym.Ray.weighted G S l δ ε
+
+OddZeta.Asym.Ray.RealInfima {ι : Type} [Fintype ι] [Nonempty ι] (G : Finset (Option ι × Option ι))
+  (S : Finset Nat.Primes) (y : ℕ → ι → ℕ → ℝ) (δ ε : ℝ) : Prop
+
+OddZeta.Asym.Ray.realCosts {ι : Type} (G : Finset (Option ι × Option ι)) (S : Finset Nat.Primes) (y : ℕ → ι → ℕ → ℝ)
+  (X : ℝ) (D : ℕ) (P : ι → ℕ) (F : (ι → ℝ) → ℝ) : Set ℝ
+
+OddZeta.Asym.Ray.Label : Type
+
+OddZeta.Asym.Ray.simultaneous_fixed {ι : Type} [Fintype ι] [Nonempty ι] {G : Finset (Option ι × Option ι)} {δ ε : ℝ}
+  (C : OddZeta.Curve.CoordinateSubspace) {A : ℕ} (hA : 0 < A) {k : ι → ℕ} (hk : ∀ (i : ι), 0 < k i)
+  (hi : Function.Injective k) (S : Finset Nat.Primes) (hG : ∀ e ∈ G, e.1 ≠ e.2) (hδ : 0 < δ) (hε : 0 < ε) :
+  OddZeta.Asym.Ray.RealInfima G S (fun n i => OddZeta.Witness.ray (k i) A n) δ ε ∧
+    OddZeta.Asym.Ray.RealSelected G S (fun n i => OddZeta.Witness.ray (k i) A n)
+        (fun n i => OddZeta.Asym.Ray.correctedDen (k i) A 0 n) (fun n i => OddZeta.SingleRow.center (k i + 3) (A + 1) n)
+        (fun i => OddZeta.Asym.Ray.gridRate (k i) (A + 1)) δ ε ∧
+      OddZeta.Asym.Ray.oneBase G S A k δ ε
+
+OddZeta.Asym.Ray.Executable.mixed {ι : Type} [Fintype ι] {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} [Nonempty ι]
+  {G : Finset (Option ι × Option ι)} {δ ε : ℝ} (C : OddZeta.Curve.CoordinateSubspace)
+  (E : OddZeta.IntegralExtension.Input T) (test : T.DualTest) {l : ι → OddZeta.Asym.Ray.Label}
+  (hl : Function.Injective l) (S : Finset Nat.Primes) (hG : ∀ e ∈ G, e.1 ≠ e.2) (hδ : 0 < δ) (hε : 0 < ε) :
+  OddZeta.Asym.Ray.Selected G S (fun n i => OddZeta.Asym.Ray.value (l i) n) (OddZeta.Asym.Ray.Executable.values l)
+    (fun n i => OddZeta.Asym.Ray.Executable.denominators (l i) n) (fun n i => OddZeta.Asym.Ray.heightCenter (l i) n)
+    (fun i => OddZeta.Asym.Ray.rate (l i)) δ ε
+
+OddZeta.Asym.Ray.Executable.choose {ι : Type} [Fintype ι] [Nonempty ι] (l : ι → OddZeta.Asym.Ray.Label)
+  (G : Finset (Option ι × Option ι)) (S : Finset Nat.Primes) (X D : ℕ) (P : ι → ℕ) : ℕ
+
+OddZeta.Asym.Ray.Executable.choose_eq {ι : Type} [Fintype ι] [Nonempty ι] (l : ι → OddZeta.Asym.Ray.Label)
+  (G : Finset (Option ι × Option ι)) (S : Finset Nat.Primes) (X D : ℕ) (P : ι → ℕ) :
+  OddZeta.Asym.Ray.Executable.choose l G S X D P =
+    OddZeta.Witness.select G S (OddZeta.Asym.Ray.trials l) (fun n i => OddZeta.Asym.Ray.denominator (l i) n)
+      (fun n i => OddZeta.Asym.Ray.heightCenter (l i) n) X D P
+
+OddZeta.Asym.Ray.Executable.values_eq {ι : Type} [Fintype ι] (l : ι → OddZeta.Asym.Ray.Label) :
+  OddZeta.Asym.Ray.Executable.values l = OddZeta.Asym.Ray.trials l
+
+OddZeta.Asym.Ray.Executable.gridTrial (k A P n : ℕ) : ℚ
+
+OddZeta.Asym.Ray.Executable.fixed {ι : Type} [Fintype ι] [Nonempty ι] {G : Finset (Option ι × Option ι)} {δ ε : ℝ}
+  (C : OddZeta.Curve.CoordinateSubspace) {A : ℕ} (hA : 0 < A) {k : ι → ℕ} (hk : ∀ (i : ι), 0 < k i)
+  (hi : Function.Injective k) (S : Finset Nat.Primes) (hG : ∀ e ∈ G, e.1 ≠ e.2) (hδ : 0 < δ) (hε : 0 < ε) :
+  OddZeta.Asym.Ray.Selected G S (fun n i => OddZeta.Witness.ray (k i) A n)
+    (fun n i => OddZeta.Asym.Ray.Executable.gridTrial (k i) A (A + 1) n)
+    (fun n i => OddZeta.Asym.Ray.Executable.gridDen (k i) A n) (fun n i => OddZeta.SingleRow.center (k i + 3) (A + 1) n)
+    (fun i => OddZeta.Asym.Ray.gridRate (k i) (A + 1)) δ ε
+
+OddZeta.Asym.Ray.Executable.opening (X : ℕ) : ℕ
+
+OddZeta.Asym.Ray.Executable.opening_eq (X : ℕ) : OddZeta.Asym.Ray.Executable.opening X = OddZeta.Asym.Ray.chosen X
+
+OddZeta.Asym.Ray.cleared_real {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} (C : OddZeta.Curve.CoordinateSubspace)
+  (E : OddZeta.IntegralExtension.Input T) (test : T.DualTest) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (X : ℝ) in Filter.atTop,
+    ∃ n b a,
+      X ≤ ↑n ∧
+        ↑n < 2 * X ∧
+          n.Coprime b.natAbs ∧
+            a ≠ 0 ∧
+              X ^ (-1 / 2 - ε) < |↑n * OddZeta.zetaReal 7 - ↑b| ∧
+                |↑n * OddZeta.zetaReal 7 - ↑b| ≤ X ^ (-1 / 2 + ε) ∧
+                  X ^ (-1 / 2 - ε) < |OddZeta.Kernel.gridPhase 4 0 n - ↑a| ∧
+                    |OddZeta.Kernel.gridPhase 4 0 n - ↑a| ≤ X ^ (-1 / 2 + ε) ∧
+                      |Real.log ↑(OddZeta.Asym.Ray.openingFraction n a).den / ↑n - (14 + 4 * Real.log 2)| < ε ∧
+                        |Real.log
+                                  (↑(OddZeta.Asym.Ray.openingFraction n a).den *
+                                    |OddZeta.zetaReal 7 - ↑(OddZeta.Asym.Ray.openingFraction n a)|) /
+                                ↑n -
+                              (14 - 6 * Real.log 2)| <
+                          ε
+
+OddZeta.fixed_quotient.{u_1} {R : Type u_1} [CommRing R] (b : ℕ → R) (k j : ℕ) (a : R) :
+  (OddZeta.kernel b k * (Polynomial.C a * Polynomial.X ^ j) /ₘ (Polynomial.X - Polynomial.C 1)).coeff k =
+    OddZeta.weight b k j * a
+
+OddZeta.finite_division.{u_1} {R : Type u_1} [CommRing R] (b a : ℕ → R) (k M : ℕ) :
+  have P := OddZeta.kernel b k * ∑ j ∈ Finset.range (M + 1), Polynomial.C (a j) * Polynomial.X ^ j;
+  ∑ j ∈ Finset.range (M + 1), OddZeta.weight b k j * a j = Polynomial.eval 1 P - ∑ i ∈ Finset.range (k + 1), P.coeff i
+
+OddZeta.Kernel.Den.origin_finite.{u_1} {K : Type u_1} [Field K] (b a : ℕ → K) (k M : ℕ) :
+  have P := OddZeta.kernel b k * ∑ j ∈ Finset.range (M + 1), Polynomial.C (a j) * Polynomial.X ^ j;
+  have D := Polynomial.eval 1 P;
+  ∑ j ∈ Finset.range (M + 1), OddZeta.weight b k j * a j =
+    (PowerSeries.coeff k) (↑P * (PowerSeries.X - 1)⁻¹) - (PowerSeries.coeff k) (PowerSeries.C D * (PowerSeries.X - 1)⁻¹)
+
+OddZeta.Kernel.Den.arbitrary_integral {d : ℕ} (hd : 0 < d) {P : Polynomial ℚ} {N : ℕ} (hN : P.natDegree < N) :
+  OddZeta.Kernel.integralI d P =
+    ↑(Polynomial.eval 1 P) * OddZeta.zetaReal (d + 1) -
+      ∑ i ∈ Finset.range N, ↑(P.coeff i) * ↑(OddZeta.Kernel.H (d + 1) i)
+
+OddZeta.Kernel.Den.arbitrary_quotient {d : ℕ} (hd : 0 < d) {P : Polynomial ℚ} {k : ℕ} (hk : P.natDegree ≤ k + 1) :
+  HasSum
+    (fun j =>
+      (OddZeta.kernel (fun i => ↑(P.coeff i)) k * (Polynomial.C (1 / (↑j + 1) ^ (d + 1)) * Polynomial.X ^ j) /ₘ
+            (Polynomial.X - Polynomial.C 1)).coeff
+        k)
+    (OddZeta.Kernel.integralI d P)
+
+OddZeta.Kernel.certificate {A : Type} [CommRing A] (n x : A) :
+  n ^ 5 * (2 * x + n) =
+    (-(4 * n - 2) * (2 * x + (n - 1)) + OddZeta.Kernel.cert n x) * (x + n) ^ 4 - OddZeta.Kernel.cert n (x + 1) * x ^ 4
+
+OddZeta.Kernel.telescope (n : ℕ) {u : ℕ} (hu : 0 < u) :
+  OddZeta.Kernel.G n u =
+    PowerSeries.C (4 * OddZeta.Kernel.Z n) * OddZeta.Kernel.pole u ^ 3 + OddZeta.Kernel.correction n u -
+      OddZeta.Kernel.correction n (u + 1)
+
+OddZeta.Kernel.endpoint (n h : ℕ) (hh : h < 4) :
+  Polynomial.eval 1 (OddZeta.Kernel.W n h) = if h = 2 then OddZeta.Kernel.Z n else 0
+
+OddZeta.Kernel.R_finite (k n : ℕ) {u : ℕ} (hu : 0 < u) :
+  OddZeta.Kernel.R k u n =
+    OddZeta.Kernel.H (k + 3) (u - 1) -
+      1 / OddZeta.Kernel.Z n *
+        ∑ i ∈ Finset.range n,
+          ∑ h ∈ Finset.range 4, OddZeta.Kernel.beta k h * OddZeta.Kernel.U n i h / ↑(u + i) ^ (k + h + 1)
+
+OddZeta.Kernel.quotient_actual (k : ℕ) {u : ℕ} (n : ℕ) (hu : 0 < u) :
+  HasSum
+    (fun j =>
+      (OddZeta.kernel (OddZeta.Kernel.inputReal k u n) (u + n - 2) *
+              (Polynomial.C (1 / (↑j + 1) ^ (k + 3)) * Polynomial.X ^ j) /ₘ
+            (Polynomial.X - Polynomial.C 1)).coeff
+        (u + n - 2))
+    (OddZeta.Kernel.J k u n)
+
+OddZeta.Kernel.rectangle (k n : ℕ) {u : ℕ} (hu : 0 < u) :
+  OddZeta.Kernel.J k u n = ↑(OddZeta.Kernel.Z n) * (OddZeta.zetaReal (k + 3) - ↑(OddZeta.Kernel.R k u n))
+
+OddZeta.Kernel.two_integrals (k n : ℕ) {u : ℕ} (hk : 0 < k) (hu : 0 < u) :
+  have value :=
+    (∫ (t : ℝ) in Set.Ioi 0, t ^ (k - 1) * Real.exp (-(↑u * t)) * OddZeta.Kernel.lapL n t / (1 - Real.exp (-t))) /
+      ↑(k + 2).factorial;
+  0 < OddZeta.Kernel.integralI (k + 2) (OddZeta.Kernel.input k u n) ∧
+    OddZeta.Kernel.integralI (k + 2) (OddZeta.Kernel.input k u n) = value ∧
+      value = ↑(OddZeta.Kernel.Z n) * (OddZeta.zetaReal (k + 3) - ↑(OddZeta.Kernel.R k u n))
+
+OddZeta.Kernel.Forward.lapK_simplex (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
+  OddZeta.Kernel.lapK n t = t ^ 3 * OddZeta.Kernel.Forward.simplex n t
+
+OddZeta.Kernel.Inverse.pointwise (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
+  3 * OddZeta.Kernel.lapK n t ≤ t * deriv (OddZeta.Kernel.lapK n) t ∧
+    t * deriv (OddZeta.Kernel.lapK n) t ≤ (4 * ↑n + 3) * OddZeta.Kernel.lapK n t
+
+OddZeta.Kernel.Inverse.lapL_pos (n : ℕ) {t : ℝ} (ht : 0 < t) : 0 < OddZeta.Kernel.lapL n t
+
+OddZeta.Kernel.Den.J_one : OddZeta.Kernel.J 4 1 1 = 5 / 4 - OddZeta.zetaReal 7
+
+OddZeta.Kernel.Den.R_two : OddZeta.Kernel.R 4 2 2 = 152423077 / 151165440
+
+OddZeta.Kernel.Den.step_start (k n : ℕ) {u : ℕ} (hu : 0 < u) :
+  OddZeta.Kernel.scale k * OddZeta.Kernel.Z n * (OddZeta.Kernel.R k (u + 1) n - OddZeta.Kernel.R k u n) =
+    (PowerSeries.coeff k) (OddZeta.Kernel.G n u)
+
+OddZeta.Kernel.Den.step_order (k u : ℕ) {q : ℕ} (hq : 0 < q) :
+  OddZeta.Kernel.scale k * ↑q * OddZeta.Kernel.Z q * (OddZeta.Kernel.R k u q - OddZeta.Kernel.R k u (q - 1)) =
+    -(PowerSeries.coeff k) (OddZeta.Kernel.Den.stepSeries u q)
+
+OddZeta.Kernel.Den.truncation (k u n : ℕ) :
+  OddZeta.Kernel.R k u n =
+    OddZeta.Kernel.H (k + 3) (u - 1) +
+      (PowerSeries.coeff k) (∑ j ∈ Finset.range n, OddZeta.Kernel.Den.accelerated u (j + 1)) / ↑((k + 2).choose 2)
+
+OddZeta.Kernel.Entropy.uniform (k : ℕ) {u r : ℕ} (hu : 0 < u) (hr : 0 < r) :
+  |Real.log |OddZeta.zetaReal (k + 3) - ↑(OddZeta.Kernel.R k u r)| +
+        ↑(u + r) * OddZeta.Kernel.Entropy.decay (OddZeta.Kernel.Entropy.fraction u r)| ≤
+    OddZeta.Kernel.Entropy.errorConstant k * Real.log ↑(u + r)
+
+OddZeta.Kernel.Entropy.optimal_iff (k : ℕ) {u r : ℕ → ℕ} (hp : ∀ᶠ (n : ℕ) in Filter.atTop, 0 < u n ∧ 0 < r n)
+  (hm : Filter.Tendsto (fun n => u n + r n) Filter.atTop Filter.atTop) :
+  Filter.Tendsto (fun n => OddZeta.Kernel.Entropy.observed k (u n) (r n)) Filter.atTop
+      (nhds OddZeta.Kernel.Entropy.optimum) ↔
+    Filter.Tendsto (fun n => ↑(r n) / ↑(u n)) Filter.atTop (nhds √2)
+
+OddZeta.Kernel.Entropy.best_limit (k : ℕ) {r : ℕ → ℕ}
+  (h : ∀ᶠ (M : ℕ) in Filter.atTop, OddZeta.Kernel.Entropy.Best k M (r M)) :
+  Filter.Tendsto (fun M => OddZeta.Kernel.Entropy.observed k (M - r M) (r M)) Filter.atTop
+      (nhds OddZeta.Kernel.Entropy.optimum) ∧
+    Filter.Tendsto (fun M => ↑(r M) / ↑(M - r M)) Filter.atTop (nhds √2)
+
+OddZeta.Kernel.Den.clears (k n : ℕ) {u : ℕ} (hu : 0 < u) :
+  have a := ↑(OddZeta.Kernel.Den.orderScale k * OddZeta.Kernel.Den.common k u n);
+  a * OddZeta.Kernel.Z n ∈ OddZeta.Kernel.Den.whole ∧
+    a * OddZeta.Kernel.Z n * OddZeta.Kernel.R k u n ∈ OddZeta.Kernel.Den.whole
+
+OddZeta.Kernel.Den.clearing_factor (k n : ℕ) {u : ℕ} (hu : 0 < u) :
+  ∃ x y,
+    ↑(2 * ((k + 1) * (k + 2)) * OddZeta.Kernel.Den.common k u n) * OddZeta.Kernel.J k u n =
+      ↑x + ↑y * OddZeta.zetaReal (k + 3)
+
+OddZeta.IntegralExtension.Comparison (s : OddZeta.Order) (b : OddZeta.Gamma → ℚ_[2]) : Type 1
+
+OddZeta.IntegralExtension.Input (R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]) : Type 1
+
+OddZeta.IntegralExtension.separated {B : Type} [AddCommGroup B] [Module.Finite ℤ B] {c : B}
+  (hc : c ∉ Submodule.torsion ℤ B) (h : ℕ) : ¬∀ (a : ℕ), 0 < a → ∃ y, 2 ^ h • c = 2 ^ a • y
+
+OddZeta.IntegralExtension.nontorsion {B A : Type} [AddCommGroup B] [AddCommGroup A] [Module ℚ A] {c : B}
+  (s : OddZeta.Order) (x : A) (transfer : B →+ A) (d : ℤ) (hd : d ≠ 0) (htr : transfer c = (2 * d) • x)
+  (split : x = 0 → ∃ y, riemannZeta ↑↑s + ↑y * OddZeta.tau ^ ↑s = 0) : c ∉ Submodule.torsion ℤ B
+
+OddZeta.IntegralExtension.Comparison.nonsplit {s : OddZeta.Order} {b : OddZeta.Gamma → ℚ_[2]}
+  (E : OddZeta.IntegralExtension.Comparison s b) : ¬∃ u, ∀ (g : OddZeta.Gamma), b g + u * OddZeta.tate g ^ ↑s = u
+
+OddZeta.IntegralExtension.Comparison.zero_row {s : OddZeta.Order} {b : OddZeta.Gamma → ℚ_[2]}
+  (E : OddZeta.IntegralExtension.Comparison s b) (q : Bool → ℚ_[2])
+  (hq : ∀ (g : OddZeta.Gamma), q false * b g + q true * OddZeta.tate g ^ ↑s = q true) : q = 0
+
+OddZeta.IntegralExtension.Input.rows {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.IntegralExtension.Input R) : OddZeta.PrimeLogs.GeometricInput R
+
+OddZeta.PrimeLogs.prime_rank {P : Type} [Fintype P] {p : P → Nat.Primes} (hp : Function.Injective p) :
+  Submodule.span ℚ_[2] (Set.range fun g i => OddZeta.PrimeLogs.dualEntry (p i) (OddZeta.PrimeLogs.delta g)⁻¹) = ⊤
+
+OddZeta.PrimeLogs.prime_rank_restricted {P : Type} [Fintype P] {p : P → Nat.Primes} (hp : Function.Injective p)
+  (H : Subgroup OddZeta.Gamma) (hH : H.index ≠ 0) (x : P → ℚ_[2]) : x ∈ (OddZeta.PrimeLogs.dualSystem.select p).trans H
+
+OddZeta.RowTheory.dual_iff {G K : Type} [Group G] [Field K] (R : OddZeta.RowTheory G K) : R.DualTest ↔ R.FixedLine
+
+OddZeta.Triangular.one_column {ι G K : Type} [Group G] [Field K] [CharZero K] (T : OddZeta.Triangular ι G K)
+  (ht : T.Regular) (R : OddZeta.RowTheory G K) (test : R.FixedLine) (i : ι) {z : ℂ}
+  (base : R.presented Bool (fun g => OddZeta.pairRow (T.b g i)) (OddZeta.pairRow z)) (Z r : ℚ) (hZ : Z ≠ 0) :
+  Transcendental ℚ (↑Z * (z - ↑r))
+
+OddZeta.IntegralExtension.Input.complex_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.IntegralExtension.Input R) (test : R.DualTest) :
+  AlgebraicIndependent (↥OddZeta.AlgNumbers) OddZeta.PrimeLogs.allValues
+
+OddZeta.IntegralExtension.Input.joint_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.IntegralExtension.Input R) (test : R.DualTest) :
+  AlgebraicIndependent ↥OddZeta.AlgNumbers fun i => ↑(OddZeta.PrimeLogs.realValues i)
+
+OddZeta.IntegralExtension.Input.seventh_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.IntegralExtension.Input R) (test : R.DualTest) :
+  Transcendental ℚ (riemannZeta 7) ∧ Transcendental ℚ (OddZeta.zetaReal 7) ∧ Irrational (OddZeta.zetaReal 7)
+
+OddZeta.PrimeLogs.GeometricInput.complex_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.PrimeLogs.GeometricInput R) (test : R.DualTest) :
+  AlgebraicIndependent (↥OddZeta.AlgNumbers) OddZeta.PrimeLogs.allValues
+
+OddZeta.PrimeLogs.GeometricInput.joint_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.PrimeLogs.GeometricInput R) (test : R.DualTest) :
+  AlgebraicIndependent ↥OddZeta.AlgNumbers fun i => ↑(OddZeta.PrimeLogs.realValues i)
+
+OddZeta.PrimeLogs.GeometricInput.seventh_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.PrimeLogs.GeometricInput R) (test : R.DualTest) :
+  Transcendental ℚ (riemannZeta 7) ∧ Transcendental ℚ (OddZeta.zetaReal 7) ∧ Irrational (OddZeta.zetaReal 7)
+
+OddZeta.PrimeLogs.GeometricInput.joint {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.PrimeLogs.GeometricInput R) (test : R.FixedLine) :
+  AlgebraicIndependent ↥OddZeta.AlgNumbers fun i => ↑(OddZeta.PrimeLogs.realValues i)
+
+OddZeta.PrimeLogs.GeometricInput.seventh {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.PrimeLogs.GeometricInput R) (test : R.FixedLine) :
+  Transcendental ℚ (riemannZeta 7) ∧ Transcendental ℚ (OddZeta.zetaReal 7) ∧ Irrational (OddZeta.zetaReal 7)
+
+OddZeta.Kernel.joint_errors {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} (E : OddZeta.PrimeLogs.GeometricInput T)
+  (test : T.FixedLine) {P S : Type} {p : P → Nat.Primes} {s : S → OddZeta.Order} (hp : Function.Injective p)
+  (hs : Function.Injective s) (u n : S → ℕ) (hu : ∀ (i : S), 0 < u i) (replaceTwo : Bool) :
+  AlgebraicIndependent ↥OddZeta.AlgNumbers fun j =>
+    j.elim (↑Real.pi)
+      (Sum.elim (fun i => ↑(OddZeta.PrimeLogs.logValue replaceTwo (p i))) fun i =>
+        ↑(OddZeta.Kernel.J (↑(s i) - 3) (u i) (n i)))
+
+OddZeta.Kernel.seven_errors {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} (E : OddZeta.PrimeLogs.GeometricInput T)
+  (test : T.FixedLine) (n : ℕ) {u : ℕ} (hu : 0 < u) : Transcendental ℚ (OddZeta.Kernel.J 4 u n)
+
+OddZeta.Asym.diagonal_expansion {s : ℕ} (hs : 4 ≤ s) :
+  (OddZeta.Asym.Err 2 fun n =>
+      OddZeta.Kernel.gridPhase (s - 3) 0 n -
+        (OddZeta.Asym.kappa (s - 3) * ↑n + OddZeta.Asym.lambda (s - 3) + OddZeta.Asym.rho (s - 3) / ↑n)) ∧
+    OddZeta.Asym.kappa (s - 3) ∈ ℚ[Real.log 2] ∧
+      OddZeta.Asym.lambda (s - 3) ∈ ℚ[Real.log 2] ∧ OddZeta.Asym.rho (s - 3) ∈ ℚ[Real.log 2]
+
+OddZeta.Asym.coefficients_log (k : ℕ) :
+  OddZeta.Asym.kappa k ∈ ℚ[Real.log 2] ∧ OddZeta.Asym.lambda k ∈ ℚ[Real.log 2] ∧ OddZeta.Asym.rho k ∈ ℚ[Real.log 2]
+
+OddZeta.LogTwo.transcendental : Transcendental ℚ (Real.log 2)
+
+OddZeta.Asym.unconditional_distribution {ι : Type} [Fintype ι] {s : ι → ℕ} (hi : Function.Injective s)
+  (hs : ∀ (i : ι), 4 ≤ s i) {d : ℕ} (hd : 0 < d) (r : ℕ) :
+  OddZeta.Asym.Uniform fun n => OddZeta.Asym.modOne (OddZeta.Asym.gridFamily s (d * n + r))
+
+OddZeta.Asym.Moments.uniform {w : ℕ → ℝ → ℝ} (M : OddZeta.Asym.Moments w) {ι : Type} [Fintype ι] {k : ι → ℕ}
+  (hk : Function.Injective k) (hp : ∀ (i : ι), 0 < k i) (ht : Transcendental ℚ (Real.log 2)) (u : ℕ → ι → ℝ)
+  (hu :
+    ∀ (i : ι) (n : ℕ),
+      0 < n →
+        ↑(k i + 2).factorial * u n i =
+          3 / 2 * ↑n * OddZeta.Asym.expect w n (OddZeta.Asym.g (k i)) -
+            OddZeta.Asym.expect w n (deriv (OddZeta.Asym.g (k i))))
+  {d : ℕ} (hd : 0 < d) (r : ℕ) : OddZeta.Asym.Uniform fun n => OddZeta.Asym.modOne (u (d * n + r))
+
+OddZeta.Asym.Ray.ray_phase {A k : ℕ} (hA : 0 < A) (hk : 0 < k) (L : ℝ) :
+  ∃ K b,
+    0 < K ∧
+      4 ≤ b ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ (e : ℕ),
+            ↑e ≤ L * Real.log ↑n →
+              |((↑A + 1) / ↑A) ^ (4 * e) * OddZeta.Witness.ray k A n e -
+                    (OddZeta.Asym.Ray.slope A k * ↑n + OddZeta.Asym.Ray.lambda A e k +
+                      OddZeta.Asym.Ray.rho A e k / ↑n)| ≤
+                K * (1 + ↑e) ^ b / ↑n ^ 2
+
+OddZeta.Asym.Ray.delay_degrees (A k : ℕ) :
+  (OddZeta.Asym.Ray.delayLambda A k).natDegree ≤ 2 ∧ (OddZeta.Asym.Ray.delayRho A k).natDegree ≤ 4
+
+OddZeta.Asym.Ray.delay_eval {A : ℕ} (hA : 0 < A) (e k : ℕ) :
+  (Polynomial.aeval (OddZeta.Asym.Ray.point A)) (Polynomial.eval (Polynomial.C ↑e) (OddZeta.Asym.Ray.delayLambda A k)) =
+      OddZeta.Asym.Ray.lambda A e k ∧
+    (Polynomial.aeval (OddZeta.Asym.Ray.point A)) (Polynomial.eval (Polynomial.C ↑e) (OddZeta.Asym.Ray.delayRho A k)) =
+      OddZeta.Asym.Ray.rho A e k
+
+OddZeta.Asym.Ray.rho_ne {A k : ℕ} (hA : 0 < A) (hk : 0 < k) (e : ℕ) : OddZeta.Asym.Ray.rho A e k ≠ 0
+
+OddZeta.Asym.Ray.actual {A k : ℕ} (hA : 0 < A) (hk : 0 < k) : OddZeta.FreeStarts.Ray (OddZeta.Witness.ray k A)
+
+OddZeta.Asym.Ray.slope_transcendental {A k : ℕ} (hA : 0 < A) (hk : 0 < k) :
+  Transcendental ℚ (OddZeta.Asym.Ray.slope A k)
+
+OddZeta.Asym.Ray.single_base {ι : Type} [Fintype ι] {k : ι → ℕ} {A : ℕ} (hA : 0 < A) (hk : ∀ (i : ι), 0 < k i)
+  (hi : Function.Injective k) : LinearIndependent ℚ fun j => j.elim 1 fun i => OddZeta.Asym.Ray.slope A (k i)
+
+OddZeta.Asym.Ray.joint_slopes {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} (E : OddZeta.PrimeLogs.GeometricInput T)
+  (test : T.FixedLine) {ι : Type} [Fintype ι] {l : ι → OddZeta.Asym.Ray.Label} (hl : Function.Injective l) :
+  LinearIndependent ℚ fun j => j.elim 1 fun i => OddZeta.Asym.Ray.leading (l i)
+
+OddZeta.Asym.seventh_unconditional :
+  (Asymptotics.IsEquivalent Filter.atTop (OddZeta.Kernel.gridPhase 4 0) fun n => 128 / 225 * Real.log 2 ^ 4 * ↑n) ∧
+    (∀ᶠ (n : ℕ) in Filter.atTop,
+        Int.fract ↑(OddZeta.Asym.phase n) + 1 / ↑n < OddZeta.Kernel.gridPhase 4 0 n - ↑(OddZeta.Asym.predicted n) ∧
+          OddZeta.Kernel.gridPhase 4 0 n - ↑(OddZeta.Asym.predicted n) < Int.fract ↑(OddZeta.Asym.phase n) + 2 / ↑n) ∧
+      (∀ (p : ℕ), Filter.Tendsto (fun N => ↑(OddZeta.Asym.successes p N) / ↑N) Filter.atTop (nhds 1)) ∧
+        (∀ᶠ (n : ℕ) in Filter.atTop,
+            OddZeta.Asym.Pass n →
+              0 < (-1) ^ n * (OddZeta.zetaReal 7 - OddZeta.Asym.corrected 4 n (OddZeta.Asym.predicted n)) ∧
+                (-1) ^ n * (OddZeta.zetaReal 7 - OddZeta.Asym.corrected 4 n (OddZeta.Asym.predicted n + 1)) < 0) ∧
+          ∀ p < 2,
+            ∃ᶠ (n : ℕ) in Filter.atTop,
+              n % 2 = p ∧
+                1 / (↑n * ↑(OddZeta.Kernel.gridSize n)) <
+                    (-1) ^ n * (OddZeta.zetaReal 7 - OddZeta.Asym.corrected 4 n (OddZeta.Asym.predicted n)) ∧
+                  (-1) ^ n * (OddZeta.zetaReal 7 - OddZeta.Asym.corrected 4 n (OddZeta.Asym.predicted n)) <
+                    14 / (↑n * ↑(OddZeta.Kernel.gridSize n))
+
+OddZeta.Asym.predictor_uniform {d : ℕ} (hd : 0 < d) (r : ℕ) :
+  OddZeta.Asym.Uniform fun n => OddZeta.Asym.modOne fun x => ↑(OddZeta.Asym.phase (d * n + r))
+
+OddZeta.Asym.grid_best (k : ℕ) {n : ℕ} (hn : 0 < n) :
+  IsLeast (Set.range fun z => |OddZeta.zetaReal (k + 3) - OddZeta.Asym.corrected k n z|)
+    (OddZeta.distZ (OddZeta.Kernel.gridPhase k 0 n) / ↑(OddZeta.Kernel.gridSize n))
+
+OddZeta.Asym.seventh_conditional (C : OddZeta.Curve.CoordinateSubspace) {ε : ℝ} (hε : 0 < ε) :
+  (∀ᶠ (n : ℕ) in Filter.atTop, ↑n ^ (-1 - ε) < OddZeta.distZ (OddZeta.Kernel.gridPhase 4 0 n)) ∧
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ∀ (D : ℕ),
+        D = 1 ∨ D = 2 →
+          ∀ (a : ℤ),
+            (∀ n ∈ OddZeta.Asym.block X D a, X ^ (-1 - ε) < OddZeta.distZ (OddZeta.Kernel.gridPhase 4 0 n)) ∧
+              ∃ n ∈ OddZeta.Asym.block X D a, OddZeta.distZ (OddZeta.Kernel.gridPhase 4 0 n) ≤ X ^ (-1 + ε)
+
+OddZeta.Kernel.Den.grid_valuation {n p : ℕ} [Fact (Nat.Prime p)] (h : 2 < p) (hs : 2 * n < p * p) (hd : ¬p ∣ n) :
+  padicValRat p ↑(OddZeta.Kernel.gridSize n) = if p ≤ 2 * (n % p) then 5 else 0
+
+OddZeta.Kernel.Den.primorial_divisibility {M n : ℕ} (hM : 0 < M) (hn : OddZeta.Kernel.Den.bound M * M ≤ n) (i j : ℤ) :
+  primorial (2 * n) ^ 14 ∣ OddZeta.Kernel.Den.productDen n i j * n.centralBinom ^ 5 * n ^ 14 * primorial (n / M) ^ 14
+
+OddZeta.Kernel.Den.adjacent_rows {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (i j : ℤ),
+      (28 - 10 * Real.log 2 - ε) * ↑n ≤
+        Real.log
+          ↑((OddZeta.Kernel.R 4 n n + ↑i / ↑(OddZeta.Kernel.gridSize n)).den *
+              (OddZeta.Kernel.R 4 (n + 1) n + ↑j / ↑(OddZeta.Kernel.gridSize n)).den)
+
+OddZeta.Approx.density_one :
+  Filter.Tendsto
+      (fun N => ↑(OddZeta.Kernel.Den.bothCount (OddZeta.Kernel.Den.phase7 0) (OddZeta.Kernel.Den.phase7 1) N) / ↑N)
+      Filter.atTop (nhds 1) ∧
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          OddZeta.Kernel.Den.Safe (OddZeta.Kernel.Den.phase7 0) n →
+            OddZeta.Kernel.Den.Safe (OddZeta.Kernel.Den.phase7 1) n →
+              ∀ (i j : ℤ),
+                Real.exp ((OddZeta.Kernel.Den.primitiveRate - ε) * ↑n) ≤
+                  max (OddZeta.Kernel.Den.defect n 0 i) (OddZeta.Kernel.Den.defect n 1 j)
+
+OddZeta.Kernel.Den.primitive_uncorrected {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    Real.exp ((OddZeta.Kernel.Den.primitiveRate - ε) * ↑n) ≤
+      max (OddZeta.Kernel.Den.defect n 0 0) (OddZeta.Kernel.Den.defect n 1 0)
+
+OddZeta.Approx.every_correction (C : OddZeta.Curve.CoordinateSubspace) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (i j : ℤ),
+      Real.exp ((OddZeta.Kernel.Den.primitiveRate - ε) * ↑n) ≤
+        max (OddZeta.Kernel.Den.defect n 0 i) (OddZeta.Kernel.Den.defect n 1 j)
+
+OddZeta.Kernel.Den.row_valuations {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (p : ℕ),
+      Nat.Prime p →
+        ε * ↑n < ↑p →
+          p ≤ 2 * n →
+            ¬p ∣ n →
+              (p ≤ 2 * (n % p) → padicValRat p (OddZeta.Kernel.R 4 (n + 1) n - OddZeta.Kernel.R 4 n n) = -9) ∧
+                (2 * (n % p) < p → ∀ e ≤ 1, padicValRat p (OddZeta.Kernel.R 4 (n + e) n) = -7)
+
+OddZeta.Kernel.Den.corrected_valuations {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (p : ℕ),
+      Nat.Prime p →
+        ε * ↑n < ↑p →
+          p ≤ 2 * n →
+            ¬p ∣ n →
+              (p ≤ 2 * (n % p) →
+                  ∀ (i j : ℤ),
+                    padicValRat p (OddZeta.Kernel.Den.point n 1 j - OddZeta.Kernel.Den.point n 0 i) = -9 ∧
+                      (p ^ 9 ∣ (OddZeta.Kernel.Den.point n 1 j).den ∨ p ^ 9 ∣ (OddZeta.Kernel.Den.point n 0 i).den)) ∧
+                (2 * (n % p) < p →
+                  ∀ e ≤ 1,
+                    ∀ (i : ℤ),
+                      padicValRat p (OddZeta.Kernel.Den.point n e i) = -7 ∧
+                        p ^ 7 ∣ (OddZeta.Kernel.Den.point n e i).den)
+
+OddZeta.Kernel.Den.full_window {p n : ℕ} [hp : Fact (Nat.Prime p)] {u : ℕ} (h : 7 < p) (hs : 2 * n < p * p)
+  (h₁ : p * (n / p) < u) (h₂ : u + n % p ≤ p * (n / p + 1)) :
+  OddZeta.Kernel.Den.Agree p (↑p ^ 7 * OddZeta.Kernel.R 4 u n) (OddZeta.Kernel.R 4 (n / p + 1) (n / p))
+
+OddZeta.Kernel.smaller_pos (m : ℕ) (hm : 0 < m) : 0 < OddZeta.Kernel.R 4 (m + 1) m
+
+OddZeta.Kernel.Den.phase_step {n : ℕ} (hn : 0 < n) :
+  OddZeta.Kernel.Den.phase7 0 n - OddZeta.Kernel.Den.phase7 1 n =
+    (3 / 2 * ↑n * OddZeta.Kernel.Den.raw 4 n - 4 * OddZeta.Kernel.Den.raw 3 n) / 720
+
+OddZeta.Kernel.Den.translated_expansion :
+  OddZeta.Asym.Err 2 fun n =>
+    OddZeta.Kernel.Den.phase7 1 n -
+      (OddZeta.Asym.kappa 4 / 16 * ↑n + OddZeta.Kernel.Den.translatedB + OddZeta.Kernel.Den.translatedC / ↑n)
+
+OddZeta.SingleRow.two_carry {p A n h e k : ℕ} [hp : Fact (Nat.Prime p)] (ha : OddZeta.SingleRow.Uncrossed p A n h e)
+  (hk : k + 2 < p) (hs : (A + 1) * (n + h) + e < p * p) (hc : p ≤ n % p + A * n % p) :
+  OddZeta.Kernel.Den.Agree p
+    (↑p ^ (k + 4 + n.centralBinom.factorization p) *
+      (OddZeta.SingleRow.row k A e (n + h) - OddZeta.SingleRow.row k A e n))
+    ((-1) ^ n * ↑p ^ (4 + n.centralBinom.factorization p) /
+          (OddZeta.Kernel.scale k * (↑(OddZeta.SingleRow.base n (A * n)) / 2)) *
+        OddZeta.SingleRow.seed k (A * n / p) (n / p + 1) *
+      OddZeta.SingleRow.short A n h e)
+
+OddZeta.SingleRow.fixed_mass {X H : ℝ} {A k e : ℕ} {I : Finset ℕ} {M : ℕ → Finset ℕ} (hA : 0 < A) (hx : 2 ≤ X)
+  (hX : 1 ≤ Real.log X) (hh : 0 < H) (hH : H ≤ X) (hi : I ⊆ OddZeta.SingleRow.realInterval X (2 * X))
+  (hd : ∀ n ∈ I, ∀ m ∈ I, n < m → ↑m - ↑n ≤ H) (hm : ∀ n ∈ I, M n ⊆ OddZeta.SingleRow.failed k A e n) :
+  have W := ∑ n ∈ I, OddZeta.SingleRow.mass (M n);
+  W ^ 2 ≤
+    Real.log 4 * 4 * ↑(A + 1) * X *
+      (W + ↑I.card ^ 2 * (OddZeta.SingleRow.overlapConstant A ↑e * OddZeta.SingleRow.entropy X H))
+
+OddZeta.SingleRow.individual_rows_real {k A : ℕ} {C : ℝ} (hk : 0 < k) (hA : 0 < A) (hC : 0 ≤ C) :
+  ∃ T,
+    0 < T ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ (e : ℕ),
+          ↑e ≤ C * Real.log X →
+            ∀ (Δ : ℝ),
+              0 < Δ →
+                Δ ≤ X →
+                  ↑(OddZeta.SingleRow.realBad (fun n => ⨆ a, OddZeta.SingleRow.deviation k A e n a) X Δ).card ≤
+                    T * (X / Δ) ^ 3 * (1 + Real.log (X / Δ))
+
+OddZeta.SingleRow.single_cost_real {k A : ℕ} (hk : 0 < k) (hA : 0 < A) (e : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  ∃ T,
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ∃ I,
+        ↑I.card ≤ T ∧
+          ∀ n ∈ OddZeta.SingleRow.realInterval X (2 * X),
+            n ∉ I →
+              (∀ (a : ℤ),
+                  |Real.log ↑(OddZeta.SingleRow.corrected k A e n a).den / ↑n - OddZeta.SingleRow.heightRate k A| < ε) ∧
+                0 < OddZeta.SingleRow.least k A e n ∧
+                  |Real.log (OddZeta.SingleRow.least k A e n) / ↑n - OddZeta.SingleRow.costRate k A| < ε
+
+OddZeta.SingleRow.cost_global_real {k : ℕ} (hk : 0 < k) (e : ℕ) (T : ℝ) :
+  ∃ V, ∀ (X : ℝ), 2 ≤ X → ↑{n ∈ Finset.Icc 1 ⌊X⌋₊ | OddZeta.SingleRow.least k 1 e n ≤ T}.card ≤ V * Real.log X
+
+OddZeta.SingleRow.three_consecutive {k : ℕ} (hk : 0 < k) (e : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∃ r, n ≤ r ∧ r ≤ n + 2 ∧ Real.exp ((OddZeta.SingleRow.tripleRate k - ε) * ↑n) ≤ OddZeta.SingleRow.least k 1 e r
+
+OddZeta.SingleRow.carry_residue {p k n N m ℓ a b : ℕ} [hp : Fact (Nat.Prime p)] (hk : k + 2 < p) (hb : b < p)
+  (ha : a < p) (hn : n = p * m + b) (hN : N = p * ℓ + a) (hc : p ≤ a + b) (hs : 2 * n < p * p) (hx : N + n < p * p) :
+  have c := n.centralBinom.factorization p;
+  have x := ↑p ^ (k + 4 + c) * OddZeta.Kernel.R k N n;
+  OddZeta.Kernel.Den.Agree p x x ∧
+    OddZeta.Kernel.Den.Agree p (OddZeta.Kernel.scale k * (OddZeta.Kernel.Z n / ↑p ^ c) * x)
+      (OddZeta.SingleRow.seed k ℓ (m + 1) * ↑(OddZeta.SingleRow.carrySum p b a) / ↑(OddZeta.SingleRow.digit ℓ m) ^ 4)
+
+OddZeta.SingleRow.carry_zero_iff {p k n N m ℓ a b : ℕ} [hp : Fact (Nat.Prime p)] (hk : k + 2 < p) (hb : b < p)
+  (ha : a < p) (hn : n = p * m + b) (hN : N = p * ℓ + a) (hc : p ≤ a + b) (hs : 2 * n < p * p) (hx : N + n < p * p)
+  (hg : OddZeta.Kernel.Den.Good p (OddZeta.SingleRow.seed k ℓ (m + 1))) :
+  OddZeta.Kernel.Den.Agree p (↑p ^ (k + 4 + n.centralBinom.factorization p) * OddZeta.Kernel.R k N n) 0 ↔
+    ↑(OddZeta.SingleRow.carrySum p b a) = 0
+
+OddZeta.SingleRow.carry_simultaneous (K : Finset ℕ) {η : ℝ} (hη : 0 < η) :
+  ∀ᶠ (M : ℕ) in Filter.atTop,
+    ∀ (n N : ℕ),
+      M = N + n →
+        ∀ (p : ℕ),
+          Nat.Prime p →
+            η * ↑M < ↑p →
+              p ≤ N % p + n % p →
+                ∀ k ∈ K,
+                  OddZeta.Kernel.Den.Good p (OddZeta.SingleRow.seed k (N / p) (n / p + 1)) ∧
+                    (OddZeta.Kernel.Den.Agree p (↑p ^ (k + 4 + n.centralBinom.factorization p) * OddZeta.Kernel.R k N n)
+                        0 ↔
+                      ↑(OddZeta.SingleRow.carrySum p (n % p) (N % p)) = 0)
+
+OddZeta.SingleRow.diagonal_mean_real {k : ℕ} (hk : 0 < k) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ e ≤ 1, ∑ n ∈ OddZeta.SingleRow.realInterval X (2 * X), OddZeta.SingleRow.diagDeviation k e n ≤ C * X ^ (5 / 3)
+
+OddZeta.SingleRow.diagonal_tail_real {k : ℕ} (hk : 0 < k) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ e ≤ 1,
+          ∀ (Δ : ℝ),
+            0 < Δ →
+              Δ ≤ X →
+                ↑(OddZeta.SingleRow.realBad (OddZeta.SingleRow.diagDeviation k e) X Δ).card ≤
+                  C * (X / Δ) ^ 3 * (1 + Real.log (X / Δ))
+
+OddZeta.SingleRow.diagonal_local_real {k : ℕ} (hk : 0 < k) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ e ≤ 1,
+          ∀ (a L : ℝ),
+            X ≤ a →
+              a + L ≤ 2 * X →
+                (X / Real.log X) ^ (1 / 3) ≤ L →
+                  have I := OddZeta.SingleRow.realInterval a (a + L);
+                  0 < I.card ∧
+                    (∑ n ∈ I, OddZeta.SingleRow.diagDeviation k e n) / ↑I.card ≤
+                        C * X ^ (2 / 3) * Real.log X ^ (1 / 3) ∧
+                      (∑ n ∈ I, OddZeta.SingleRow.diagDeviation k e n) / L ≤ C * X ^ (2 / 3) * Real.log X ^ (1 / 3)
+
+OddZeta.SingleRow.moving_mean {k : ℕ} (hk : 3 ≤ k) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        (∑ N ∈ Finset.Ico n (3 * n), OddZeta.SingleRow.movingDeviation k n N) / ↑n ≤ C * ↑n ^ (2 / 3)
+
+OddZeta.SingleRow.column_uniform {A : ℕ} (hA : 0 < A) (C : ℝ) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (j : ℕ) in Filter.atTop,
+    ∀ (e : ℕ),
+      ↑e ≤ C * Real.log ↑j →
+        |↑(OddZeta.SingleRow.column A j e j) / (↑j * (↑A / (↑A + 1)) ^ (4 * e)) - OddZeta.SingleRow.columnRate A| < ε
+
+OddZeta.SingleRow.all_delays_real {k A : ℕ} {C : ℝ} (hk : 0 < k) (hA : 0 < A) (hC : 0 ≤ C) :
+  ∃ K,
+    0 < K ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        (∀ (e : ℕ),
+            ↑e ≤ C * Real.log X →
+              ∃ I,
+                ↑I.card ≤ K * Real.log X ^ 4 ∧
+                  ∀ n ∈ OddZeta.SingleRow.realInterval X (2 * X),
+                    n ∉ I → ∀ (a : ℤ), OddZeta.SingleRow.inBand k A e (OddZeta.SingleRow.realBudget X) n a) ∧
+          ∃ I,
+            ↑I.card ≤ K * (C + 1) * Real.log X ^ 5 ∧
+              ∀ n ∈ OddZeta.SingleRow.realInterval X (2 * X),
+                n ∉ I →
+                  ∀ (e : ℕ),
+                    ↑e ≤ C * Real.log X → ∀ (a : ℤ), OddZeta.SingleRow.inBand k A e (OddZeta.SingleRow.realBudget X) n a
+
+OddZeta.Curve.IntegerSubspace.toCoordinate (hyp : OddZeta.Curve.IntegerSubspace) : OddZeta.Curve.CoordinateSubspace
+
+OddZeta.Curve.curve_formula {s : ℕ} (hs : 2 ≤ s) :
+  riemannZeta ↑s = (-1) ^ s / ((1 - 2 ^ (1 - ↑s)) * OddZeta.tau) * OddZeta.Curve.integral s ∧
+    riemannZeta ↑s ∈ OddZeta.Curve.curvePeriodField
+
+OddZeta.Curve.zeta_mem {s : ℕ} (hs : 1 < s) : ↑(OddZeta.zetaReal s) ∈ OddZeta.Curve.curvePeriodField
+
+OddZeta.Curve.loop_seven : riemannZeta 7 = -64 / (63 * OddZeta.tau) * OddZeta.Curve.integral 7
+
+OddZeta.Approx.quadratic {y : ℕ → ℝ} {α β γ : ℝ} (C : OddZeta.Curve.CoordinateSubspace)
+  (hy : OddZeta.Approx.Expansion y α β γ) (hα : Transcendental ℚ α) (ha : ↑α ∈ OddZeta.Curve.curvePeriodField)
+  (hb : ↑β ∈ OddZeta.Curve.curvePeriodField) (hc : ↑γ ∈ OddZeta.Curve.curvePeriodField) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ↑n ^ (-1 - ε) < OddZeta.distZ (y n)
+
+OddZeta.Approx.local_product_lower {ι : Type} [Fintype ι] (C : OddZeta.Curve.CoordinateSubspace) (y : ι → ℕ → ℝ)
+  {α β γ : ι → ℝ} (h : ∀ (i : ι), OddZeta.Approx.PhaseData (y i) (α i) (β i) (γ i))
+  (hi : LinearIndependent ℚ fun j => j.elim 1 α) (S : Finset Nat.Primes) (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    (∀ (i : ι), round (y i n) ≠ 0) ∧
+      ↑n ^ (-ε) * ↑(OddZeta.Curve.sPart S n) * ∏ i, ↑(OddZeta.Curve.sPart S (round (y i n)).natAbs) <
+        ↑n * ∏ i, OddZeta.distZ (y i n)
+
+OddZeta.Approx.product {ι : Type} [Fintype ι] (C : OddZeta.Curve.CoordinateSubspace) (y : ι → ℕ → ℝ) {α β γ : ι → ℝ}
+  (h : ∀ (i : ι), OddZeta.Approx.PhaseData (y i) (α i) (β i) (γ i)) (hi : LinearIndependent ℚ fun j => j.elim 1 α)
+  (S : Finset Nat.Primes) (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ↑n ^ (-ε) / (↑n / ↑(OddZeta.Curve.sPart S n)) < ∏ i, OddZeta.distZ (y i n)
+
+OddZeta.Approx.shifted_product {ι : Type} [Fintype ι] (C : OddZeta.Curve.CoordinateSubspace) {k : ι → ℕ}
+  (hi : Function.Injective k) (hk : ∀ (i : ι), 0 < k i) {θ : ι → ℝ}
+  (hθ : ∀ (i : ι), ↑(θ i) ∈ OddZeta.Curve.curvePeriodField) (S : Finset Nat.Primes) (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ↑n ^ (-ε) / (↑n / ↑(OddZeta.Curve.sPart S n)) < ∏ i, OddZeta.distZ (OddZeta.Kernel.gridPhase (k i) 0 n - θ i)
+
+OddZeta.Approx.rounding (C : OddZeta.Curve.CoordinateSubspace) {k : ℕ} (hk : 0 < k) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ⌊OddZeta.Kernel.gridPhase k 0 n⌋ = ⌊OddZeta.Approx.predictor k n⌋ ∧
+      round (OddZeta.Kernel.gridPhase k 0 n) = round (OddZeta.Approx.predictor k n)
+
+OddZeta.Asym.Ray.uniform_fixed {ι : Type} [Fintype ι] (C : OddZeta.Curve.CoordinateSubspace) {A : ℕ} (hA : 0 < A)
+  {k : ι → ℕ} (hk : ∀ (i : ι), 0 < k i) (hi : Function.Injective k) (S : Finset Nat.Primes) :
+  OddZeta.Witness.FreeProduct S fun n i => OddZeta.Witness.ray (k i) A n
+
+OddZeta.Asym.Ray.uniform_starts {ι : Type} [Fintype ι] {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} {ε : ℝ}
+  (C : OddZeta.Curve.CoordinateSubspace) (E : OddZeta.IntegralExtension.Input T) (test : T.DualTest)
+  {l : ι → OddZeta.Asym.Ray.Label} (hl : Function.Injective l) (S : Finset Nat.Primes) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (e : ι → ℕ) (a : ι → ℤ),
+      (∀ (i : ι), a i ≠ 0) →
+        ↑n ^ (-1 - ε) * ↑(OddZeta.Curve.sPart S n) * ∏ i, ↑(OddZeta.Curve.sPart S (a i).natAbs) <
+          ∏ i, |OddZeta.Asym.Ray.value (l i) n (e i) - ↑(a i)|
+
+OddZeta.Asym.scaled_discrepancy {ι : Type} [Fintype ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) {α b : ι → ℝ} (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hα : LinearIndependent ℚ fun i => i.elim 1 α) (u : ℕ → ι → ℝ)
+  (hu : ∀ (i : ι), OddZeta.Asym.Err 1 fun n => u n i - (α i * ↑n + b i)) : OddZeta.Asym.ScaledDiscrepancy S u
+
+OddZeta.Asym.residue_discrepancy {ι : Type} [Fintype ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) {α b : ι → ℝ} (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hα : LinearIndependent ℚ fun i => i.elim 1 α) (u : ℕ → ι → ℝ)
+  (hu : ∀ (i : ι), OddZeta.Asym.Err 1 fun n => u n i - (α i * ↑n + b i)) : OddZeta.Asym.ResidueDiscrepancy S u
+
+OddZeta.Asym.exact_discrepancy {ι : Type} [Fintype ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) {α b : ι → ℝ} (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hα : LinearIndependent ℚ fun i => i.elim 1 α) (u : ℕ → ι → ℝ)
+  (hu : ∀ (i : ι), OddZeta.Asym.Err 1 fun n => u n i - (α i * ↑n + b i)) : OddZeta.Asym.ExactDiscrepancy S u
+
+OddZeta.Asym.local_estimates {ι : Type} [Fintype ι] [Nonempty ι] (C : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) {α β γ : ι → ℝ} (u : ℕ → ι → ℝ)
+  (h : ∀ (i : ι), OddZeta.Approx.PhaseData (fun n => u n i) (α i) (β i) (γ i))
+  (hi : LinearIndependent ℚ fun j => j.elim 1 α) :
+  OddZeta.Asym.ResidueDiscrepancy S u ∧ OddZeta.Asym.ExactDiscrepancy S u ∧ OddZeta.Asym.LocalMinima S u
+
+OddZeta.Asym.grid_local_estimates {ι : Type} [Fintype ι] [Nonempty ι] (C : OddZeta.Curve.CoordinateSubspace) {s : ι → ℕ}
+  (hi : Function.Injective s) (hs : ∀ (i : ι), 4 ≤ s i) (S : Finset Nat.Primes) :
+  OddZeta.Asym.ResidueDiscrepancy S (OddZeta.Asym.gridFamily s) ∧
+    OddZeta.Asym.ExactDiscrepancy S (OddZeta.Asym.gridFamily s) ∧ OddZeta.Asym.LocalMinima S (OddZeta.Asym.gridFamily s)
+
+OddZeta.Asym.scaled_dual {ι : Type} [Fintype ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) {α : ι → ℝ} (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hα : LinearIndependent ℚ fun i => i.elim 1 α) {η : ℝ} (hη : 0 < η) :
+  ∃ c,
+    0 < c ∧
+      ∀ (X D : ℕ),
+        D ≤ X →
+          OddZeta.Curve.sPart S D = D →
+            ∀ (P : ι → ℕ),
+              (∀ (i : ι), P i ≤ X) →
+                (∀ (i : ι), OddZeta.Curve.sPart S (P i) = P i) →
+                  ∀ (h : ι → ℤ),
+                    h ≠ 0 →
+                      ‖h‖ ≤ ↑X →
+                        c * ↑X ^ (-η) ≤
+                          (∏ i, max ↑(P i) ‖h i‖) * OddZeta.distZ (↑D * OddZeta.Asym.freq h fun i => α i / ↑(P i))
+
+OddZeta.Asym.dual {ι : Type} [Fintype ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace) (S : Finset Nat.Primes)
+  {α : ι → ℝ} (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField) (hα : LinearIndependent ℚ fun i => i.elim 1 α)
+  {η : ℝ} (hη : 0 < η) :
+  ∃ c,
+    0 < c ∧
+      ∀ (D : ℕ),
+        OddZeta.Curve.sPart S D = D →
+          ∀ (h : ι → ℤ),
+            h ≠ 0 → c * (↑D * ‖h‖) ^ (-η) ≤ OddZeta.Asym.freqWeight h * OddZeta.distZ (↑D * OddZeta.Asym.freq h α)
+
+OddZeta.Asym.weighted_reciprocal_power (ι : Type) [Fintype ι] [DecidableEq ι] {ε c : ℝ} (hε : 0 < ε) (hc : 0 < c) :
+  ∃ C,
+    0 < C ∧
+      ∀ (N D : ℕ) (P : ι → ℕ) (α : ι → ℝ),
+        0 < N →
+          (∀ (i : ι), 1 ≤ P i) →
+            (∀ (i : ι), P i ≤ N) →
+              (∀ (h : ι → ℤ),
+                  h ≠ 0 →
+                    ‖h‖ ≤ 2 * ↑N →
+                      c * ↑N ^ (-(ε / 2)) ≤
+                        OddZeta.Asym.weightedMode P h * OddZeta.distZ (↑D * OddZeta.Asym.freq h α)) →
+                ∀ (G : Finset (ι → ℤ)),
+                  (∀ h ∈ G, h ≠ 0) →
+                    (∀ h ∈ G, ‖h‖ ≤ ↑N) →
+                      ∑ h ∈ G, (OddZeta.Asym.weightedMode P h * OddZeta.distZ (↑D * OddZeta.Asym.freq h α))⁻¹ ≤
+                        C * ↑N ^ ε
+
+OddZeta.Asym.discrepancy {ι : Type} [Fintype ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) {α b : ι → ℝ} (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hα : LinearIndependent ℚ fun i => i.elim 1 α) (u : ℕ → ι → ℝ)
+  (hu : ∀ (i : ι), OddZeta.Asym.Err 1 fun n => u n i - (α i * ↑n + b i)) : OddZeta.Asym.Discrepancy S u
+
+OddZeta.Asym.joint_distribution {ι : Type} [Fintype ι] [Nonempty ι] (C : OddZeta.Curve.CoordinateSubspace) {s : ι → ℕ}
+  (hi : Function.Injective s) (hs : ∀ (i : ι), 4 ≤ s i) {θ : ι → ℝ}
+  (hθ : ∀ (i : ι), ↑(θ i) ∈ OddZeta.Curve.curvePeriodField) (S : Finset Nat.Primes) :
+  OddZeta.Asym.Discrepancy S (OddZeta.Asym.gridFamily s) ∧
+    OddZeta.Asym.ProductLower S (OddZeta.Asym.gridFamily s) θ ∧
+      OddZeta.Asym.ProductMin S (OddZeta.Asym.gridFamily s) θ ∧ OddZeta.Asym.MaxMin S (OddZeta.Asym.gridFamily s) θ
+
+OddZeta.Asym.selection_hits (C : OddZeta.Curve.CoordinateSubspace) {b : ℝ} (hb : 0 < b) (hb' : b < 1) :
+  (∀ (a : ℤ),
+      Asymptotics.IsEquivalent Filter.atTop (fun X => ↑(OddZeta.Asym.hitCount X b a)) fun X => X ^ (1 - b) / 2) ∧
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ∀ (a : ℤ),
+        ∀ n ∈ OddZeta.Asym.block X 2 a,
+          OddZeta.Asym.Hit X b n →
+            X ^ (-b) < OddZeta.Kernel.gridPhase 4 0 n - ↑(OddZeta.Asym.predicted n) ∧
+              OddZeta.Kernel.gridPhase 4 0 n - ↑(OddZeta.Asym.predicted n) < 2 * X ^ (-b)
+
+OddZeta.Curve.CoordinateSubspace.prescribed (hyp : OddZeta.Curve.CoordinateSubspace) (S : Finset Nat.Primes) {ξ : ℝ}
+  (hp : 0 < ξ) (hx : ↑ξ ∈ OddZeta.Curve.curvePeriodField) (hi : Irrational ξ) :
+  OddZeta.Curve.Prescribed S ξ ∧ OddZeta.Curve.Plane.Best S ξ
+
+OddZeta.Curve.IntegerSubspace.prescribed (hyp : OddZeta.Curve.IntegerSubspace) (S : Finset Nat.Primes) {ξ : ℝ}
+  (hp : 0 < ξ) (hx : ↑ξ ∈ OddZeta.Curve.curvePeriodField) (hi : Irrational ξ) :
+  OddZeta.Curve.Prescribed S ξ ∧ OddZeta.Curve.Plane.Best S ξ
+
+OddZeta.Curve.RidoutStrip.prescribed {S : Finset Nat.Primes} {ξ : ℝ} (h : OddZeta.Curve.RidoutStrip S ξ) (hp : 0 < ξ) :
+  OddZeta.Curve.Prescribed S ξ ∧ OddZeta.Curve.Plane.Best S ξ
+
+OddZeta.Curve.ridout_iff_primitive (S : Finset Nat.Primes) (ξ : ℝ) :
+  OddZeta.Curve.RidoutStrip S ξ ↔
+    ∀ (η : ℝ),
+      0 < η →
+        ∃ c,
+          0 < c ∧
+            ∀ (p q : ℤ),
+              p ≠ 0 →
+                q ≠ 0 →
+                  p.natAbs.Coprime q.natAbs →
+                    |↑q * ξ - ↑p| ≤ 3 → c * ↑(OddZeta.Curve.sPart S (p * q).natAbs) * |↑q| ^ (-η) ≤ |↑q| * |↑q * ξ - ↑p|
+
+OddZeta.Asym.Primitive.count {ι : Type} [Fintype ι] {α : ι → ℝ} [Nonempty ι] (C : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hi : LinearIndependent ℚ fun j => j.elim 1 α) : OddZeta.Asym.Primitive.PrimitiveDiscrepancy S α
+
+OddZeta.Asym.Primitive.minima {ι : Type} [Fintype ι] [Nonempty ι] {α : ι → ℝ} (C : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) (hdim : 2 ≤ Fintype.card ι) (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hi : LinearIndependent ℚ fun j => j.elim 1 α) : OddZeta.Asym.Primitive.PrimitiveMinima S α
+
+OddZeta.GraphSieve.fixed_real {ι : Type} {α β : ι → ℝ} {u : ℕ → ι → ℝ} {G : Finset (Option ι × Option ι)} [Fintype ι]
+  [Nonempty ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace) (S : Finset Nat.Primes)
+  (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField) (hi : LinearIndependent ℚ fun j => j.elim 1 α)
+  (hu : ∀ (i : ι), OddZeta.Asym.Err 1 fun n => u n i - (α i * ↑n + β i)) (hG : ∀ e ∈ G, e.1 ≠ e.2) :
+  OddZeta.GraphSieve.RealCount G S u
+    (OddZeta.Asym.partDensity S ^ (Fintype.card ι + 1) * OddZeta.GraphSieve.graphFactor G S)
+
+OddZeta.GraphSieve.phase_minima {ι : Type} [Fintype ι] {α β γ : ι → ℝ} {u : ℕ → ι → ℝ}
+  {G : Finset (Option ι × Option ι)} [Nonempty ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) (h : ∀ (i : ι), OddZeta.Approx.PhaseData (fun n => u n i) (α i) (β i) (γ i))
+  (hi : LinearIndependent ℚ fun j => j.elim 1 α) (hG : ∀ e ∈ G, e.1 ≠ e.2) : OddZeta.GraphSieve.GraphMinima G S u
+
+OddZeta.GraphSieve.linear_minima {ι : Type} [Fintype ι] {α : ι → ℝ} {G : Finset (Option ι × Option ι)} [Nonempty ι]
+  [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace) (S : Finset Nat.Primes)
+  (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField) (hi : LinearIndependent ℚ fun j => j.elim 1 α)
+  (hG : ∀ e ∈ G, e.1 ≠ e.2) : OddZeta.GraphSieve.GraphMinima G S fun n i => α i * ↑n
+
+OddZeta.GraphSieve.TypedCount {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι] (G : Finset (Option ι × Option ι))
+  (u : ℕ → ι → ℝ) (a : ℝ) : Prop
+
+OddZeta.GraphSieve.FiniteType.count {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι] {α β : ι → ℝ} {u : ℕ → ι → ℝ}
+  {a : ℝ} {G : Finset (Option ι × Option ι)} (hf : OddZeta.GraphSieve.FiniteType α a) (ha : 1 ≤ a)
+  (hu : ∀ (i : ι), OddZeta.Asym.Err 1 fun n => u n i - (α i * ↑n + β i)) (hG : ∀ e ∈ G, e.1 ≠ e.2) :
+  OddZeta.GraphSieve.TypedCount G u a
+
+OddZeta.GraphSieve.Units.sieved {ι ξ : Type} [Fintype ι] [DecidableEq ι] [Fintype ξ] [DecidableEq ξ]
+  {G : Finset (ι × ι)} {T : Finset (ι → ℤ)} {S : Finset Nat.Primes} {A : ξ → ι → ℤ} {d : ι → ℕ} {L K : ℕ} {V a : ℝ}
+  (hG : ∀ e ∈ G, e.1 ≠ e.2) (he : 0 < a) (he' : a ≤ 1) (hL : 0 < L) (h : OddZeta.GraphSieve.LatticeBounds G T A d L K V)
+  (hd : ∀ (i : ι), OddZeta.Curve.sPart S (d i) = d i) (ha : ∀ (j : ξ) (i : ι), ↑(d i) ∣ A j i)
+  (ht : ∀ z ∈ T, ∀ (i : ι), ↑(d i) ∣ z i) (hc : ∀ e ∈ G, (d e.1).Coprime (d e.2)) :
+  |↑(OddZeta.GraphSieve.survivors G (OddZeta.GraphSieve.Units.restrict S d T)).card -
+          OddZeta.GraphSieve.graphFactor G S * OddZeta.Asym.partDensity S ^ Fintype.card ι * ↑T.card| *
+      ↑L ≤
+    (1 + 2 * OddZeta.GraphSieve.Units.cost (Fintype.card ι) (Fintype.card ξ) S) * V * ↑L ^ a *
+          (1 + 2 * ↑(OddZeta.GraphSieve.tailCost G.card (Fintype.card ξ) K) + OddZeta.GraphSieve.mass G a) *
+        Real.exp (OddZeta.GraphSieve.mass G a) +
+      OddZeta.GraphSieve.Units.cost (Fintype.card ι) (Fintype.card ξ) S * V
+
+OddZeta.GraphSieve.TypedCount.relative {a c γ σ : ℝ} {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι] {u : ℕ → ι → ℝ}
+  {G : Finset (Option ι × Option ι)} (hf : OddZeta.GraphSieve.TypedCount G u a) (ha : 1 ≤ a) {A η : ℝ} (hA : 0 ≤ A)
+  (hc : 0 < c) (hη : 0 < η) (hr : η < OddZeta.GraphSieve.typedGap a γ σ) :
+  ∃ K,
+    0 < K ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ {S : Finset Nat.Primes} {D : ℕ} {P : ι → ℕ} {h : ι → ℝ},
+          ↑(OddZeta.Curve.primeBase S) ≤ X ^ A →
+            OddZeta.Curve.sPart S D = D →
+              (∀ (i : ι), OddZeta.Curve.sPart S (P i) = P i) →
+                OddZeta.Witness.coprimeOn G D P →
+                  (∀ (i : ι), 0 < h i ∧ h i ≤ 1 / 2) →
+                    ↑(OddZeta.GraphSieve.commonModulus D P) ≤ X ^ γ →
+                      c * X ^ (-σ) ≤ OddZeta.GraphSieve.minimumWidth h →
+                        have ω :=
+                          OddZeta.GraphSieve.graphFactor G S * OddZeta.Asym.partDensity S ^ Fintype.card (Option ι);
+                        have V := OddZeta.GraphSieve.realVolume X D P h;
+                        0 < ω * V ∧ |↑(OddZeta.GraphSieve.realRows G S u X D P h).card / (ω * V) - 1| ≤ K * X ^ (-η)
+
+OddZeta.Asym.LogTwoMeasure : Prop
+
+OddZeta.GraphSieve.grid_typed_orders {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι]
+  (h : OddZeta.Asym.LogTwoMeasure) {s : ι → ℕ} (hs : Function.Injective s) (hp : ∀ (i : ι), 4 ≤ s i) :
+  ∃ a,
+    1 ≤ a ∧
+      ∀ (G : Finset (Option ι × Option ι)),
+        (∀ e ∈ G, e.1 ≠ e.2) → OddZeta.GraphSieve.TypedCount G (fun n i => OddZeta.Kernel.gridPhase (s i - 3) 0 n) a
+
+OddZeta.Asym.Ray.fixed_errors {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} (C : OddZeta.Curve.CoordinateSubspace)
+  (E : OddZeta.IntegralExtension.Input T) (test : T.DualTest) :
+  (OddZeta.Curve.reducedExponent (OddZeta.zetaReal 7) = 2 ∧
+      OddZeta.Curve.irrationalityExponent (OddZeta.zetaReal 7) = 2) ∧
+    (∀ (S : Finset Nat.Primes),
+        OddZeta.Curve.Prescribed S (OddZeta.zetaReal 7) ∧ OddZeta.Curve.Plane.Best S (OddZeta.zetaReal 7)) ∧
+      ∀ (n u : ℕ),
+        0 < u →
+          (OddZeta.Curve.reducedExponent (OddZeta.Kernel.J 4 u n) = 2 ∧
+              OddZeta.Curve.irrationalityExponent (OddZeta.Kernel.J 4 u n) = 2) ∧
+            ∀ (S : Finset Nat.Primes),
+              OddZeta.Curve.Prescribed S (OddZeta.Kernel.J 4 u n) ∧ OddZeta.Curve.Plane.Best S (OddZeta.Kernel.J 4 u n)
+
+OddZeta.Curve.CoordinateSubspace.seven_corollary {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (hyp : OddZeta.Curve.CoordinateSubspace) (E : OddZeta.PrimeLogs.GeometricInput T) (test : T.FixedLine) :
+  (OddZeta.Curve.reducedExponent (OddZeta.zetaReal 7) = 2 ∧
+      OddZeta.Curve.irrationalityExponent (OddZeta.zetaReal 7) = 2) ∧
+    (∀ (S : Finset Nat.Primes),
+        OddZeta.Curve.Prescribed S (OddZeta.zetaReal 7) ∧ OddZeta.Curve.Plane.Best S (OddZeta.zetaReal 7)) ∧
+      ∀ (n u : ℕ),
+        0 < u →
+          (OddZeta.Curve.reducedExponent (OddZeta.Kernel.J 4 u n) = 2 ∧
+              OddZeta.Curve.irrationalityExponent (OddZeta.Kernel.J 4 u n) = 2) ∧
+            ∀ (S : Finset Nat.Primes),
+              OddZeta.Curve.Prescribed S (OddZeta.Kernel.J 4 u n) ∧ OddZeta.Curve.Plane.Best S (OddZeta.Kernel.J 4 u n)
+
+OddZeta.Curve.IntegerSubspace.seven_corollary {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (hyp : OddZeta.Curve.IntegerSubspace) (E : OddZeta.PrimeLogs.GeometricInput T) (test : T.FixedLine) :
+  (OddZeta.Curve.reducedExponent (OddZeta.zetaReal 7) = 2 ∧
+      OddZeta.Curve.irrationalityExponent (OddZeta.zetaReal 7) = 2) ∧
+    (∀ (S : Finset Nat.Primes),
+        OddZeta.Curve.Prescribed S (OddZeta.zetaReal 7) ∧ OddZeta.Curve.Plane.Best S (OddZeta.zetaReal 7)) ∧
+      ∀ (n u : ℕ),
+        0 < u →
+          (OddZeta.Curve.reducedExponent (OddZeta.Kernel.J 4 u n) = 2 ∧
+              OddZeta.Curve.irrationalityExponent (OddZeta.Kernel.J 4 u n) = 2) ∧
+            ∀ (S : Finset Nat.Primes),
+              OddZeta.Curve.Prescribed S (OddZeta.Kernel.J 4 u n) ∧ OddZeta.Curve.Plane.Best S (OddZeta.Kernel.J 4 u n)
+
+OddZeta.Curve.CoordinateSubspace.seven_errors {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (hyp : OddZeta.Curve.CoordinateSubspace) (E : OddZeta.PrimeLogs.GeometricInput T) (test : T.FixedLine) (n : ℕ) {u : ℕ}
+  (hu : 0 < u) :
+  OddZeta.Curve.reducedExponent (OddZeta.Kernel.J 4 u n) = 2 ∧
+    OddZeta.Curve.irrationalityExponent (OddZeta.Kernel.J 4 u n) = 2
+
+OddZeta.Curve.CoordinateSubspace.seven_from_irrational (hyp : OddZeta.Curve.CoordinateSubspace)
+  (hi : Irrational (OddZeta.zetaReal 7)) :
+  (OddZeta.Curve.reducedExponent (OddZeta.zetaReal 7) = 2 ∧
+      OddZeta.Curve.irrationalityExponent (OddZeta.zetaReal 7) = 2) ∧
+    (∀ (S : Finset Nat.Primes),
+        OddZeta.Curve.Prescribed S (OddZeta.zetaReal 7) ∧ OddZeta.Curve.Plane.Best S (OddZeta.zetaReal 7)) ∧
+      ∀ (n u : ℕ),
+        0 < u →
+          (OddZeta.Curve.reducedExponent (OddZeta.Kernel.J 4 u n) = 2 ∧
+              OddZeta.Curve.irrationalityExponent (OddZeta.Kernel.J 4 u n) = 2) ∧
+            ∀ (S : Finset Nat.Primes),
+              OddZeta.Curve.Prescribed S (OddZeta.Kernel.J 4 u n) ∧ OddZeta.Curve.Plane.Best S (OddZeta.Kernel.J 4 u n)
+
+OddZeta.Curve.CoordinateSubspace.seven_of_irrational (hyp : OddZeta.Curve.CoordinateSubspace)
+  (hi : Irrational (OddZeta.zetaReal 7)) :
+  OddZeta.Curve.reducedExponent (OddZeta.zetaReal 7) = 2 ∧ OddZeta.Curve.irrationalityExponent (OddZeta.zetaReal 7) = 2
+
+OddZeta.Asym.Ray.seventh_estimates {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} (C : OddZeta.Curve.CoordinateSubspace)
+  (E : OddZeta.IntegralExtension.Input T) (test : T.DualTest) (S : Finset Nat.Primes) :
+  (OddZeta.Asym.Discrepancy S OddZeta.Approx.together ∧
+      (OddZeta.Asym.ProductMin S OddZeta.Approx.together fun x => 0) ∧
+        OddZeta.Asym.MaxMin S OddZeta.Approx.together fun x => 0) ∧
+    OddZeta.Asym.ResidueDiscrepancy S OddZeta.Approx.together ∧
+      OddZeta.Asym.ExactDiscrepancy S OddZeta.Approx.together ∧ OddZeta.Asym.LocalMinima S OddZeta.Approx.together
+
+OddZeta.Asym.together_local_estimates {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} (C : OddZeta.Curve.CoordinateSubspace)
+  (E : OddZeta.PrimeLogs.GeometricInput T) (test : T.FixedLine) (S : Finset Nat.Primes) :
+  OddZeta.Asym.ResidueDiscrepancy S OddZeta.Approx.together ∧
+    OddZeta.Asym.ExactDiscrepancy S OddZeta.Approx.together ∧ OddZeta.Asym.LocalMinima S OddZeta.Approx.together
+
+OddZeta.Curve.CoordinateSubspace.mixed_corollary {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (C : OddZeta.Curve.CoordinateSubspace) (E : OddZeta.PrimeLogs.GeometricInput T) (test : T.FixedLine) :
+  OddZeta.Curve.Simultaneous ∧ OddZeta.Curve.MixedMinimum
+
+OddZeta.Curve.IntegerSubspace.mixed_corollary {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (C : OddZeta.Curve.IntegerSubspace) (E : OddZeta.PrimeLogs.GeometricInput T) (test : T.FixedLine) :
+  OddZeta.Curve.Simultaneous ∧ OddZeta.Curve.MixedMinimum
+
+OddZeta.Asym.Primitive.periods {ι : Type} [Fintype ι] [Nonempty ι] {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (C : OddZeta.Curve.CoordinateSubspace) (E : OddZeta.IntegralExtension.Input T) (test : T.DualTest)
+  (S : Finset Nat.Primes) (hdim : 2 ≤ Fintype.card ι) {l : ι → Option (Nat.Primes ⊕ OddZeta.Order)}
+  (hl : Function.Injective l) :
+  (∀ (i : ι),
+      OddZeta.Curve.reducedExponent (OddZeta.PrimeLogs.realValues (l i)) = 2 ∧
+        OddZeta.Curve.irrationalityExponent (OddZeta.PrimeLogs.realValues (l i)) = 2) ∧
+    OddZeta.Asym.Primitive.FractionMinima S fun i => OddZeta.PrimeLogs.realValues (l i)
+
+OddZeta.Curve.CoordinateSubspace.joint_exponent {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (hyp : OddZeta.Curve.CoordinateSubspace) (E : OddZeta.PrimeLogs.GeometricInput T) (test : T.FixedLine)
+  (i : Option (Nat.Primes ⊕ OddZeta.Order)) :
+  OddZeta.Curve.reducedExponent (OddZeta.PrimeLogs.realValues i) = 2 ∧
+    OddZeta.Curve.irrationalityExponent (OddZeta.PrimeLogs.realValues i) = 2
+
+OddZeta.Asym.Primitive.for_periods {ι : Type} [Fintype ι] [Nonempty ι] (C : OddZeta.Curve.CoordinateSubspace)
+  (hi : AlgebraicIndependent ℚ OddZeta.PrimeLogs.realValues) (S : Finset Nat.Primes) (hdim : 2 ≤ Fintype.card ι)
+  {l : ι → Option (Nat.Primes ⊕ OddZeta.Order)} (hl : Function.Injective l) :
+  OddZeta.Asym.Primitive.FractionMinima S fun i => OddZeta.PrimeLogs.realValues (l i)
+
+OddZeta.Search.horizontal_local {η : ℝ} (hη : 0 < η) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (N : ℕ),
+      n ≤ N →
+        ∀ (p : ℕ),
+          Nat.Prime p →
+            η * ↑(N + n) < ↑p →
+              p ≤ N + n →
+                ¬p ∣ n * N →
+                  n % p + N % p < p →
+                    OddZeta.Kernel.Den.Agree p (↑p ^ 7 * OddZeta.Search.R7 n N)
+                        (OddZeta.Search.R7 (n / p) (N / p + 1)) ∧
+                      OddZeta.Kernel.Den.Good p (OddZeta.Search.R7 (n / p) (N / p + 1)) ∧
+                        (OddZeta.Search.R7 n N).den.factorization p = 7 ∧
+                          (OddZeta.Search.qmin n N).factorization p = 7 ∧
+                            (∀ (a : ℤ), (OddZeta.Search.q n N a).factorization p = 7) ∧
+                              (OddZeta.Search.Q n).factorization p = 5 * if p ≤ 2 * (n % p) then 1 else 0
+
+OddZeta.Search.height_ranges :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (N : ℕ),
+      n ≤ N →
+        N < 3 * n →
+          have y := Real.log (↑(OddZeta.Search.H n N) / √↑(OddZeta.Search.U n N)) / ↑n;
+          (2 * N ≤ 3 * n → 0.28 < y) ∧ (3 * n ≤ 2 * N → N ≤ 2 * n → 0.31 < y) ∧ (2 * n ≤ N → 0.70 < y)
+
+OddZeta.Search.clearing_short {b : OddZeta.Search.Box} {X n N : ℕ} (hb : b.Valid) (hi : b.Inside n N) (hx : n < 2 * X)
+  (hu : N < 3 * n) (hs : b.span + 1 ≤ X) :
+  Real.log ↑b.clearing ≤ 1057 * (↑b.span + 1) * (1 + Real.log (↑X / (↑b.span + 1)))
+
+OddZeta.Search.recovery_ratio :
+  ∃ δ,
+    0 < δ ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (N : ℕ),
+          n ≤ N →
+            N < 3 * n →
+              ↑(OddZeta.Search.qmin n N) ≤ OddZeta.Search.limit n N →
+                ∀ (b : OddZeta.Search.Box),
+                  b.Valid →
+                    b.Inside n N →
+                      ↑b.span ≤ δ * ↑n →
+                        2 * √(↑(OddZeta.Search.modulus b.primes) * ↑b.height) <
+                          ↑(OddZeta.Search.modulus b.primes) / ↑(OddZeta.Search.K0 n N)
+
+OddZeta.Search.Phase.approx_error (B : ℕ) :
+  OddZeta.Asym.Ray.WindowErr 1 B 4 fun n e => OddZeta.Search.Phase.actual n e - ↑(OddZeta.Search.Phase.approx n e)
+
+OddZeta.Search.Phase.cover :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (N : ℕ),
+      n ≤ N →
+        ∀ (a : ℤ),
+          OddZeta.Search.cost n N a ≤ Real.exp (↑n / 4) →
+            N < 3 * n ∧
+              a ∈ OddZeta.Search.candidatesAt n N ∧
+                (↑(OddZeta.Search.qmin n N) ≤ OddZeta.Search.limit n N ∨ OddZeta.Search.Phase.Pass n (N - n))
+
+OddZeta.Search.Phase.no_five (h : OddZeta.Asym.LogTwoMeasure) :
+  ∀ᶠ (M : ℕ) in Filter.atTop,
+    ∀ᶠ (Z : ℝ) in Filter.atTop,
+      ∀ {b c d : ℝ} {n m : Fin 5 → ℤ},
+        OddZeta.Search.Phase.Sizes Z (Z ^ M) (OddZeta.Asym.Ray.slope 1 4) c d →
+          (∀ (i : Fin 5), OddZeta.Search.Phase.Close Z (Z ^ M) (OddZeta.Asym.Ray.slope 1 4) b c d ↑(n i) ↑(m i)) →
+            ¬Function.Injective n
+
+OddZeta.Search.Phase.unique (h : OddZeta.Asym.LogTwoMeasure) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (e j : ℕ), OddZeta.Search.Phase.Pass n e → OddZeta.Search.Phase.Pass n j → e = j
+
+OddZeta.Search.Phase.through_card (h : OddZeta.Asym.LogTwoMeasure) :
+  ∃ C, 0 < C ∧ ∀ (Y : ℕ), 2 ≤ Y → ↑(OddZeta.Search.Phase.through Y).card ≤ C * Real.log ↑Y
+
+OddZeta.Search.Phase.through_spec {Y n e : ℕ} :
+  (n, e) ∈ OddZeta.Search.Phase.through Y ↔ 2 ≤ n ∧ n ≤ Y ∧ OddZeta.Search.Phase.Pass n e
+
+OddZeta.Search.Phase.Bisect.dyadic_bits :
+  ∃ C,
+    ∀ (d e : ℕ),
+      e ≤ d + 1 →
+        OddZeta.Search.Phase.Bisect.ArithmeticBounds (OddZeta.Search.Phase.signal (d + 1) e) (2 ^ d) (C * (d + 2))
+
+OddZeta.Search.Phase.range_cost :
+  ∃ K b L,
+    ∀ (Y : ℕ),
+      ∑ j ∈ Finset.range (OddZeta.Search.E Y), OddZeta.Search.Phase.work j ≤
+        OddZeta.Search.E Y * (L + OddZeta.Search.Phase.allowance K b (OddZeta.Search.E Y))
+
+OddZeta.Recovery.small_vector {A H Q : ℤ} {R : ℚ} {v : ℝ} {a m : ℤ} (hc : IsCoprime A H) (hp : 0 < H) (hq : 0 < Q)
+  (hR : ↑Q * R = ↑A / ↑H) (hm : |v - ↑m| ≤ 3 / 4) (ha : a ≠ m)
+  (hcost : ↑(R + ↑a / ↑Q).den * |v - ↑a| / ↑Q ≤ ↑H / (8 * √↑Q)) :
+  ∃ t, 0 < t ∧ Q ∣ (A + m * H) * t + H * (t * (a - m)) ∧ |↑t| ≤ √↑Q / 2 ∧ |↑(t * (a - m))| ≤ √↑Q / 2
+
+OddZeta.Recovery.unique_small_correction {A H Q : ℤ} {R : ℚ} {v : ℝ} {a a' m : ℤ} (hc : IsCoprime A H) (hp : 0 < H)
+  (hq : 0 < Q) (hR : ↑Q * R = ↑A / ↑H) (hm : |v - ↑m| ≤ 3 / 4) (ha : a ≠ m) (ha' : a' ≠ m)
+  (hcost : ↑(R + ↑a / ↑Q).den * |v - ↑a| / ↑Q ≤ ↑H / (8 * √↑Q))
+  (hcost' : ↑(R + ↑a' / ↑Q).den * |v - ↑a'| / ↑Q ≤ ↑H / (8 * √↑Q)) : a = a'
+
+OddZeta.BlockDigits.weighted {G M H b r u v : ℤ} (hG : G ∣ M) (hr : G ∣ r - b) (hv : M ∣ u * r - v) (hb : b ^ 2 ≤ H ^ 2)
+  (hH : 0 < H) (hu : u ^ 2 * H ≤ M) (hw : v ^ 2 ≤ M * H) (hgap : 4 * M * H < G ^ 2) : u * b = v
+
+OddZeta.BlockDigits.two_digits {S : Finset ℤ} {M H b c r s u v t z m : ℤ} {A B C : ℤ → ℤ}
+  (hc : (↑S).Pairwise fun p q => IsCoprime p q) (hp : ∀ p ∈ S, p ≠ 0) (hB : ∀ p ∈ S, IsCoprime p (B p))
+  (hC : ∀ p ∈ S, IsCoprime p (C p)) (hG : ∏ p ∈ S, p ∣ M) (hgap : 4 * M * H < (∏ p ∈ S, p) ^ 2) (hH : 0 < H)
+  (hb : b ^ 2 ≤ H ^ 2) (hc' : c ^ 2 ≤ H ^ 2) (hsignal : ∀ p ∈ S, p ^ 2 ∣ A p + B p * b + p * C p * c)
+  (hfirst : ∀ p ∈ S, p ∣ A p + B p * r) (hline : M ∣ u * r - v) (hu : u ^ 2 * H ≤ M) (hv : v ^ 2 ≤ M * H) (hu0 : u ≠ 0)
+  (hm : u * m = v) (hsecond : ∀ p ∈ S, p ^ 2 ∣ A p + B p * m + p * C p * s) (hline' : M ∣ t * s - z)
+  (ht : t ^ 2 * H ≤ M) (hz : z ^ 2 ≤ M * H) : m = b ∧ t * c = z
+
+OddZeta.RowInverse.Tails.support (T : OddZeta.RowInverse.Tails) {n k : ℕ} (hnk : n < k) (j t : ℕ) :
+  T.C n j - T.g n j * T.A n j < T.C k t - T.g n j * T.A k t
+
+OddZeta.RowInverse.Tails.injective (T : OddZeta.RowInverse.Tails) :
+  Function.Injective fun p => (T.A p.1 p.2, T.C p.1 p.2)
+
+OddZeta.RowInverse.Tails.decision (T : OddZeta.RowInverse.Tails) {n k j t : ℕ} (ha : T.A n (j + 1) ≤ T.A k t)
+  (hb : T.A k t ≤ T.A n j) :
+  have d := T.C k t - T.C n j - T.g n j * (T.A k t - T.A n j);
+  (n < k → 0 < d) ∧ (k < n → d < 0) ∧ (k = n → d = 0)
+
+OddZeta.Search.denominator_spec :
+  ∀ᶠ (X : ℕ) in Filter.atTop,
+    ∀ (n N : ℕ),
+      (n, N) ∈ OddZeta.Search.denominatorList X ↔
+        X ≤ n ∧ n < 2 * X ∧ n ≤ N ∧ N < 3 * n ∧ ↑(OddZeta.Search.qmin n N) ≤ OddZeta.Search.limit n N
+
+OddZeta.Search.denominator_spacing :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (Y : ℕ) (X : ℝ),
+        0 < X →
+          ∀ (n N m M : ℕ),
+            (n, N) ∈ OddZeta.Search.allDen Y →
+              (m, M) ∈ OddZeta.Search.allDen Y →
+                X ≤ ↑n → ↑n < 2 * X → X ≤ ↑m → ↑m < 2 * X → (n, N) ≠ (m, M) → δ * X < ↑(n.dist m) + ↑(N.dist M)
+
+OddZeta.Search.answers_complete :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (Y : ℕ),
+      n ≤ Y →
+        ∀ (N : ℕ),
+          n ≤ N → ∀ (a : ℤ), OddZeta.Search.cost n N a ≤ Real.exp (↑n / 4) → (N, a) ∈ OddZeta.Search.answers Y n
+
+OddZeta.Search.Split.batch_eq (Y : ℕ) : OddZeta.Search.Split.batch Y = OddZeta.Search.batch Y
+
+OddZeta.Search.Split.answers_complete :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (Y : ℕ),
+      n ≤ Y →
+        ∀ (N : ℕ),
+          n ≤ N → ∀ (a : ℤ), OddZeta.Search.cost n N a ≤ Real.exp (↑n / 4) → (N, a) ∈ OddZeta.Search.Split.answers Y n
+
+OddZeta.Search.bounded_list (h : OddZeta.Asym.LogTwoMeasure) :
+  (∃ K,
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (Y : ℕ),
+          n ≤ Y →
+            (OddZeta.Search.answers Y n).card ≤ K ∧
+              (∀ (N : ℕ) (a : ℤ),
+                  n ≤ N → OddZeta.Search.cost n N a ≤ Real.exp (↑n / 4) → (N, a) ∈ OddZeta.Search.answers Y n) ∧
+                (∀ (N : ℕ) (a : ℤ), (N, a) ∈ OddZeta.Search.answers Y n → n ≤ N ∧ N < 3 * n) ∧
+                  ∀ (N : ℕ), {z ∈ OddZeta.Search.answers Y n | z.1 = N}.card ≤ 2) ∧
+    (∃ C, 0 < C ∧ ∀ (Y : ℕ), 2 ≤ Y → ↑(OddZeta.Search.batch Y).card ≤ C * Real.log ↑Y) ∧
+      ∃ δ,
+        0 < δ ∧
+          ∀ (Y : ℕ) (X : ℝ),
+            0 < X →
+              ∀ (n N m M : ℕ),
+                (n, N) ∈ OddZeta.Search.allDen Y →
+                  (m, M) ∈ OddZeta.Search.allDen Y →
+                    X ≤ ↑n → ↑n < 2 * X → X ≤ ↑m → ↑m < 2 * X → (n, N) ≠ (m, M) → δ * X < ↑(n.dist m) + ↑(N.dist M)
+
+OddZeta.Search.Split.bounded_list (h : OddZeta.Asym.LogTwoMeasure) :
+  (∃ K,
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (Y : ℕ),
+          n ≤ Y →
+            (OddZeta.Search.Split.answers Y n).card ≤ K ∧
+              (∀ (N : ℕ) (a : ℤ),
+                  n ≤ N → OddZeta.Search.cost n N a ≤ Real.exp (↑n / 4) → (N, a) ∈ OddZeta.Search.Split.answers Y n) ∧
+                (∀ (N : ℕ) (a : ℤ), (N, a) ∈ OddZeta.Search.Split.answers Y n → n ≤ N ∧ N < 3 * n) ∧
+                  ∀ (N : ℕ), {z ∈ OddZeta.Search.Split.answers Y n | z.1 = N}.card ≤ 2) ∧
+    (∃ C, 0 < C ∧ ∀ (Y : ℕ), 2 ≤ Y → ↑(OddZeta.Search.Split.batch Y).card ≤ C * Real.log ↑Y) ∧
+      ∃ δ,
+        0 < δ ∧
+          ∀ (Y : ℕ) (X : ℝ),
+            0 < X →
+              ∀ (n N m M : ℕ),
+                (n, N) ∈ OddZeta.Search.Split.allDen Y →
+                  (m, M) ∈ OddZeta.Search.Split.allDen Y →
+                    X ≤ ↑n → ↑n < 2 * X → X ≤ ↑m → ↑m < 2 * X → (n, N) ≠ (m, M) → δ * X < ↑(n.dist m) + ↑(N.dist M)
+
+OddZeta.Search.Split.cut_input_bound {X : ℕ} (hx : 0 < X) {z : ℕ × ℕ} (hz : z ∈ OddZeta.Search.retained X) :
+  have b := OddZeta.Search.cut X z;
+  OddZeta.Search.Split.cornerBits (OddZeta.Search.Split.evaluate b.left b.lo) + OddZeta.Search.Width.tileData X b ≤
+    OddZeta.Search.Work.rowWidth 15 X
+
+OddZeta.Search.Queries.clipped_dyadic {d : ℕ} (hd : 0 < d) : (OddZeta.Search.Queries.clipped (2 ^ d)).2 ≤ 460 * d ^ 6
+
+OddZeta.Search.Work.total_bound {A r : ℕ} (c : OddZeta.Search.Work.Rates A r) (k : ℕ) {Y : ℕ} (hy : 0 < Y) :
+  OddZeta.Search.Work.total c k Y ≤
+    962 * OddZeta.Search.Work.factor A r (k + 13) * Y * (OddZeta.Search.E Y + 1) ^ (r + 8)

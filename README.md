@@ -1,72 +1,45 @@
-# OddZeta 0.2.0
+# OddZeta 0.3.1
 
-Companion to Jiaming Zhang, *A Conditional Proof of the Transcendence of Odd Zeta Values and Rational Approximations by Polynomial Division*, v9.
+Lean 4 companion to Jiaming Zhang's *An Alternative Proof of the Transcendence of Odd Zeta Values and Rational Approximations by Polynomial Division*, second version, 15 December 2026.
 
-Codex developed and checked this Lean 4 formalization. It covers selected results. The algebraic independence and approximation theorems retain the inputs listed below.
+[Theorem index](PaperIndex.md) · [Printed statements](Reports/index-statements.txt) · [Examples](Reports/Examples.md) · [Imports](OddZeta.lean) · [Audit](Audit.lean) · [Verification report](Reports/build.md)
 
-## Reproduction
+## What is formalized
 
-Use Lean 4.36.0 and [Mathlib at fc4f59e577fe](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). The exact revision is pinned in `lakefile.toml`. In a checkout with the required dependencies available, run
+The two main entry points are [the simultaneous approximation theorem](OddZeta/RaysMain.lean#L110) and [the alternative proof of joint algebraic independence](OddZeta/IntegralRows.lean). They expose the mathematical inputs on which they depend. The approximation theorem bounds two infima over all delays. A common zero-delay row achieves the two asymptotic orders and the specified denominator growth. The theorem makes no claim that two exact minimizers coincide.
+
+The local formalization also includes the fourth-root calculation, denominator estimates, local counts and graph sieve, and the guarantees for the candidate search. It does not check every argument in the paper line by line. In particular, the geometric construction of the input data, the proofs of the external theorems, and the complete bit complexity analysis are outside the package. The [index](PaperIndex.md) points to the precise conclusions, hypotheses and intermediate definitions. Codex developed and checked the formalization.
+
+## Mathematical premises
+
+* **(G)** supplies [a row theory](OddZeta/BettiRows.lean), the split and relative realizations, the odd extension classes with the [integral comparison](OddZeta/IntegralRows.lean), and the fixed-line criterion. The dual and direct versions of that criterion are equivalent. A finitely generated integral group and maps detecting reduction modulo every positive power of two are part of the supplied data. [The separation argument](OddZeta/IntegralExtension.lean) and the transfer identity imply nonsplitting. The vanishing of equivariant rows is then proved. The map `IntegralExtension.Input.rows` feeds this conclusion into the older `PrimeLogs.GeometricInput` interface. The rank of the logarithmic block, including the prime $2$, is proved without (G).
+* **(C)** denotes the subspace input for the [curve period field](OddZeta/CurvePeriods.lean). The application uses `Curve.CoordinateSubspace`. The [implication](OddZeta/Subspace.lean#L84) from `Curve.IntegerSubspace` specializes the finite-place forms. Neither statement is established here. On a single polynomial base the main approximation estimate uses (C) alone. In the mixed setting the independence of the slopes uses (G) as well.
+* **(W)** is the [fixed-degree estimate at the logarithm of two](OddZeta/RaysMeasure.lean#L30) cited from Waldschmidt in the paper. It supplies a finite-type bound for the original grids and controls the phase candidates in Appendix A. The separate theorem [on transcendence of the logarithm of two](OddZeta/LogTwo.lean) requires none of these premises.
+
+These letters describe external mathematical data. They are parameters of the statements where they are needed. An axiom report cannot establish their existence. No OpenAI proof library is imported. In particular the upstream result on the joint family is not a premise of the calculation in §3.
+
+## Reproducing the checks
+
+The [toolchain](lean-toolchain) fixes Lean 4.36.0. The [Lake configuration](lakefile.toml) fixes [Mathlib revision fc4f59e577fe](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With Lean and Lake available, run the following commands in the directory containing this file.
 
 ```sh
+lake update
+lake exe cache get
 lake build OddZeta
-lake env lean -DwarningAsError=true Audit.lean
+lake env lean -j1 -DElab.async=false -DwarningAsError=true Audit.lean
 ```
 
-For a new checkout, resolve the pinned dependencies first with `lake update` and fetch the matching Mathlib cache with `lake exe cache get`. A low-memory machine may need to limit parallelism or compile the modules sequentially. The local verification used the Lean executable directly with the pinned Mathlib and its dependencies on `LEAN_PATH`. The initial directory contained no OddZeta build products. Compile the modules in the import order in `OddZeta.lean`, followed by that file and `Audit.lean`. The flags and environment versions are in [the build report](Reports/build.txt).
+The first two commands require access to the dependencies unless they are already cached. Each of the 430 imported modules runs `#lint+ docBlameThm`. The separate audit reads full declaration bodies, rejects unsafe declarations and new project axioms, and rejects logical dependencies outside `propext`, `Classical.choice` and `Quot.sound`. The declaration count includes compiler-generated entries. See [the build record](Reports/build.md) for the local build method with a pre-existing pinned Mathlib installation, [the module ledger](Reports/modules.tsv) for hashes and lint summaries, and [the audit output](Reports/lint-Audit.txt) for printed statements.
 
-Each chapter ends with `#lint+ docBlameThm`. [Audit.lean](Audit.lean) enumerates the constants imported from all 28 project chapters, rejects project axioms and unsafe declarations, and rejects axiom dependencies other than `propext`, `Classical.choice` and `Quot.sound`. It also displays selected theorem types and individual axiom lists. See [the audit output](Reports/lint-Audit.txt). The allowed logical axioms do not discharge mathematical hypotheses appearing as parameters.
+## Executable functions
 
-## Reading the hypotheses
+* [`OddZeta.Asym.Ray.Executable.choose`](OddZeta/RaysExecutable.lean#L87) selects an index on an integer block using the rational trials. The general theorem allows real block endpoints. Its asymptotic threshold is not computed by this function.
+* [`OddZeta.Search.Split.batch`](OddZeta/SearchMatrixBatch.lean) returns a finite set of triples for a terminal order. At sufficiently large orders the set includes all solutions of the cost inequality in Appendix A. The output is a list of candidates. The logarithmic total-size estimate invokes (W). See [the reference version](OddZeta/SearchTheorem.lean) for the denominator separation property.
+* [The cost calculation](OddZeta/SearchCost.lean) sums explicit charges under assumptions on the price of arithmetic operations. It provides no benchmark for Lean's evaluator.
 
-* **(G)** in Appendix A is a shorthand for the coordinate inputs to Section 3. A [RowTheory](OddZeta/BettiRows.lean) specifies admissible pairs of arithmetic and comparison rows and their closure under symmetric powers and tensor products. Its fixed-line test is a proposition. In [Realizations](OddZeta/Realizations.lean), `PrimeLogs.GeometricInput` supplies admissibility of the split, relative and odd rows, the representation law for the odd extensions and the two Hom-space inclusions. The equivalence of the two action conventions is `RowTheory.dual_iff`.
-* The formalization constructs the dyadic Kummer coordinates on the chosen positive roots. The rank computation, including the prime 2 and restriction to finite-index subgroups, needs no period conjecture. The paper supplies the passage from the geometry and (F) to the row data and the test. This includes the geometric identification of the relative-pair action, comparison on diagrams, and the fullness assertion for morphisms to the trivial object. There is no formal derivation here of the cited geometric theorems or of (F). In particular the derivation of nonsplitting uses the supplied filtered and full inclusions.
-* **(C)** is `Curve.CoordinateSubspace` in [Subspace](OddZeta/Subspace.lean). The real and finite-place forms, sup norm and exceptional rational subspaces are specified there. `Curve.IntegerSubspace.toCoordinate` derives this hypothesis from the stronger external statement, itself a parameter. The local definitions of the field and of that stronger statement follow [the source cited in the article](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean). No OpenAI proof library is imported.
-* The input for the count of reduced fractions can be weakened to a strip estimate, as in `Curve.RidoutStrip.prescribed`. The classical Ridout theorem for algebraic targets is cited in the text. The reduction from primitive pairs is proved as `Curve.ridout_iff_primitive`.
-* `LogTwo.transcendental` provides the logarithm input from the polynomial approximation lemma in Mathlib and a Galois-invariant finite sum. Neither (G) nor (C) is used. The statements labeled unconditional in Theorem 1.1 have neither input.
+### Evaluation of rational data
 
-## Conventions
-
-The common prefix is `OddZeta.`. The coefficient index is `k = s − 3`. In the integral of an arbitrary polynomial the index is `d = s − 1`. In the principal-part arrays an index starting at zero denotes a pole of order one greater. `Kernel.J k u n` and `Kernel.R k u n` have starting index `u` and order parameter `n`. The phase is `Kernel.gridPhase k 0 n`. `Asym.gridFamily` takes the actual orders. A minimum with a factor of the form X raised to o(1) is expressed by bounds for every positive loss, including an attaining witness for the upper estimate.
-
-## Guide to the verified results
-
-| Result | Declaration | Additional inputs |
-| --- | --- | --- |
-| Thm. 1.1, first part | [`Asym.seventh_unconditional`](OddZeta/JointEstimates.lean) | None |
-| Thm. 1.1, second part | [`Asym.seventh_conditional`](OddZeta/JointEstimates.lean) | (C) |
-| Thm. 1.2 | [`Asym.joint_distribution`](OddZeta/JointEstimates.lean) | (C) |
-| Thm. 1.3 | [`Curve.CoordinateSubspace.prescribed`](OddZeta/Prescribed.lean) | (C) |
-| Prop. 2.2 | [`Kernel.two_integrals`](OddZeta/Integrals.lean) | None |
-| Prop. 2.4, (2.10) | [`Kernel.Den.step_start`](OddZeta/Arithmetic.lean) | None |
-| Prop. 2.4, (2.11) | [`Kernel.Den.step_order`](OddZeta/Arithmetic.lean) | None |
-| Prop. 2.5, error | [`Kernel.Entropy.uniform`](OddZeta/CoefficientBounds.lean) | None |
-| Prop. 2.5, optimum | [`Kernel.Entropy.optimal_iff`](OddZeta/CoefficientBounds.lean) | None |
-| Thm. 3.1, 2π i | [`PrimeLogs.GeometricInput.complex_dual`](OddZeta/Realizations.lean) | (G) |
-| Thm. 3.1, π | [`PrimeLogs.GeometricInput.joint_dual`](OddZeta/Realizations.lean) | (G) |
-| Lemma 3.2 | [`PrimeLogs.prime_rank_restricted`](OddZeta/Realizations.lean) | None |
-| §3.7, ζ(7) | [`PrimeLogs.GeometricInput.seventh_dual`](OddZeta/Realizations.lean) | (G) |
-| Cor. 3.3 | [`Kernel.joint_errors`](OddZeta/Fractions.lean) | (G) |
-| Prop. 4.1 | [`Asym.diagonal_expansion`](OddZeta/JointEstimates.lean) | None |
-| Cor. 4.2 | [`Asym.unconditional_distribution`](OddZeta/JointEstimates.lean) | None |
-| Thm. 5.1, (5.1) | [`Kernel.Den.adjacent_rows`](OddZeta/Congruences.lean) | None |
-| Thm. 5.1, density one | [`Approx.density_one`](OddZeta/Quadratic.lean) | None |
-| Thm. 5.1, m_0=m_1=0 | [`Kernel.Den.primitive_uncorrected`](OddZeta/Gap.lean) | None |
-| Thm. 5.1, all large n, all m_e | [`Approx.every_correction`](OddZeta/Quadratic.lean) | (C) |
-| Lemma 5.3, (5.3) | [`Kernel.Den.full_window`](OddZeta/Congruences.lean) | None |
-| Lemmas 5.2–5.3, valuations | [`Kernel.Den.row_valuations`](OddZeta/Congruences.lean) | None |
-| Lemma 6.1 | [`Approx.quadratic`](OddZeta/Quadratic.lean) | (C) |
-| Prop. 6.2 | [`Approx.product`](OddZeta/Quadratic.lean) | (C) |
-| Cor. 6.3 | [`Approx.rounding`](OddZeta/Quadratic.lean) | (C) |
-| Cor. 7.2 | [`Asym.selection_hits`](OddZeta/JointEstimates.lean) | (C) |
-| Prop. 9.1 | [`Curve.curve_formula`](OddZeta/Prescribed.lean) | None |
-| Cor. 9.2, given irrationality | [`Curve.CoordinateSubspace.seven_of_irrational`](OddZeta/Subspace.lean) | (C) |
-| Cor. 9.2, all assertions | [`Curve.CoordinateSubspace.seven_corollary`](OddZeta/Prescribed.lean) | (G), (C) |
-| Cor. 9.3 | [`Curve.CoordinateSubspace.mixed_corollary`](OddZeta/Mixed.lean) | (G), (C) |
-
-Some arguments use different intermediate lemmas. The error estimate in Proposition 2.5 uses finite binomial and coefficient inequalities. The denominator bound is obtained from finite primorial divisibility. In Section 7 a finite Fourier kernel supplies the counting estimate. In Section 8 a primitive short vector and the maximum norm replace Euclidean shortest-vector reduction.
-
-In Corollary 9.2, `Curve.CoordinateSubspace.seven_from_irrational` requires only (C) and irrationality of the single real value. The variant `seven_corollary` supplies this premise from the geometric inputs. The unconditional loop identity by itself does not prove irrationality.
+The evaluation build `0.3.1+eval.1` shares the five coefficients of each [matrix entry](OddZeta/SearchMatrix.lean#L40) and the coefficients of the [rational row](OddZeta/SearchEval.lean#L115) using compiler annotations. It stores previous centered moments in a finite table. Lean proves [agreement with the original recurrence](OddZeta/PhaseCumulants.lean#L139) for all orders and all five coefficients. These changes preserve the input parameters, the mathematical definitions of the tests and the conclusions in the index.
 
 ## Source attribution
 

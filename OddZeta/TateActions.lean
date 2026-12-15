@@ -19,7 +19,7 @@ public import Mathlib.Data.Nat.Squarefree
 public import Mathlib.Data.Nat.PrimeFin
 public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 
-/-! # OddZeta.TateActions · v0.2.0 -/
+/-! # OddZeta.TateActions · v0.3.1 -/
 
 @[expose] public section
 
@@ -296,7 +296,7 @@ theorem independent {σ : Type} [Fintype σ] (test : R.FixedLine)
       Pi.zero_apply, Function.comp_apply, add_zero, Option.map_some, periods] using D.rows (f i)
 
 include D in
-/-- Theorem 3.1 for an arbitrary finite set of orders. -/
+/-- The odd-zeta subfamily of Theorem 3.1 for an arbitrary finite set of orders. -/
 theorem odd_zeta_independent {ι : Type} [Fintype ι] (test : R.FixedLine)
     {s : ι → Order} (hs : Function.Injective s) :
     AlgebraicIndependent AlgNumbers
