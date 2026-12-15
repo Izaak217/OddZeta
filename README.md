@@ -1,8 +1,10 @@
-# OddZeta 0.3.1
+# OddZeta v2
 
 Lean 4 companion to Jiaming Zhang's *An Alternative Proof of the Transcendence of Odd Zeta Values and Rational Approximations by Polynomial Division*, second version, 15 December 2026.
 
 [Theorem index](PaperIndex.md) · [Printed statements](Reports/index-statements.txt) · [Examples](Reports/Examples.md) · [Imports](OddZeta.lean) · [Audit](Audit.lean) · [Verification report](Reports/build.md)
+
+The [v2 tag](https://github.com/Izaak217/OddZeta/tree/v2) corresponds to the second version of the paper. The Lake package version is `2.0.0`. See the [build record](Reports/build.md) for the provenance of the verified sources.
 
 ## What is formalized
 
@@ -39,7 +41,7 @@ The first two commands require access to the dependencies unless they are alread
 
 ### Evaluation of rational data
 
-The evaluation build `0.3.1+eval.1` shares the five coefficients of each [matrix entry](OddZeta/SearchMatrix.lean#L40) and the coefficients of the [rational row](OddZeta/SearchEval.lean#L115) using compiler annotations. It stores previous centered moments in a finite table. Lean proves [agreement with the original recurrence](OddZeta/PhaseCumulants.lean#L139) for all orders and all five coefficients. These changes preserve the input parameters, the mathematical definitions of the tests and the conclusions in the index.
+OddZeta v2 shares the five coefficients of each [matrix entry](OddZeta/SearchMatrix.lean#L40) and the coefficients of the [rational row](OddZeta/SearchEval.lean#L115) using compiler annotations. It stores previous centered moments in a finite table. Lean proves [agreement with the original recurrence](OddZeta/PhaseCumulants.lean#L139) for all orders and all five coefficients. These changes preserve the input parameters, the mathematical definitions of the tests and the conclusions in the index.
 
 ## Source attribution
 

@@ -1,6 +1,6 @@
 # Guide to the Lean statements
 
-This index follows the numbering of the second version of *An Alternative Proof of the Transcendence of Odd Zeta Values and Rational Approximations by Polynomial Division* (English source SHA-256 `12a2578f75fe83aa00ab0b53d156f19fb3bce1a808781e295203666c67deccb2`). Each name has the common prefix `OddZeta.`. The links point to the declarations in release 0.3.1. Some rows refer to definitions that specify the quantifiers or the executable function.
+This index follows the numbering of the second version of *An Alternative Proof of the Transcendence of Odd Zeta Values and Rational Approximations by Polynomial Division* (English source SHA-256 `b7c7ce3a1d38d7001b6e42247cad5ff1fe47c08e35a2016ed0e05580ca6b400b`). Each name has the common prefix `OddZeta.`. The links point to the declarations in release v2. Some rows refer to definitions that specify the quantifiers or the executable function.
 
 The premises column uses the [notation of Appendix B](README.md#mathematical-premises). A dash means the row does not invoke G, C or W. Local assumptions such as injectivity of a list of indices, the finite-type inequality or a bound on the volume still apply. A row with several declarations records the inputs needed for their combined conclusion. The Lean signatures give the exact hypotheses for each step. [Audit.lean](Audit.lean) checks all imported project declarations and displays selected statements separately.
 

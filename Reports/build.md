@@ -1,8 +1,12 @@
-# OddZeta 0.3.1 verification record
+# OddZeta v2 verification record
 
-15 December 2026 · Evaluation build 0.3.1+eval.1 · Lean 4.36.0 · [Mathlib fc4f59e577fe](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+15 December 2026 · Release v2 · Lean 4.36.0 · [Mathlib fc4f59e577fe](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 
 [Results by section](../PaperIndex.md) · [Printed statements](index-statements.txt) · [Module ledger](modules.tsv) · [Axiom report](lint-Audit.txt) · [Finite examples](Examples.md)
+
+## Release identification
+
+The Git tag `v2` identifies the formalization for the second version of the paper. The Lake package version is `2.0.0`. The 432 Lean files, compiler selection and all dependency pins match [the checked evaluation build](https://github.com/Izaak217/OddZeta/tree/v0.3.1) (0.3.1+eval.1) byte for byte. Of the 434 inputs, only the package version field in `lakefile.toml` changed. Earlier version numbers inside individual source comments record their history. The checks below were run on those same Lean sources. We compared their hashes and the archived reports again for v2.
 
 ## What passed
 
@@ -48,4 +52,4 @@ Formal results with hypotheses establish implications. They do not supply the ge
 
 ## Integrity
 
-The [manifest](../SHA256SUMS.txt) covers the package except itself. The SHA-256 of the manifest lines restricted to the 434 inputs is `b419cf1ff3924c8a97ed8207789183eb4edcfa7c5f2390ef0db018fc04914853`. To reproduce this value, keep the lines for the Lean sources, `lakefile.toml` and `lean-toolchain` in their printed order and hash their UTF-8 bytes with LF endings, including the final newline. No machine-specific path or compiled Lean artifact is required.
+The [manifest](../SHA256SUMS.txt) covers the package except itself. The SHA-256 of the manifest lines restricted to the 434 inputs is `15d4a90da2c9bebf0c2ad48c4f6c71840b9dc29edcedb61e13025dc72ecd005a`. To reproduce this value, keep the lines for the Lean sources, `lakefile.toml` and `lean-toolchain` in their printed order and hash their UTF-8 bytes with LF endings, including the final newline. No machine-specific path or compiled Lean artifact is required.
