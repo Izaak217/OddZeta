@@ -1,0 +1,120 @@
+module
+
+import Batteries.Tactic.Lint
+public import OddZeta.V3.LerchDegree
+public import OddZeta.V3.LerchIndex
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+
+/-! # Choosing the independent columns and reducing the remaining values · v3.0.0
+
+The arithmetic input for the upper bound is stated on the kernel of the column map of
+the given finite family. That input is independent of any choice of basis.
+-/
+
+@[expose] public section
+
+noncomputable section
+namespace OddZeta.V3.Lerch
+
+open scoped Classical
+open Submodule
+
+variable {V I : Type} [AddCommGroup V] [Module AlgNumbers V] [Fintype I]
+
+/-- Rank over the algebraic numbers of a finite list of columns. -/
+def columnRank (M : I → V) : ℕ := Module.finrank AlgNumbers (span AlgNumbers (Set.range M))
+
+/-- A basis chosen from the specified list, including the empty basis at rank zero. -/
+structure Selection (M : I → V) where
+  /-- The positions in the original list. -/
+  pick : Fin (columnRank M) → I
+  /-- Independence in the symbol space. -/
+  independent : LinearIndependent AlgNumbers (M ∘ pick)
+  /-- Every original column is in the selected span. -/
+  spans : span AlgNumbers (Set.range (M ∘ pick)) = span AlgNumbers (Set.range M)
+
+/-- This choice is available for arbitrary finite lists, with no ambient dimension bound. -/
+theorem selection_exists (M : I → V) : Nonempty (Selection M) := by
+  have := Module.Finite.span_of_finite AlgNumbers (Set.finite_range M)
+  obtain ⟨f, hf, hs, hi⟩ :=
+    Submodule.exists_fun_fin_finrank_span_eq AlgNumbers (Set.range M)
+  choose b hb using hf
+  have he : M ∘ b = f := funext hb
+  exact ⟨⟨b, he.symm ▸ hi, he.symm ▸ hs⟩⟩
+
+/-- Only the numerical meaning of symbol *relations* is required for the upper bound.
+This property makes no assertion about lower bounds or algebraic independence. -/
+def KernelLands (M : I → V) (x : I → ℂ) : Prop :=
+  ∀ a : I → AlgNumbers, Fintype.linearCombination AlgNumbers M a = 0 →
+    Fintype.linearCombination AlgNumbers x a ∈ comparisonField
+
+/-- Reducing a column to the chosen basis produces an affine formula for the corresponding
+value. All coefficients of the linear part are algebraic. -/
+theorem Selection.reduce {M : I → V} (B : Selection M)
+    {x : I → ℂ} (h : KernelLands M x) (i : I) :
+    ∃ c : Fin (columnRank M) → AlgNumbers,
+      x i - ∑ j, c j • x (B.pick j) ∈ comparisonField := by
+  have hm : M i ∈ span AlgNumbers (Set.range (M ∘ B.pick)) := by
+    rw [B.spans]
+    exact subset_span ⟨i, rfl⟩
+  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun AlgNumbers).mp hm
+  refine ⟨c, ?_⟩
+  let a : I → AlgNumbers := Pi.single i 1 - ∑ j, c j • Pi.single (B.pick j) 1
+  have hM : Fintype.linearCombination AlgNumbers M a = 0 := by
+    simp only [a, map_sub, map_sum, map_smul, Fintype.linearCombination_apply_single, one_smul]
+    exact sub_eq_zero.mpr hc.symm
+  simpa only [a, map_sub, map_sum, map_smul, Fintype.linearCombination_apply_single, one_smul]
+    using h a hM
+
+variable {T : Type} [Fintype T] {z : T → ℂ} {u : ℂ}
+
+/-- A numerical affine expression in the chosen coordinates over the comparison field. -/
+def AffineAt (z : T → ℂ) (u : ℂ) : Prop :=
+  ∃ a : comparisonField, ∃ c : T → AlgNumbers, u = (a : ℂ) + ∑ t, c t • z t
+
+/-- Any constant over the benchmark gives a purely constant expression. -/
+theorem AffineAt.constant (z : T → ℂ) (hu : u ∈ comparisonField) : AffineAt z u := by
+  exact ⟨⟨u, hu⟩, 0, by simp⟩
+
+/-- One selected coordinate gives a one-term expression. -/
+theorem AffineAt.coordinate (z : T → ℂ) (t : T) : AffineAt z (z t) := by
+  refine ⟨0, Pi.single t 1, ?_⟩
+  rw [← Fintype.linearCombination_apply, Fintype.linearCombination_apply_single, one_smul]
+  simp
+
+/-- Form the expression in a larger list without requiring the index map to be injective. -/
+theorem AffineAt.of_combination (e : I → T) (c : I → AlgNumbers)
+    (hu : u - ∑ i, c i • z (e i) ∈ comparisonField) : AffineAt z u := by
+  refine ⟨⟨_, hu⟩, ∑ i, c i • Pi.single (e i) 1, ?_⟩
+  rw [← Fintype.linearCombination_apply AlgNumbers z, map_sum]
+  simp only [map_smul, Fintype.linearCombination_apply_single, one_smul, sub_add_cancel]
+
+/-- Algebraic coefficients embed in the comparison field. -/
+def coefficient (a : AlgNumbers) : comparisonField :=
+  ⟨a, algebraics_le_comparison a.property⟩
+
+/-- The explicit affine polynomial attached to a constant and its algebraic row. -/
+def affinePolynomial (a : comparisonField) (c : T → AlgNumbers) :
+    MvPolynomial T comparisonField :=
+  MvPolynomial.C a + ∑ t, coefficient (c t) • MvPolynomial.X t
+
+/-- The affine polynomial has exactly the claimed complex evaluation. -/
+theorem aeval_affinePolynomial (z : T → ℂ) (a : comparisonField) (c : T → AlgNumbers) :
+    MvPolynomial.aeval z (affinePolynomial a c) = (a : ℂ) + ∑ t, c t • z t := by
+  simp only [affinePolynomial, map_add, map_sum, map_smul,
+    MvPolynomial.aeval_X, MvPolynomial.aeval_C]
+  rfl
+
+/-- Every affine expression stays in the field generated by its free coordinates. -/
+theorem AffineAt.mem (hu : AffineAt z u) :
+    u ∈ IntermediateField.adjoin comparisonField (Set.range z) := by
+  obtain ⟨a, c, rfl⟩ := hu
+  let L := IntermediateField.adjoin comparisonField (Set.range z)
+  refine add_mem (L.algebraMap_mem a) (sum_mem fun t _ => ?_)
+  exact mul_mem (L.algebraMap_mem (coefficient (c t)))
+    (IntermediateField.subset_adjoin comparisonField _ ⟨t, rfl⟩)
+
+end OddZeta.V3.Lerch
+end
+
+#lint+ docBlameThm

@@ -1,0 +1,181 @@
+module
+
+import Batteries.Tactic.Lint
+public import OddZeta.V3.LerchDegree
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+
+/-! # A product in the coefficient field · v3.0.3
+
+For two algebraically independent entries, adjoining their product leaves
+one transcendence degree. Even over the enlarged field, a nonzero linear
+form in the entries cannot be algebraic. The last two statements specialize
+this calculation to the logarithmic readings of the product example in §8.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+namespace OddZeta.V3.LogProduct
+
+open IntermediateField Polynomial
+
+variable {K E : Type} [Field K] [Field E] [Algebra K E] {x y : E}
+
+/-- With the product fixed, the first coordinate is still transcendental.
+We first adjoin the first coordinate, multiply the second one by it, and
+then exchange the order of the two generators. -/
+theorem transcendental_fst (h : AlgebraicIndependent K ![x, y]) :
+    Transcendental K⟮x * y⟯ x := by
+  have hx : Transcendental K x := h.transcendental (0 : Fin 2)
+  have hy : Transcendental K⟮x⟯ y := by
+    apply IntermediateField.transcendental_adjoin_iff.mpr
+    have ht := h.transcendental_adjoin (s := {(0 : Fin 2)}) (i := 1) (by simp)
+    rw [Set.image_singleton] at ht
+    exact ht
+  have ht : Transcendental K⟮x⟯ (x * y) := by
+    intro ha
+    apply hy
+    let L := algebraicClosure K⟮x⟯ E
+    have hxL : x ∈ L := L.algebraMap_mem (AdjoinSimple.gen K x)
+    have hm := L.div_mem (mem_algebraicClosure_iff.mpr ha) hxL
+    rw [mul_div_cancel_left₀ y hx.ne_zero] at hm
+    exact mem_algebraicClosure_iff.mp hm
+  have hi : AlgebraicIndependent K
+      (fun i : Option Unit => i.elim (x * y) (fun _ => x)) := by
+    apply AlgebraicIndependent.option_iff.mpr
+    refine ⟨algebraicIndependent_unique_type_iff.mpr hx, ?_⟩
+    rw [Set.range_const]
+    exact IntermediateField.transcendental_adjoin_iff.mp ht
+  have hu := hi.transcendental_adjoin (i := some ()) (s := {none}) (by simp)
+  rw [Set.image_singleton] at hu
+  exact IntermediateField.transcendental_adjoin_iff.mpr hu
+
+/-- If the product lies in the ground field and the first coordinate is
+nonzero, both coordinates generate the same field as the first alone. -/
+theorem adjoin_pair_eq_fst (hx : x ≠ 0) (ht : ∃ t : K, algebraMap K E t = x * y) :
+    K⟮x, y⟯ = K⟮x⟯ := by
+  obtain ⟨t, ht⟩ := ht
+  have hm := K⟮x⟯.div_mem (K⟮x⟯.algebraMap_mem t) (mem_adjoin_simple_self K x)
+  rw [ht, mul_div_cancel_left₀ y hx] at hm
+  refine le_antisymm (adjoin_le_iff.mpr ?_) (adjoin_simple_le_iff.mpr ?_)
+  · exact Set.insert_subset (mem_adjoin_simple_self K x) (Set.singleton_subset_iff.mpr hm)
+  · exact subset_adjoin K _ (by simp)
+
+/-- The joint relative transcendence degree over the product field is one. -/
+theorem degree (h : AlgebraicIndependent K ![x, y]) :
+    Algebra.trdeg K⟮x * y⟯ K⟮x * y⟯⟮x, y⟯ = 1 := by
+  have hx := transcendental_fst h
+  rw [adjoin_pair_eq_fst (K := K⟮x * y⟯) (y := y) hx.ne_zero
+    ⟨AdjoinSimple.gen K (x * y), rfl⟩]
+  have ht : AlgebraicIndependent K⟮x * y⟯ (fun _ : Unit => x) :=
+    algebraicIndependent_unique_type_iff.mpr hx
+  have hd := Lerch.trdeg_adjoin_independent ht
+  rw [Set.range_const, Cardinal.mk_unit] at hd
+  exact hd
+
+/-- On a nonzero product fiber, an algebraic linear form would supply
+the polynomial `a X² - (a x + b y) X + b (x y)` over the relative algebraic
+closure. Its quadratic and constant coefficients force both scalars to vanish.
+This argument works in arbitrary characteristic. -/
+theorem transcendental_form_of_product {a b : E}
+    (hx : Transcendental K x) (hy : y ≠ 0) (ht : IsAlgebraic K (x * y))
+    (ha : IsAlgebraic K a) (hb : IsAlgebraic K b) (hne : a ≠ 0 ∨ b ≠ 0) :
+    Transcendental K (a * x + b * y) := by
+  intro hz
+  let L := algebraicClosure K E
+  let A : L := ⟨a, mem_algebraicClosure_iff.mpr ha⟩
+  let Z : L := ⟨a * x + b * y, mem_algebraicClosure_iff.mpr hz⟩
+  let P : L := ⟨b * (x * y), mem_algebraicClosure_iff.mpr (hb.mul ht)⟩
+  let f : L[X] := C A * X ^ 2 - C Z * X + C P
+  have hf : f = 0 := by
+    apply (transcendental_iff.mp (hx.extendScalars L)) f
+    simp only [f, map_add, map_sub, map_mul, map_pow, aeval_C, aeval_X]
+    change a * x ^ 2 - (a * x + b * y) * x + b * (x * y) = 0
+    ring
+  rcases hne with ha' | hb'
+  · have hA : A = 0 := by
+      have h2 := congrArg (fun q : L[X] => q.coeff 2) hf
+      simp only [f, coeff_add, coeff_sub, coeff_C_mul_X_pow, coeff_C_mul_X,
+        coeff_C, coeff_zero] at h2
+      simpa using h2
+    exact ha' (congrArg (fun z : L => (z : E)) hA)
+  · have hP : P = 0 := by
+      have h0 := congrArg (fun q : L[X] => q.coeff 0) hf
+      simp only [f, coeff_add, coeff_sub, coeff_C_mul_X_pow, coeff_C_mul_X,
+        coeff_C, coeff_zero] at h0
+      simpa using h0
+    exact mul_ne_zero hb' (mul_ne_zero hx.ne_zero hy) (congrArg (fun z : L => (z : E)) hP)
+
+/-- Every nonzero linear combination over the original field is
+transcendental over the field generated by the product. -/
+theorem linear (h : AlgebraicIndependent K ![x, y]) {a b : K} (hne : a ≠ 0 ∨ b ≠ 0) :
+    Transcendental K⟮x * y⟯ (a • x + b • y) := by
+  have hy : Transcendental K y := h.transcendental (1 : Fin 2)
+  have ht : IsAlgebraic K⟮x * y⟯ (x * y) :=
+    isAlgebraic_algebraMap (A := E) (AdjoinSimple.gen K (x * y))
+  have hc (c : K) : IsAlgebraic K⟮x * y⟯ (algebraMap K E c) :=
+    isAlgebraic_algebraMap (A := E) (algebraMap K K⟮x * y⟯ c)
+  rw [Algebra.smul_def, Algebra.smul_def]
+  exact transcendental_form_of_product (transcendental_fst h) hy.ne_zero ht (hc a) (hc b)
+    (by simpa using hne)
+
+section Readings
+
+variable [CharZero E]
+
+/-- The two order-four endpoints give the same field as the two original
+logarithms, over any field of coefficients of characteristic zero. -/
+theorem adjoin_readings (K : Type) [Field K] [Algebra K E] (x y : E) :
+    K⟮-x / 4, (x - y) / 4⟯ = K⟮x, y⟯ := by
+  refine le_antisymm (adjoin_le_iff.mpr ?_) (adjoin_le_iff.mpr ?_)
+  · let L := K⟮x, y⟯
+    have hx : x ∈ L := subset_adjoin K _ (by simp)
+    have hy : y ∈ L := subset_adjoin K _ (by simp)
+    have hc : (4 : E) ∈ L := L.natCast_mem 4
+    exact Set.insert_subset (L.div_mem (L.neg_mem hx) hc)
+      (Set.singleton_subset_iff.mpr (L.div_mem (L.sub_mem hx hy) hc))
+  · let L := K⟮-x / 4, (x - y) / 4⟯
+    have hr : -x / 4 ∈ L := subset_adjoin K _ (by simp)
+    have hs : (x - y) / 4 ∈ L := subset_adjoin K _ (by simp)
+    have hc : (4 : E) ∈ L := L.natCast_mem 4
+    have hx := L.neg_mem (L.mul_mem hr hc)
+    have hd := L.mul_mem hs hc
+    rw [div_mul_cancel₀ _ (by norm_num : (4 : E) ≠ 0), neg_neg] at hx
+    rw [div_mul_cancel₀ _ (by norm_num : (4 : E) ≠ 0)] at hd
+    have hy := L.sub_mem hx hd
+    rw [sub_sub_cancel] at hy
+    exact Set.insert_subset hx (Set.singleton_subset_iff.mpr hy)
+
+/-- The two actual readings of the product example add one transcendence degree. -/
+theorem readings_degree (h : AlgebraicIndependent K ![x, y]) :
+    Algebra.trdeg K⟮x * y⟯ K⟮x * y⟯⟮-x / 4, (x - y) / 4⟯ = 1 := by
+  rw [adjoin_readings]
+  exact degree h
+
+/-- No nonzero linear combination of the two readings over the original
+field is algebraic over the product field. -/
+theorem readings_linear [CharZero K] (h : AlgebraicIndependent K ![x, y])
+    {a b : K} (hne : a ≠ 0 ∨ b ≠ 0) :
+    Transcendental K⟮x * y⟯ (a • (-x / 4) + b • ((x - y) / 4)) := by
+  have hne' : (b - a) / 4 ≠ 0 ∨ -b / 4 ≠ 0 := by
+    by_cases hb : b = 0
+    · left
+      rw [hb, zero_sub]
+      exact div_ne_zero (neg_ne_zero.mpr (hne.resolve_right (not_not.mpr hb))) (by norm_num)
+    · exact Or.inr (div_ne_zero (neg_ne_zero.mpr hb) (by norm_num))
+  have he : a • (-x / 4) + b • ((x - y) / 4) =
+      ((b - a) / 4) • x + (-b / 4) • y := by
+    simp only [Algebra.smul_def, map_div₀, map_sub, map_neg, map_ofNat]
+    ring
+  rw [he]
+  exact linear h hne'
+
+end Readings
+
+end OddZeta.V3.LogProduct
+
+end
+
+#lint+ docBlameThm

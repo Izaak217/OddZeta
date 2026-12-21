@@ -1,0 +1,2130 @@
+Runtime helper OddZeta.V3.Binary.Tree.ctorIdx._impl has safe specification OddZeta.V3.Binary.Tree.ctorIdx.
+Axiom audit passed for 1697 modules and 29778 imported constants, including 20761 theorem entries. Union of axioms: [Quot.sound,
+ Classical.choice,
+ propext].
+OddZeta.Asym.seventh_unconditional :
+  (Asymptotics.IsEquivalent Filter.atTop (OddZeta.Kernel.gridPhase 4 0) fun n => 128 / 225 * Real.log 2 ^ 4 * ↑n) ∧
+    (∀ᶠ (n : ℕ) in Filter.atTop,
+        Int.fract ↑(OddZeta.Asym.phase n) + 1 / ↑n < OddZeta.Kernel.gridPhase 4 0 n - ↑(OddZeta.Asym.predicted n) ∧
+          OddZeta.Kernel.gridPhase 4 0 n - ↑(OddZeta.Asym.predicted n) < Int.fract ↑(OddZeta.Asym.phase n) + 2 / ↑n) ∧
+      (∀ (p : ℕ), Filter.Tendsto (fun N => ↑(OddZeta.Asym.successes p N) / ↑N) Filter.atTop (nhds 1)) ∧
+        (∀ᶠ (n : ℕ) in Filter.atTop,
+            OddZeta.Asym.Pass n →
+              0 < (-1) ^ n * (OddZeta.zetaReal 7 - OddZeta.Asym.corrected 4 n (OddZeta.Asym.predicted n)) ∧
+                (-1) ^ n * (OddZeta.zetaReal 7 - OddZeta.Asym.corrected 4 n (OddZeta.Asym.predicted n + 1)) < 0) ∧
+          ∀ p < 2,
+            ∃ᶠ (n : ℕ) in Filter.atTop,
+              n % 2 = p ∧
+                1 / (↑n * ↑(OddZeta.Kernel.gridSize n)) <
+                    (-1) ^ n * (OddZeta.zetaReal 7 - OddZeta.Asym.corrected 4 n (OddZeta.Asym.predicted n)) ∧
+                  (-1) ^ n * (OddZeta.zetaReal 7 - OddZeta.Asym.corrected 4 n (OddZeta.Asym.predicted n)) <
+                    14 / (↑n * ↑(OddZeta.Kernel.gridSize n))
+OddZeta.Asym.seventh_conditional (C : OddZeta.Curve.CoordinateSubspace) {ε : ℝ} (hε : 0 < ε) :
+  (∀ᶠ (n : ℕ) in Filter.atTop, ↑n ^ (-1 - ε) < OddZeta.distZ (OddZeta.Kernel.gridPhase 4 0 n)) ∧
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ∀ (D : ℕ),
+        D = 1 ∨ D = 2 →
+          ∀ (a : ℤ),
+            (∀ n ∈ OddZeta.Asym.block X D a, X ^ (-1 - ε) < OddZeta.distZ (OddZeta.Kernel.gridPhase 4 0 n)) ∧
+              ∃ n ∈ OddZeta.Asym.block X D a, OddZeta.distZ (OddZeta.Kernel.gridPhase 4 0 n) ≤ X ^ (-1 + ε)
+OddZeta.Asym.joint_distribution {ι : Type} [Fintype ι] [Nonempty ι] (C : OddZeta.Curve.CoordinateSubspace) {s : ι → ℕ}
+  (hi : Function.Injective s) (hs : ∀ (i : ι), 4 ≤ s i) {θ : ι → ℝ}
+  (hθ : ∀ (i : ι), ↑(θ i) ∈ OddZeta.Curve.curvePeriodField) (S : Finset Nat.Primes) :
+  OddZeta.Asym.Discrepancy S (OddZeta.Asym.gridFamily s) ∧
+    OddZeta.Asym.ProductLower S (OddZeta.Asym.gridFamily s) θ ∧
+      OddZeta.Asym.ProductMin S (OddZeta.Asym.gridFamily s) θ ∧ OddZeta.Asym.MaxMin S (OddZeta.Asym.gridFamily s) θ
+OddZeta.Curve.CoordinateSubspace.prescribed (hyp : OddZeta.Curve.CoordinateSubspace) (S : Finset Nat.Primes) {ξ : ℝ}
+  (hp : 0 < ξ) (hx : ↑ξ ∈ OddZeta.Curve.curvePeriodField) (hi : Irrational ξ) :
+  OddZeta.Curve.Prescribed S ξ ∧ OddZeta.Curve.Plane.Best S ξ
+OddZeta.Kernel.rectangle (k n : ℕ) {u : ℕ} (hu : 0 < u) :
+  OddZeta.Kernel.J k u n = ↑(OddZeta.Kernel.Z n) * (OddZeta.zetaReal (k + 3) - ↑(OddZeta.Kernel.R k u n))
+OddZeta.PrimeLogs.prime_rank {P : Type} [Fintype P] {p : P → Nat.Primes} (hp : Function.Injective p) :
+  Submodule.span ℚ_[2] (Set.range fun g i => OddZeta.PrimeLogs.dualEntry (p i) (OddZeta.PrimeLogs.delta g)⁻¹) = ⊤
+OddZeta.PrimeLogs.GeometricInput.joint_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.PrimeLogs.GeometricInput R) (test : R.DualTest) :
+  AlgebraicIndependent ↥OddZeta.AlgNumbers fun i => ↑(OddZeta.PrimeLogs.realValues i)
+OddZeta.PrimeLogs.GeometricInput.seventh_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.PrimeLogs.GeometricInput R) (test : R.DualTest) :
+  Transcendental ℚ (riemannZeta 7) ∧ Transcendental ℚ (OddZeta.zetaReal 7) ∧ Irrational (OddZeta.zetaReal 7)
+OddZeta.Kernel.joint_errors {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} (E : OddZeta.PrimeLogs.GeometricInput T)
+  (test : T.FixedLine) {P S : Type} {p : P → Nat.Primes} {s : S → OddZeta.Order} (hp : Function.Injective p)
+  (hs : Function.Injective s) (u n : S → ℕ) (hu : ∀ (i : S), 0 < u i) (replaceTwo : Bool) :
+  AlgebraicIndependent ↥OddZeta.AlgNumbers fun j =>
+    j.elim (↑Real.pi)
+      (Sum.elim (fun i => ↑(OddZeta.PrimeLogs.logValue replaceTwo (p i))) fun i =>
+        ↑(OddZeta.Kernel.J (↑(s i) - 3) (u i) (n i)))
+OddZeta.Kernel.Den.adjacent_rows {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (i j : ℤ),
+      (28 - 10 * Real.log 2 - ε) * ↑n ≤
+        Real.log
+          ↑((OddZeta.Kernel.R 4 n n + ↑i / ↑(OddZeta.Kernel.gridSize n)).den *
+              (OddZeta.Kernel.R 4 (n + 1) n + ↑j / ↑(OddZeta.Kernel.gridSize n)).den)
+OddZeta.Approx.density_one :
+  Filter.Tendsto
+      (fun N => ↑(OddZeta.Kernel.Den.bothCount (OddZeta.Kernel.Den.phase7 0) (OddZeta.Kernel.Den.phase7 1) N) / ↑N)
+      Filter.atTop (nhds 1) ∧
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          OddZeta.Kernel.Den.Safe (OddZeta.Kernel.Den.phase7 0) n →
+            OddZeta.Kernel.Den.Safe (OddZeta.Kernel.Den.phase7 1) n →
+              ∀ (i j : ℤ),
+                Real.exp ((OddZeta.Kernel.Den.primitiveRate - ε) * ↑n) ≤
+                  max (OddZeta.Kernel.Den.defect n 0 i) (OddZeta.Kernel.Den.defect n 1 j)
+OddZeta.Approx.every_correction (C : OddZeta.Curve.CoordinateSubspace) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (i j : ℤ),
+      Real.exp ((OddZeta.Kernel.Den.primitiveRate - ε) * ↑n) ≤
+        max (OddZeta.Kernel.Den.defect n 0 i) (OddZeta.Kernel.Den.defect n 1 j)
+OddZeta.Approx.shifted_product {ι : Type} [Fintype ι] (C : OddZeta.Curve.CoordinateSubspace) {k : ι → ℕ}
+  (hi : Function.Injective k) (hk : ∀ (i : ι), 0 < k i) {θ : ι → ℝ}
+  (hθ : ∀ (i : ι), ↑(θ i) ∈ OddZeta.Curve.curvePeriodField) (S : Finset Nat.Primes) (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ↑n ^ (-ε) / (↑n / ↑(OddZeta.Curve.sPart S n)) < ∏ i, OddZeta.distZ (OddZeta.Kernel.gridPhase (k i) 0 n - θ i)
+OddZeta.Approx.rounding (C : OddZeta.Curve.CoordinateSubspace) {k : ℕ} (hk : 0 < k) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ⌊OddZeta.Kernel.gridPhase k 0 n⌋ = ⌊OddZeta.Approx.predictor k n⌋ ∧
+      round (OddZeta.Kernel.gridPhase k 0 n) = round (OddZeta.Approx.predictor k n)
+OddZeta.Asym.selection_hits (C : OddZeta.Curve.CoordinateSubspace) {b : ℝ} (hb : 0 < b) (hb' : b < 1) :
+  (∀ (a : ℤ),
+      Asymptotics.IsEquivalent Filter.atTop (fun X => ↑(OddZeta.Asym.hitCount X b a)) fun X => X ^ (1 - b) / 2) ∧
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ∀ (a : ℤ),
+        ∀ n ∈ OddZeta.Asym.block X 2 a,
+          OddZeta.Asym.Hit X b n →
+            X ^ (-b) < OddZeta.Kernel.gridPhase 4 0 n - ↑(OddZeta.Asym.predicted n) ∧
+              OddZeta.Kernel.gridPhase 4 0 n - ↑(OddZeta.Asym.predicted n) < 2 * X ^ (-b)
+OddZeta.Curve.curve_formula {s : ℕ} (hs : 2 ≤ s) :
+  riemannZeta ↑s = (-1) ^ s / ((1 - 2 ^ (1 - ↑s)) * OddZeta.tau) * OddZeta.Curve.integral s ∧
+    riemannZeta ↑s ∈ OddZeta.Curve.curvePeriodField
+OddZeta.Curve.CoordinateSubspace.seven_from_irrational (hyp : OddZeta.Curve.CoordinateSubspace)
+  (hi : Irrational (OddZeta.zetaReal 7)) :
+  (OddZeta.Curve.reducedExponent (OddZeta.zetaReal 7) = 2 ∧
+      OddZeta.Curve.irrationalityExponent (OddZeta.zetaReal 7) = 2) ∧
+    (∀ (S : Finset Nat.Primes),
+        OddZeta.Curve.Prescribed S (OddZeta.zetaReal 7) ∧ OddZeta.Curve.Plane.Best S (OddZeta.zetaReal 7)) ∧
+      ∀ (n u : ℕ),
+        0 < u →
+          (OddZeta.Curve.reducedExponent (OddZeta.Kernel.J 4 u n) = 2 ∧
+              OddZeta.Curve.irrationalityExponent (OddZeta.Kernel.J 4 u n) = 2) ∧
+            ∀ (S : Finset Nat.Primes),
+              OddZeta.Curve.Prescribed S (OddZeta.Kernel.J 4 u n) ∧ OddZeta.Curve.Plane.Best S (OddZeta.Kernel.J 4 u n)
+OddZeta.Curve.CoordinateSubspace.seven_corollary {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (hyp : OddZeta.Curve.CoordinateSubspace) (E : OddZeta.PrimeLogs.GeometricInput T) (test : T.FixedLine) :
+  (OddZeta.Curve.reducedExponent (OddZeta.zetaReal 7) = 2 ∧
+      OddZeta.Curve.irrationalityExponent (OddZeta.zetaReal 7) = 2) ∧
+    (∀ (S : Finset Nat.Primes),
+        OddZeta.Curve.Prescribed S (OddZeta.zetaReal 7) ∧ OddZeta.Curve.Plane.Best S (OddZeta.zetaReal 7)) ∧
+      ∀ (n u : ℕ),
+        0 < u →
+          (OddZeta.Curve.reducedExponent (OddZeta.Kernel.J 4 u n) = 2 ∧
+              OddZeta.Curve.irrationalityExponent (OddZeta.Kernel.J 4 u n) = 2) ∧
+            ∀ (S : Finset Nat.Primes),
+              OddZeta.Curve.Prescribed S (OddZeta.Kernel.J 4 u n) ∧ OddZeta.Curve.Plane.Best S (OddZeta.Kernel.J 4 u n)
+OddZeta.Curve.CoordinateSubspace.mixed_corollary {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (C : OddZeta.Curve.CoordinateSubspace) (E : OddZeta.PrimeLogs.GeometricInput T) (test : T.FixedLine) :
+  OddZeta.Curve.Simultaneous ∧ OddZeta.Curve.MixedMinimum
+'OddZeta.fixed_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.finite_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.origin_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.arbitrary_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.arbitrary_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.certificate' depends on axioms: [propext, Quot.sound]
+'OddZeta.Kernel.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.R_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.quotient_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.two_integrals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Forward.lapK_simplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Inverse.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Inverse.lapL_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.J_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.R_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.step_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.step_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.clearing_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.Moments.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Entropy.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Entropy.optimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Entropy.best_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.prime_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.prime_rank_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.RowTheory.dual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.GeometricInput.complex_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.GeometricInput.joint_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.GeometricInput.seventh_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Triangular.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.seven_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.seven_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.joint_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.LogTwo.transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.coefficients_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.diagonal_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.seventh_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.seventh_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.predictor_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.selection_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.unconditional_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.joint_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.full_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.smaller_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.grid_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.row_valuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.corrected_valuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.primorial_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.adjacent_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.phase_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.translated_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Approx.density_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.Den.primitive_uncorrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Approx.every_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Approx.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Approx.shifted_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Approx.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.ridout_iff_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.RidoutStrip.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.IntegerSubspace.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.curve_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.zeta_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.loop_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.seven_from_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.seven_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.IntegerSubspace.seven_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.mixed_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.IntegerSubspace.mixed_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Approx.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.seven_of_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Kernel.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.GeometricInput.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.PrimeLogs.GeometricInput.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Curve.CoordinateSubspace.joint_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddZeta.Asym.grid_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Approx.local_product_lower {ι : Type} [Fintype ι] (C : OddZeta.Curve.CoordinateSubspace) (y : ι → ℕ → ℝ)
+  {α β γ : ι → ℝ} (h : ∀ (i : ι), OddZeta.Approx.PhaseData (y i) (α i) (β i) (γ i))
+  (hi : LinearIndependent ℚ fun j => j.elim 1 α) (S : Finset Nat.Primes) (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    (∀ (i : ι), round (y i n) ≠ 0) ∧
+      ↑n ^ (-ε) * ↑(OddZeta.Curve.sPart S n) * ∏ i, ↑(OddZeta.Curve.sPart S (round (y i n)).natAbs) <
+        ↑n * ∏ i, OddZeta.distZ (y i n)
+'OddZeta.Approx.local_product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.scaled_dual {ι : Type} [Fintype ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) {α : ι → ℝ} (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hα : LinearIndependent ℚ fun i => i.elim 1 α) {η : ℝ} (hη : 0 < η) :
+  ∃ c,
+    0 < c ∧
+      ∀ (X D : ℕ),
+        D ≤ X →
+          OddZeta.Curve.sPart S D = D →
+            ∀ (P : ι → ℕ),
+              (∀ (i : ι), P i ≤ X) →
+                (∀ (i : ι), OddZeta.Curve.sPart S (P i) = P i) →
+                  ∀ (h : ι → ℤ),
+                    h ≠ 0 →
+                      ‖h‖ ≤ ↑X →
+                        c * ↑X ^ (-η) ≤
+                          (∏ i, max ↑(P i) ‖h i‖) * OddZeta.distZ (↑D * OddZeta.Asym.freq h fun i => α i / ↑(P i))
+'OddZeta.Asym.scaled_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.weighted_reciprocal_power (ι : Type) [Fintype ι] [DecidableEq ι] {ε c : ℝ} (hε : 0 < ε) (hc : 0 < c) :
+  ∃ C,
+    0 < C ∧
+      ∀ (N D : ℕ) (P : ι → ℕ) (α : ι → ℝ),
+        0 < N →
+          (∀ (i : ι), 1 ≤ P i) →
+            (∀ (i : ι), P i ≤ N) →
+              (∀ (h : ι → ℤ),
+                  h ≠ 0 →
+                    ‖h‖ ≤ 2 * ↑N →
+                      c * ↑N ^ (-(ε / 2)) ≤
+                        OddZeta.Asym.weightedMode P h * OddZeta.distZ (↑D * OddZeta.Asym.freq h α)) →
+                ∀ (G : Finset (ι → ℤ)),
+                  (∀ h ∈ G, h ≠ 0) →
+                    (∀ h ∈ G, ‖h‖ ≤ ↑N) →
+                      ∑ h ∈ G, (OddZeta.Asym.weightedMode P h * OddZeta.distZ (↑D * OddZeta.Asym.freq h α))⁻¹ ≤
+                        C * ↑N ^ ε
+'OddZeta.Asym.weighted_reciprocal_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.scaled_discrepancy {ι : Type} [Fintype ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) {α b : ι → ℝ} (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hα : LinearIndependent ℚ fun i => i.elim 1 α) (u : ℕ → ι → ℝ)
+  (hu : ∀ (i : ι), OddZeta.Asym.Err 1 fun n => u n i - (α i * ↑n + b i)) : OddZeta.Asym.ScaledDiscrepancy S u
+'OddZeta.Asym.scaled_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.residue_discrepancy {ι : Type} [Fintype ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) {α b : ι → ℝ} (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hα : LinearIndependent ℚ fun i => i.elim 1 α) (u : ℕ → ι → ℝ)
+  (hu : ∀ (i : ι), OddZeta.Asym.Err 1 fun n => u n i - (α i * ↑n + b i)) : OddZeta.Asym.ResidueDiscrepancy S u
+'OddZeta.Asym.residue_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.exact_discrepancy {ι : Type} [Fintype ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) {α b : ι → ℝ} (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hα : LinearIndependent ℚ fun i => i.elim 1 α) (u : ℕ → ι → ℝ)
+  (hu : ∀ (i : ι), OddZeta.Asym.Err 1 fun n => u n i - (α i * ↑n + b i)) : OddZeta.Asym.ExactDiscrepancy S u
+'OddZeta.Asym.exact_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.local_estimates {ι : Type} [Fintype ι] [Nonempty ι] (C : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) {α β γ : ι → ℝ} (u : ℕ → ι → ℝ)
+  (h : ∀ (i : ι), OddZeta.Approx.PhaseData (fun n => u n i) (α i) (β i) (γ i))
+  (hi : LinearIndependent ℚ fun j => j.elim 1 α) :
+  OddZeta.Asym.ResidueDiscrepancy S u ∧ OddZeta.Asym.ExactDiscrepancy S u ∧ OddZeta.Asym.LocalMinima S u
+'OddZeta.Asym.local_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.grid_local_estimates {ι : Type} [Fintype ι] [Nonempty ι] (C : OddZeta.Curve.CoordinateSubspace) {s : ι → ℕ}
+  (hi : Function.Injective s) (hs : ∀ (i : ι), 4 ≤ s i) (S : Finset Nat.Primes) :
+  OddZeta.Asym.ResidueDiscrepancy S (OddZeta.Asym.gridFamily s) ∧
+    OddZeta.Asym.ExactDiscrepancy S (OddZeta.Asym.gridFamily s) ∧ OddZeta.Asym.LocalMinima S (OddZeta.Asym.gridFamily s)
+'OddZeta.Asym.grid_local_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.together_local_estimates {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} (C : OddZeta.Curve.CoordinateSubspace)
+  (E : OddZeta.PrimeLogs.GeometricInput T) (test : T.FixedLine) (S : Finset Nat.Primes) :
+  OddZeta.Asym.ResidueDiscrepancy S OddZeta.Approx.together ∧
+    OddZeta.Asym.ExactDiscrepancy S OddZeta.Approx.together ∧ OddZeta.Asym.LocalMinima S OddZeta.Approx.together
+'OddZeta.Asym.together_local_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Recovery.small_vector {A H Q : ℤ} {R : ℚ} {v : ℝ} {a m : ℤ} (hc : IsCoprime A H) (hp : 0 < H) (hq : 0 < Q)
+  (hR : ↑Q * R = ↑A / ↑H) (hm : |v - ↑m| ≤ 3 / 4) (ha : a ≠ m)
+  (hcost : ↑(R + ↑a / ↑Q).den * |v - ↑a| / ↑Q ≤ ↑H / (8 * √↑Q)) :
+  ∃ t, 0 < t ∧ Q ∣ (A + m * H) * t + H * (t * (a - m)) ∧ |↑t| ≤ √↑Q / 2 ∧ |↑(t * (a - m))| ≤ √↑Q / 2
+'OddZeta.Recovery.small_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Recovery.unique_small_correction {A H Q : ℤ} {R : ℚ} {v : ℝ} {a a' m : ℤ} (hc : IsCoprime A H) (hp : 0 < H)
+  (hq : 0 < Q) (hR : ↑Q * R = ↑A / ↑H) (hm : |v - ↑m| ≤ 3 / 4) (ha : a ≠ m) (ha' : a' ≠ m)
+  (hcost : ↑(R + ↑a / ↑Q).den * |v - ↑a| / ↑Q ≤ ↑H / (8 * √↑Q))
+  (hcost' : ↑(R + ↑a' / ↑Q).den * |v - ↑a'| / ↑Q ≤ ↑H / (8 * √↑Q)) : a = a'
+'OddZeta.Recovery.unique_small_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.BlockDigits.weighted {G M H b r u v : ℤ} (hG : G ∣ M) (hr : G ∣ r - b) (hv : M ∣ u * r - v) (hb : b ^ 2 ≤ H ^ 2)
+  (hH : 0 < H) (hu : u ^ 2 * H ≤ M) (hw : v ^ 2 ≤ M * H) (hgap : 4 * M * H < G ^ 2) : u * b = v
+'OddZeta.BlockDigits.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.BlockDigits.two_digits {S : Finset ℤ} {M H b c r s u v t z m : ℤ} {A B C : ℤ → ℤ}
+  (hc : (↑S).Pairwise fun p q => IsCoprime p q) (hp : ∀ p ∈ S, p ≠ 0) (hB : ∀ p ∈ S, IsCoprime p (B p))
+  (hC : ∀ p ∈ S, IsCoprime p (C p)) (hG : ∏ p ∈ S, p ∣ M) (hgap : 4 * M * H < (∏ p ∈ S, p) ^ 2) (hH : 0 < H)
+  (hb : b ^ 2 ≤ H ^ 2) (hc' : c ^ 2 ≤ H ^ 2) (hsignal : ∀ p ∈ S, p ^ 2 ∣ A p + B p * b + p * C p * c)
+  (hfirst : ∀ p ∈ S, p ∣ A p + B p * r) (hline : M ∣ u * r - v) (hu : u ^ 2 * H ≤ M) (hv : v ^ 2 ≤ M * H) (hu0 : u ≠ 0)
+  (hm : u * m = v) (hsecond : ∀ p ∈ S, p ^ 2 ∣ A p + B p * m + p * C p * s) (hline' : M ∣ t * s - z)
+  (ht : t ^ 2 * H ≤ M) (hz : z ^ 2 ≤ M * H) : m = b ∧ t * c = z
+'OddZeta.BlockDigits.two_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.RowInverse.Tails.support (T : OddZeta.RowInverse.Tails) {n k : ℕ} (hnk : n < k) (j t : ℕ) :
+  T.C n j - T.g n j * T.A n j < T.C k t - T.g n j * T.A k t
+'OddZeta.RowInverse.Tails.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.RowInverse.Tails.injective (T : OddZeta.RowInverse.Tails) :
+  Function.Injective fun p => (T.A p.1 p.2, T.C p.1 p.2)
+'OddZeta.RowInverse.Tails.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.RowInverse.Tails.decision (T : OddZeta.RowInverse.Tails) {n k j t : ℕ} (ha : T.A n (j + 1) ≤ T.A k t)
+  (hb : T.A k t ≤ T.A n j) :
+  have d := T.C k t - T.C n j - T.g n j * (T.A k t - T.A n j);
+  (n < k → 0 < d) ∧ (k < n → d < 0) ∧ (k = n → d = 0)
+'OddZeta.RowInverse.Tails.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.IntegralExtension.separated {B : Type} [AddCommGroup B] [Module.Finite ℤ B] {c : B}
+  (hc : c ∉ Submodule.torsion ℤ B) (h : ℕ) : ¬∀ (a : ℕ), 0 < a → ∃ y, 2 ^ h • c = 2 ^ a • y
+'OddZeta.IntegralExtension.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.IntegralExtension.nontorsion {B A : Type} [AddCommGroup B] [AddCommGroup A] [_root_.Module ℚ A] {c : B}
+  (s : OddZeta.Order) (x : A) (transfer : B →+ A) (d : ℤ) (hd : d ≠ 0) (htr : transfer c = (2 * d) • x)
+  (split : x = 0 → ∃ y, riemannZeta ↑↑s + ↑y * OddZeta.tau ^ ↑s = 0) : c ∉ Submodule.torsion ℤ B
+'OddZeta.IntegralExtension.nontorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.IntegralExtension.Comparison.nonsplit {s : OddZeta.Order} {b : OddZeta.Gamma → ℚ_[2]}
+  (E : OddZeta.IntegralExtension.Comparison s b) : ¬∃ u, ∀ (g : OddZeta.Gamma), b g + u * OddZeta.tate g ^ ↑s = u
+'OddZeta.IntegralExtension.Comparison.nonsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.IntegralExtension.Comparison.zero_row {s : OddZeta.Order} {b : OddZeta.Gamma → ℚ_[2]}
+  (E : OddZeta.IntegralExtension.Comparison s b) (q : Bool → ℚ_[2])
+  (hq : ∀ (g : OddZeta.Gamma), q false * b g + q true * OddZeta.tate g ^ ↑s = q true) : q = 0
+'OddZeta.IntegralExtension.Comparison.zero_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.IntegralExtension.Input.complex_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.IntegralExtension.Input R) (test : R.DualTest) :
+  AlgebraicIndependent (↥OddZeta.AlgNumbers) OddZeta.PrimeLogs.allValues
+'OddZeta.IntegralExtension.Input.complex_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.IntegralExtension.Input.joint_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.IntegralExtension.Input R) (test : R.DualTest) :
+  AlgebraicIndependent ↥OddZeta.AlgNumbers fun i => ↑(OddZeta.PrimeLogs.realValues i)
+'OddZeta.IntegralExtension.Input.joint_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.IntegralExtension.Input.seventh_dual {R : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (E : OddZeta.IntegralExtension.Input R) (test : R.DualTest) :
+  Transcendental ℚ (riemannZeta 7) ∧ Transcendental ℚ (OddZeta.zetaReal 7) ∧ Irrational (OddZeta.zetaReal 7)
+'OddZeta.IntegralExtension.Input.seventh_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.ray_phase {A k : ℕ} (hA : 0 < A) (hk : 0 < k) (L : ℝ) :
+  ∃ K b,
+    0 < K ∧
+      4 ≤ b ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ (e : ℕ),
+            ↑e ≤ L * Real.log ↑n →
+              |((↑A + 1) / ↑A) ^ (4 * e) * OddZeta.Witness.ray k A n e -
+                    (OddZeta.Asym.Ray.slope A k * ↑n + OddZeta.Asym.Ray.lambda A e k +
+                      OddZeta.Asym.Ray.rho A e k / ↑n)| ≤
+                K * (1 + ↑e) ^ b / ↑n ^ 2
+'OddZeta.Asym.Ray.ray_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.rho_ne {A k : ℕ} (hA : 0 < A) (hk : 0 < k) (e : ℕ) : OddZeta.Asym.Ray.rho A e k ≠ 0
+'OddZeta.Asym.Ray.rho_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.delay_degrees (A k : ℕ) :
+  (OddZeta.Asym.Ray.delayLambda A k).natDegree ≤ 2 ∧ (OddZeta.Asym.Ray.delayRho A k).natDegree ≤ 4
+'OddZeta.Asym.Ray.delay_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.delay_eval {A : ℕ} (hA : 0 < A) (e k : ℕ) :
+  (Polynomial.aeval (OddZeta.Asym.Ray.point A)) (Polynomial.eval (Polynomial.C ↑e) (OddZeta.Asym.Ray.delayLambda A k)) =
+      OddZeta.Asym.Ray.lambda A e k ∧
+    (Polynomial.aeval (OddZeta.Asym.Ray.point A)) (Polynomial.eval (Polynomial.C ↑e) (OddZeta.Asym.Ray.delayRho A k)) =
+      OddZeta.Asym.Ray.rho A e k
+'OddZeta.Asym.Ray.delay_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.joint_slopes {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} (E : OddZeta.PrimeLogs.GeometricInput T)
+  (test : T.FixedLine) {ι : Type} [Fintype ι] {l : ι → OddZeta.Asym.Ray.Label} (hl : Function.Injective l) :
+  LinearIndependent ℚ fun j => j.elim 1 fun i => OddZeta.Asym.Ray.leading (l i)
+'OddZeta.Asym.Ray.joint_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.uniform_fixed {ι : Type} [Fintype ι] (C : OddZeta.Curve.CoordinateSubspace) {A : ℕ} (hA : 0 < A)
+  {k : ι → ℕ} (hk : ∀ (i : ι), 0 < k i) (hi : Function.Injective k) (S : Finset Nat.Primes) :
+  OddZeta.Witness.FreeProduct S fun n i => OddZeta.Witness.ray (k i) A n
+'OddZeta.Asym.Ray.uniform_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.uniform_starts {ι : Type} [Fintype ι] {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} {ε : ℝ}
+  (C : OddZeta.Curve.CoordinateSubspace) (E : OddZeta.IntegralExtension.Input T) (test : T.DualTest)
+  {l : ι → OddZeta.Asym.Ray.Label} (hl : Function.Injective l) (S : Finset Nat.Primes) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (e : ι → ℕ) (a : ι → ℤ),
+      (∀ (i : ι), a i ≠ 0) →
+        ↑n ^ (-1 - ε) * ↑(OddZeta.Curve.sPart S n) * ∏ i, ↑(OddZeta.Curve.sPart S (a i).natAbs) <
+          ∏ i, |OddZeta.Asym.Ray.value (l i) n (e i) - ↑(a i)|
+'OddZeta.Asym.Ray.uniform_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.SingleRow.two_carry {p A n h e k : ℕ} [hp : Fact (Nat.Prime p)] (ha : OddZeta.SingleRow.Uncrossed p A n h e)
+  (hk : k + 2 < p) (hs : (A + 1) * (n + h) + e < p * p) (hc : p ≤ n % p + A * n % p) :
+  OddZeta.Kernel.Den.Agree p
+    (↑p ^ (k + 4 + n.centralBinom.factorization p) *
+      (OddZeta.SingleRow.row k A e (n + h) - OddZeta.SingleRow.row k A e n))
+    ((-1) ^ n * ↑p ^ (4 + n.centralBinom.factorization p) /
+          (OddZeta.Kernel.scale k * (↑(OddZeta.SingleRow.base n (A * n)) / 2)) *
+        OddZeta.SingleRow.seed k (A * n / p) (n / p + 1) *
+      OddZeta.SingleRow.short A n h e)
+'OddZeta.SingleRow.two_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.SingleRow.individual_rows_real {k A : ℕ} {C : ℝ} (hk : 0 < k) (hA : 0 < A) (hC : 0 ≤ C) :
+  ∃ T,
+    0 < T ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ (e : ℕ),
+          ↑e ≤ C * Real.log X →
+            ∀ (Δ : ℝ),
+              0 < Δ →
+                Δ ≤ X →
+                  ↑(OddZeta.SingleRow.realBad (fun n => ⨆ a, OddZeta.SingleRow.deviation k A e n a) X Δ).card ≤
+                    T * (X / Δ) ^ 3 * (1 + Real.log (X / Δ))
+'OddZeta.SingleRow.individual_rows_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.SingleRow.single_cost_real {k A : ℕ} (hk : 0 < k) (hA : 0 < A) (e : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  ∃ T,
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ∃ I,
+        ↑I.card ≤ T ∧
+          ∀ n ∈ OddZeta.SingleRow.realInterval X (2 * X),
+            n ∉ I →
+              (∀ (a : ℤ),
+                  |Real.log ↑(OddZeta.SingleRow.corrected k A e n a).den / ↑n - OddZeta.SingleRow.heightRate k A| < ε) ∧
+                0 < OddZeta.SingleRow.least k A e n ∧
+                  |Real.log (OddZeta.SingleRow.least k A e n) / ↑n - OddZeta.SingleRow.costRate k A| < ε
+'OddZeta.SingleRow.single_cost_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.SingleRow.three_consecutive {k : ℕ} (hk : 0 < k) (e : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∃ r, n ≤ r ∧ r ≤ n + 2 ∧ Real.exp ((OddZeta.SingleRow.tripleRate k - ε) * ↑n) ≤ OddZeta.SingleRow.least k 1 e r
+'OddZeta.SingleRow.three_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.SingleRow.cost_global_real {k : ℕ} (hk : 0 < k) (e : ℕ) (T : ℝ) :
+  ∃ V, ∀ (X : ℝ), 2 ≤ X → ↑{n ∈ Finset.Icc 1 ⌊X⌋₊ | OddZeta.SingleRow.least k 1 e n ≤ T}.card ≤ V * Real.log X
+'OddZeta.SingleRow.cost_global_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.SingleRow.diagonal_mean_real {k : ℕ} (hk : 0 < k) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ e ≤ 1, ∑ n ∈ OddZeta.SingleRow.realInterval X (2 * X), OddZeta.SingleRow.diagDeviation k e n ≤ C * X ^ (5 / 3)
+'OddZeta.SingleRow.diagonal_mean_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.SingleRow.diagonal_tail_real {k : ℕ} (hk : 0 < k) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ e ≤ 1,
+          ∀ (Δ : ℝ),
+            0 < Δ →
+              Δ ≤ X →
+                ↑(OddZeta.SingleRow.realBad (OddZeta.SingleRow.diagDeviation k e) X Δ).card ≤
+                  C * (X / Δ) ^ 3 * (1 + Real.log (X / Δ))
+'OddZeta.SingleRow.diagonal_tail_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.SingleRow.diagonal_local_real {k : ℕ} (hk : 0 < k) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ e ≤ 1,
+          ∀ (a L : ℝ),
+            X ≤ a →
+              a + L ≤ 2 * X →
+                (X / Real.log X) ^ (1 / 3) ≤ L →
+                  have I := OddZeta.SingleRow.realInterval a (a + L);
+                  0 < I.card ∧
+                    (∑ n ∈ I, OddZeta.SingleRow.diagDeviation k e n) / ↑I.card ≤
+                        C * X ^ (2 / 3) * Real.log X ^ (1 / 3) ∧
+                      (∑ n ∈ I, OddZeta.SingleRow.diagDeviation k e n) / L ≤ C * X ^ (2 / 3) * Real.log X ^ (1 / 3)
+'OddZeta.SingleRow.diagonal_local_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.SingleRow.moving_mean {k : ℕ} (hk : 3 ≤ k) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        (∑ N ∈ Finset.Ico n (3 * n), OddZeta.SingleRow.movingDeviation k n N) / ↑n ≤ C * ↑n ^ (2 / 3)
+'OddZeta.SingleRow.moving_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.SingleRow.carry_simultaneous (K : Finset ℕ) {η : ℝ} (hη : 0 < η) :
+  ∀ᶠ (M : ℕ) in Filter.atTop,
+    ∀ (n N : ℕ),
+      M = N + n →
+        ∀ (p : ℕ),
+          Nat.Prime p →
+            η * ↑M < ↑p →
+              p ≤ N % p + n % p →
+                ∀ k ∈ K,
+                  OddZeta.Kernel.Den.Good p (OddZeta.SingleRow.seed k (N / p) (n / p + 1)) ∧
+                    (OddZeta.Kernel.Den.Agree p (↑p ^ (k + 4 + n.centralBinom.factorization p) * OddZeta.Kernel.R k N n)
+                        0 ↔
+                      ↑(OddZeta.SingleRow.carrySum p (n % p) (N % p)) = 0)
+'OddZeta.SingleRow.carry_simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.SingleRow.fixed_mass {X H : ℝ} {A k e : ℕ} {I : Finset ℕ} {M : ℕ → Finset ℕ} (hA : 0 < A) (hx : 2 ≤ X)
+  (hX : 1 ≤ Real.log X) (hh : 0 < H) (hH : H ≤ X) (hi : I ⊆ OddZeta.SingleRow.realInterval X (2 * X))
+  (hd : ∀ n ∈ I, ∀ m ∈ I, n < m → ↑m - ↑n ≤ H) (hm : ∀ n ∈ I, M n ⊆ OddZeta.SingleRow.failed k A e n) :
+  have W := ∑ n ∈ I, OddZeta.SingleRow.mass (M n);
+  W ^ 2 ≤
+    Real.log 4 * 4 * ↑(A + 1) * X *
+      (W + ↑I.card ^ 2 * (OddZeta.SingleRow.overlapConstant A ↑e * OddZeta.SingleRow.entropy X H))
+'OddZeta.SingleRow.fixed_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.SingleRow.all_delays_real {k A : ℕ} {C : ℝ} (hk : 0 < k) (hA : 0 < A) (hC : 0 ≤ C) :
+  ∃ K,
+    0 < K ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        (∀ (e : ℕ),
+            ↑e ≤ C * Real.log X →
+              ∃ I,
+                ↑I.card ≤ K * Real.log X ^ 4 ∧
+                  ∀ n ∈ OddZeta.SingleRow.realInterval X (2 * X),
+                    n ∉ I → ∀ (a : ℤ), OddZeta.SingleRow.inBand k A e (OddZeta.SingleRow.realBudget X) n a) ∧
+          ∃ I,
+            ↑I.card ≤ K * (C + 1) * Real.log X ^ 5 ∧
+              ∀ n ∈ OddZeta.SingleRow.realInterval X (2 * X),
+                n ∉ I →
+                  ∀ (e : ℕ),
+                    ↑e ≤ C * Real.log X → ∀ (a : ℤ), OddZeta.SingleRow.inBand k A e (OddZeta.SingleRow.realBudget X) n a
+'OddZeta.SingleRow.all_delays_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.GraphSieve.fixed_real {ι : Type} {α β : ι → ℝ} {u : ℕ → ι → ℝ} {G : Finset (Option ι × Option ι)} [Fintype ι]
+  [Nonempty ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace) (S : Finset Nat.Primes)
+  (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField) (hi : LinearIndependent ℚ fun j => j.elim 1 α)
+  (hu : ∀ (i : ι), OddZeta.Asym.Err 1 fun n => u n i - (α i * ↑n + β i)) (hG : ∀ e ∈ G, e.1 ≠ e.2) :
+  OddZeta.GraphSieve.RealCount G S u
+    (OddZeta.Asym.partDensity S ^ (Fintype.card ι + 1) * OddZeta.GraphSieve.graphFactor G S)
+'OddZeta.GraphSieve.fixed_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.GraphSieve.phase_minima {ι : Type} [Fintype ι] {α β γ : ι → ℝ} {u : ℕ → ι → ℝ}
+  {G : Finset (Option ι × Option ι)} [Nonempty ι] [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) (h : ∀ (i : ι), OddZeta.Approx.PhaseData (fun n => u n i) (α i) (β i) (γ i))
+  (hi : LinearIndependent ℚ fun j => j.elim 1 α) (hG : ∀ e ∈ G, e.1 ≠ e.2) : OddZeta.GraphSieve.GraphMinima G S u
+'OddZeta.GraphSieve.phase_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.GraphSieve.linear_minima {ι : Type} [Fintype ι] {α : ι → ℝ} {G : Finset (Option ι × Option ι)} [Nonempty ι]
+  [DecidableEq ι] (H : OddZeta.Curve.CoordinateSubspace) (S : Finset Nat.Primes)
+  (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField) (hi : LinearIndependent ℚ fun j => j.elim 1 α)
+  (hG : ∀ e ∈ G, e.1 ≠ e.2) : OddZeta.GraphSieve.GraphMinima G S fun n i => α i * ↑n
+'OddZeta.GraphSieve.linear_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.GraphSieve.Units.sieved {ι ξ : Type} [Fintype ι] [DecidableEq ι] [Fintype ξ] [DecidableEq ξ]
+  {G : Finset (ι × ι)} {T : Finset (ι → ℤ)} {S : Finset Nat.Primes} {A : ξ → ι → ℤ} {d : ι → ℕ} {L K : ℕ} {V a : ℝ}
+  (hG : ∀ e ∈ G, e.1 ≠ e.2) (he : 0 < a) (he' : a ≤ 1) (hL : 0 < L) (h : OddZeta.GraphSieve.LatticeBounds G T A d L K V)
+  (hd : ∀ (i : ι), OddZeta.Curve.sPart S (d i) = d i) (ha : ∀ (j : ξ) (i : ι), ↑(d i) ∣ A j i)
+  (ht : ∀ z ∈ T, ∀ (i : ι), ↑(d i) ∣ z i) (hc : ∀ e ∈ G, (d e.1).Coprime (d e.2)) :
+  |↑(OddZeta.GraphSieve.survivors G (OddZeta.GraphSieve.Units.restrict S d T)).card -
+          OddZeta.GraphSieve.graphFactor G S * OddZeta.Asym.partDensity S ^ Fintype.card ι * ↑T.card| *
+      ↑L ≤
+    (1 + 2 * OddZeta.GraphSieve.Units.cost (Fintype.card ι) (Fintype.card ξ) S) * V * ↑L ^ a *
+          (1 + 2 * ↑(OddZeta.GraphSieve.tailCost G.card (Fintype.card ξ) K) + OddZeta.GraphSieve.mass G a) *
+        Real.exp (OddZeta.GraphSieve.mass G a) +
+      OddZeta.GraphSieve.Units.cost (Fintype.card ι) (Fintype.card ξ) S * V
+'OddZeta.GraphSieve.Units.sieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.GraphSieve.FiniteType.count {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι] {α β : ι → ℝ} {u : ℕ → ι → ℝ}
+  {a : ℝ} {G : Finset (Option ι × Option ι)} (hf : OddZeta.GraphSieve.FiniteType α a) (ha : 1 ≤ a)
+  (hu : ∀ (i : ι), OddZeta.Asym.Err 1 fun n => u n i - (α i * ↑n + β i)) (hG : ∀ e ∈ G, e.1 ≠ e.2) :
+  OddZeta.GraphSieve.TypedCount G u a
+'OddZeta.GraphSieve.FiniteType.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.GraphSieve.TypedCount.relative {a c γ σ : ℝ} {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι] {u : ℕ → ι → ℝ}
+  {G : Finset (Option ι × Option ι)} (hf : OddZeta.GraphSieve.TypedCount G u a) (ha : 1 ≤ a) {A η : ℝ} (hA : 0 ≤ A)
+  (hc : 0 < c) (hη : 0 < η) (hr : η < OddZeta.GraphSieve.typedGap a γ σ) :
+  ∃ K,
+    0 < K ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ {S : Finset Nat.Primes} {D : ℕ} {P : ι → ℕ} {h : ι → ℝ},
+          ↑(OddZeta.Curve.primeBase S) ≤ X ^ A →
+            OddZeta.Curve.sPart S D = D →
+              (∀ (i : ι), OddZeta.Curve.sPart S (P i) = P i) →
+                OddZeta.Witness.coprimeOn G D P →
+                  (∀ (i : ι), 0 < h i ∧ h i ≤ 1 / 2) →
+                    ↑(OddZeta.GraphSieve.commonModulus D P) ≤ X ^ γ →
+                      c * X ^ (-σ) ≤ OddZeta.GraphSieve.minimumWidth h →
+                        have ω :=
+                          OddZeta.GraphSieve.graphFactor G S * OddZeta.Asym.partDensity S ^ Fintype.card (Option ι);
+                        have V := OddZeta.GraphSieve.realVolume X D P h;
+                        0 < ω * V ∧ |↑(OddZeta.GraphSieve.realRows G S u X D P h).card / (ω * V) - 1| ≤ K * X ^ (-η)
+'OddZeta.GraphSieve.TypedCount.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.GraphSieve.grid_typed_orders {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι]
+  (h : OddZeta.Asym.LogTwoMeasure) {s : ι → ℕ} (hs : Function.Injective s) (hp : ∀ (i : ι), 4 ≤ s i) :
+  ∃ a,
+    1 ≤ a ∧
+      ∀ (G : Finset (Option ι × Option ι)),
+        (∀ e ∈ G, e.1 ≠ e.2) → OddZeta.GraphSieve.TypedCount G (fun n i => OddZeta.Kernel.gridPhase (s i - 3) 0 n) a
+'OddZeta.GraphSieve.grid_typed_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Primitive.count {ι : Type} [Fintype ι] {α : ι → ℝ} [Nonempty ι] (C : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hi : LinearIndependent ℚ fun j => j.elim 1 α) : OddZeta.Asym.Primitive.PrimitiveDiscrepancy S α
+'OddZeta.Asym.Primitive.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Primitive.minima {ι : Type} [Fintype ι] [Nonempty ι] {α : ι → ℝ} (C : OddZeta.Curve.CoordinateSubspace)
+  (S : Finset Nat.Primes) (hdim : 2 ≤ Fintype.card ι) (hF : ∀ (i : ι), ↑(α i) ∈ OddZeta.Curve.curvePeriodField)
+  (hi : LinearIndependent ℚ fun j => j.elim 1 α) : OddZeta.Asym.Primitive.PrimitiveMinima S α
+'OddZeta.Asym.Primitive.minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Primitive.for_periods {ι : Type} [Fintype ι] [Nonempty ι] (C : OddZeta.Curve.CoordinateSubspace)
+  (hi : AlgebraicIndependent ℚ OddZeta.PrimeLogs.realValues) (S : Finset Nat.Primes) (hdim : 2 ≤ Fintype.card ι)
+  {l : ι → Option (Nat.Primes ⊕ OddZeta.Order)} (hl : Function.Injective l) :
+  OddZeta.Asym.Primitive.FractionMinima S fun i => OddZeta.PrimeLogs.realValues (l i)
+'OddZeta.Asym.Primitive.for_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Primitive.periods {ι : Type} [Fintype ι] [Nonempty ι] {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  (C : OddZeta.Curve.CoordinateSubspace) (E : OddZeta.IntegralExtension.Input T) (test : T.DualTest)
+  (S : Finset Nat.Primes) (hdim : 2 ≤ Fintype.card ι) {l : ι → Option (Nat.Primes ⊕ OddZeta.Order)}
+  (hl : Function.Injective l) :
+  (∀ (i : ι),
+      OddZeta.Curve.reducedExponent (OddZeta.PrimeLogs.realValues (l i)) = 2 ∧
+        OddZeta.Curve.irrationalityExponent (OddZeta.PrimeLogs.realValues (l i)) = 2) ∧
+    OddZeta.Asym.Primitive.FractionMinima S fun i => OddZeta.PrimeLogs.realValues (l i)
+'OddZeta.Asym.Primitive.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.simultaneous {ι : Type} [Fintype ι] [Nonempty ι] {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]}
+  {G : Finset (Option ι × Option ι)} {δ ε : ℝ} (C : OddZeta.Curve.CoordinateSubspace)
+  (E : OddZeta.IntegralExtension.Input T) (test : T.DualTest) {l : ι → OddZeta.Asym.Ray.Label}
+  (hl : Function.Injective l) (S : Finset Nat.Primes) (hG : ∀ e ∈ G, e.1 ≠ e.2) (hδ : 0 < δ) (hε : 0 < ε) :
+  OddZeta.Asym.Ray.RealInfima G S (fun n i => OddZeta.Asym.Ray.value (l i) n) δ ε ∧
+    OddZeta.Asym.Ray.RealSelected G S (fun n i => OddZeta.Asym.Ray.value (l i) n)
+        (fun n i => OddZeta.Asym.Ray.denominator (l i) n) (fun n i => OddZeta.Asym.Ray.heightCenter (l i) n)
+        (fun i => OddZeta.Asym.Ray.rate (l i)) δ ε ∧
+      OddZeta.Asym.Ray.weighted G S l δ ε
+'OddZeta.Asym.Ray.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.simultaneous_fixed {ι : Type} [Fintype ι] [Nonempty ι] {G : Finset (Option ι × Option ι)} {δ ε : ℝ}
+  (C : OddZeta.Curve.CoordinateSubspace) {A : ℕ} (hA : 0 < A) {k : ι → ℕ} (hk : ∀ (i : ι), 0 < k i)
+  (hi : Function.Injective k) (S : Finset Nat.Primes) (hG : ∀ e ∈ G, e.1 ≠ e.2) (hδ : 0 < δ) (hε : 0 < ε) :
+  OddZeta.Asym.Ray.RealInfima G S (fun n i => OddZeta.Witness.ray (k i) A n) δ ε ∧
+    OddZeta.Asym.Ray.RealSelected G S (fun n i => OddZeta.Witness.ray (k i) A n)
+        (fun n i => OddZeta.Asym.Ray.correctedDen (k i) A 0 n) (fun n i => OddZeta.SingleRow.center (k i + 3) (A + 1) n)
+        (fun i => OddZeta.Asym.Ray.gridRate (k i) (A + 1)) δ ε ∧
+      OddZeta.Asym.Ray.oneBase G S A k δ ε
+'OddZeta.Asym.Ray.simultaneous_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.Executable.choose_eq {ι : Type} [Fintype ι] [Nonempty ι] (l : ι → OddZeta.Asym.Ray.Label)
+  (G : Finset (Option ι × Option ι)) (S : Finset Nat.Primes) (X D : ℕ) (P : ι → ℕ) :
+  OddZeta.Asym.Ray.Executable.choose l G S X D P =
+    OddZeta.Witness.select G S (OddZeta.Asym.Ray.trials l) (fun n i => OddZeta.Asym.Ray.denominator (l i) n)
+      (fun n i => OddZeta.Asym.Ray.heightCenter (l i) n) X D P
+'OddZeta.Asym.Ray.Executable.choose_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.Executable.fixed {ι : Type} [Fintype ι] [Nonempty ι] {G : Finset (Option ι × Option ι)} {δ ε : ℝ}
+  (C : OddZeta.Curve.CoordinateSubspace) {A : ℕ} (hA : 0 < A) {k : ι → ℕ} (hk : ∀ (i : ι), 0 < k i)
+  (hi : Function.Injective k) (S : Finset Nat.Primes) (hG : ∀ e ∈ G, e.1 ≠ e.2) (hδ : 0 < δ) (hε : 0 < ε) :
+  OddZeta.Asym.Ray.Selected G S (fun n i => OddZeta.Witness.ray (k i) A n)
+    (fun n i => OddZeta.Asym.Ray.Executable.gridTrial (k i) A (A + 1) n)
+    (fun n i => OddZeta.Asym.Ray.Executable.gridDen (k i) A n) (fun n i => OddZeta.SingleRow.center (k i + 3) (A + 1) n)
+    (fun i => OddZeta.Asym.Ray.gridRate (k i) (A + 1)) δ ε
+'OddZeta.Asym.Ray.Executable.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.Executable.mixed {ι : Type} [Fintype ι] {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} [Nonempty ι]
+  {G : Finset (Option ι × Option ι)} {δ ε : ℝ} (C : OddZeta.Curve.CoordinateSubspace)
+  (E : OddZeta.IntegralExtension.Input T) (test : T.DualTest) {l : ι → OddZeta.Asym.Ray.Label}
+  (hl : Function.Injective l) (S : Finset Nat.Primes) (hG : ∀ e ∈ G, e.1 ≠ e.2) (hδ : 0 < δ) (hε : 0 < ε) :
+  OddZeta.Asym.Ray.Selected G S (fun n i => OddZeta.Asym.Ray.value (l i) n) (OddZeta.Asym.Ray.Executable.values l)
+    (fun n i => OddZeta.Asym.Ray.Executable.denominators (l i) n) (fun n i => OddZeta.Asym.Ray.heightCenter (l i) n)
+    (fun i => OddZeta.Asym.Ray.rate (l i)) δ ε
+'OddZeta.Asym.Ray.Executable.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Asym.Ray.cleared_real {T : OddZeta.RowTheory OddZeta.Gamma ℚ_[2]} (C : OddZeta.Curve.CoordinateSubspace)
+  (E : OddZeta.IntegralExtension.Input T) (test : T.DualTest) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (X : ℝ) in Filter.atTop,
+    ∃ n b a,
+      X ≤ ↑n ∧
+        ↑n < 2 * X ∧
+          n.Coprime b.natAbs ∧
+            a ≠ 0 ∧
+              X ^ (-1 / 2 - ε) < |↑n * OddZeta.zetaReal 7 - ↑b| ∧
+                |↑n * OddZeta.zetaReal 7 - ↑b| ≤ X ^ (-1 / 2 + ε) ∧
+                  X ^ (-1 / 2 - ε) < |OddZeta.Kernel.gridPhase 4 0 n - ↑a| ∧
+                    |OddZeta.Kernel.gridPhase 4 0 n - ↑a| ≤ X ^ (-1 / 2 + ε) ∧
+                      |Real.log ↑(OddZeta.Asym.Ray.openingFraction n a).den / ↑n - (14 + 4 * Real.log 2)| < ε ∧
+                        |Real.log
+                                  (↑(OddZeta.Asym.Ray.openingFraction n a).den *
+                                    |OddZeta.zetaReal 7 - ↑(OddZeta.Asym.Ray.openingFraction n a)|) /
+                                ↑n -
+                              (14 - 6 * Real.log 2)| <
+                          ε
+'OddZeta.Asym.Ray.cleared_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.horizontal_local {η : ℝ} (hη : 0 < η) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (N : ℕ),
+      n ≤ N →
+        ∀ (p : ℕ),
+          Nat.Prime p →
+            η * ↑(N + n) < ↑p →
+              p ≤ N + n →
+                ¬p ∣ n * N →
+                  n % p + N % p < p →
+                    OddZeta.Kernel.Den.Agree p (↑p ^ 7 * OddZeta.Search.R7 n N)
+                        (OddZeta.Search.R7 (n / p) (N / p + 1)) ∧
+                      OddZeta.Kernel.Den.Good p (OddZeta.Search.R7 (n / p) (N / p + 1)) ∧
+                        (OddZeta.Search.R7 n N).den.factorization p = 7 ∧
+                          (OddZeta.Search.qmin n N).factorization p = 7 ∧
+                            (∀ (a : ℤ), (OddZeta.Search.q n N a).factorization p = 7) ∧
+                              (OddZeta.Search.Q n).factorization p = 5 * if p ≤ 2 * (n % p) then 1 else 0
+'OddZeta.Search.horizontal_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.height_ranges :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (N : ℕ),
+      n ≤ N →
+        N < 3 * n →
+          have y := Real.log (↑(OddZeta.Search.H n N) / √↑(OddZeta.Search.U n N)) / ↑n;
+          (2 * N ≤ 3 * n → 0.28 < y) ∧ (3 * n ≤ 2 * N → N ≤ 2 * n → 0.31 < y) ∧ (2 * n ≤ N → 0.70 < y)
+'OddZeta.Search.height_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.clearing_short {b : OddZeta.Search.Box} {X n N : ℕ} (hb : b.Valid) (hi : b.Inside n N) (hx : n < 2 * X)
+  (hu : N < 3 * n) (hs : b.span + 1 ≤ X) :
+  Real.log ↑b.clearing ≤ 1057 * (↑b.span + 1) * (1 + Real.log (↑X / (↑b.span + 1)))
+'OddZeta.Search.clearing_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.recovery_ratio :
+  ∃ δ,
+    0 < δ ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (N : ℕ),
+          n ≤ N →
+            N < 3 * n →
+              ↑(OddZeta.Search.qmin n N) ≤ OddZeta.Search.limit n N →
+                ∀ (b : OddZeta.Search.Box),
+                  b.Valid →
+                    b.Inside n N →
+                      ↑b.span ≤ δ * ↑n →
+                        2 * √(↑(OddZeta.Search.modulus b.primes) * ↑b.height) <
+                          ↑(OddZeta.Search.modulus b.primes) / ↑(OddZeta.Search.K0 n N)
+'OddZeta.Search.recovery_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.Phase.approx_error (B : ℕ) :
+  OddZeta.Asym.Ray.WindowErr 1 B 4 fun n e => OddZeta.Search.Phase.actual n e - ↑(OddZeta.Search.Phase.approx n e)
+'OddZeta.Search.Phase.approx_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.Phase.no_five (h : OddZeta.Asym.LogTwoMeasure) :
+  ∀ᶠ (M : ℕ) in Filter.atTop,
+    ∀ᶠ (Z : ℝ) in Filter.atTop,
+      ∀ {b c d : ℝ} {n m : Fin 5 → ℤ},
+        OddZeta.Search.Phase.Sizes Z (Z ^ M) (OddZeta.Asym.Ray.slope 1 4) c d →
+          (∀ (i : Fin 5), OddZeta.Search.Phase.Close Z (Z ^ M) (OddZeta.Asym.Ray.slope 1 4) b c d ↑(n i) ↑(m i)) →
+            ¬Function.Injective n
+'OddZeta.Search.Phase.no_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.Phase.unique (h : OddZeta.Asym.LogTwoMeasure) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (e j : ℕ), OddZeta.Search.Phase.Pass n e → OddZeta.Search.Phase.Pass n j → e = j
+'OddZeta.Search.Phase.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.Phase.through_spec {Y n e : ℕ} :
+  (n, e) ∈ OddZeta.Search.Phase.through Y ↔ 2 ≤ n ∧ n ≤ Y ∧ OddZeta.Search.Phase.Pass n e
+'OddZeta.Search.Phase.through_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.Phase.through_card (h : OddZeta.Asym.LogTwoMeasure) :
+  ∃ C, 0 < C ∧ ∀ (Y : ℕ), 2 ≤ Y → ↑(OddZeta.Search.Phase.through Y).card ≤ C * Real.log ↑Y
+'OddZeta.Search.Phase.through_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.Phase.Bisect.dyadic_bits :
+  ∃ C,
+    ∀ (d e : ℕ),
+      e ≤ d + 1 →
+        OddZeta.Search.Phase.Bisect.ArithmeticBounds (OddZeta.Search.Phase.signal (d + 1) e) (2 ^ d) (C * (d + 2))
+'OddZeta.Search.Phase.Bisect.dyadic_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.Phase.range_cost :
+  ∃ K b L,
+    ∀ (Y : ℕ),
+      ∑ j ∈ Finset.range (OddZeta.Search.E Y), OddZeta.Search.Phase.work j ≤
+        OddZeta.Search.E Y * (L + OddZeta.Search.Phase.allowance K b (OddZeta.Search.E Y))
+'OddZeta.Search.Phase.range_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.denominator_spec :
+  ∀ᶠ (X : ℕ) in Filter.atTop,
+    ∀ (n N : ℕ),
+      (n, N) ∈ OddZeta.Search.denominatorList X ↔
+        X ≤ n ∧ n < 2 * X ∧ n ≤ N ∧ N < 3 * n ∧ ↑(OddZeta.Search.qmin n N) ≤ OddZeta.Search.limit n N
+'OddZeta.Search.denominator_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.denominator_spacing :
+  ∃ δ,
+    0 < δ ∧
+      ∀ (Y : ℕ) (X : ℝ),
+        0 < X →
+          ∀ (n N m M : ℕ),
+            (n, N) ∈ OddZeta.Search.allDen Y →
+              (m, M) ∈ OddZeta.Search.allDen Y →
+                X ≤ ↑n → ↑n < 2 * X → X ≤ ↑m → ↑m < 2 * X → (n, N) ≠ (m, M) → δ * X < ↑(n.dist m) + ↑(N.dist M)
+'OddZeta.Search.denominator_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.answers_complete :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (Y : ℕ),
+      n ≤ Y →
+        ∀ (N : ℕ),
+          n ≤ N → ∀ (a : ℤ), OddZeta.Search.cost n N a ≤ Real.exp (↑n / 4) → (N, a) ∈ OddZeta.Search.answers Y n
+'OddZeta.Search.answers_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.bounded_list (h : OddZeta.Asym.LogTwoMeasure) :
+  (∃ K,
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (Y : ℕ),
+          n ≤ Y →
+            (OddZeta.Search.answers Y n).card ≤ K ∧
+              (∀ (N : ℕ) (a : ℤ),
+                  n ≤ N → OddZeta.Search.cost n N a ≤ Real.exp (↑n / 4) → (N, a) ∈ OddZeta.Search.answers Y n) ∧
+                (∀ (N : ℕ) (a : ℤ), (N, a) ∈ OddZeta.Search.answers Y n → n ≤ N ∧ N < 3 * n) ∧
+                  ∀ (N : ℕ), {z ∈ OddZeta.Search.answers Y n | z.1 = N}.card ≤ 2) ∧
+    (∃ C, 0 < C ∧ ∀ (Y : ℕ), 2 ≤ Y → ↑(OddZeta.Search.batch Y).card ≤ C * Real.log ↑Y) ∧
+      ∃ δ,
+        0 < δ ∧
+          ∀ (Y : ℕ) (X : ℝ),
+            0 < X →
+              ∀ (n N m M : ℕ),
+                (n, N) ∈ OddZeta.Search.allDen Y →
+                  (m, M) ∈ OddZeta.Search.allDen Y →
+                    X ≤ ↑n → ↑n < 2 * X → X ≤ ↑m → ↑m < 2 * X → (n, N) ≠ (m, M) → δ * X < ↑(n.dist m) + ↑(N.dist M)
+'OddZeta.Search.bounded_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.Split.batch_eq (Y : ℕ) : OddZeta.Search.Split.batch Y = OddZeta.Search.batch Y
+'OddZeta.Search.Split.batch_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.Split.bounded_list (h : OddZeta.Asym.LogTwoMeasure) :
+  (∃ K,
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ (Y : ℕ),
+          n ≤ Y →
+            (OddZeta.Search.Split.answers Y n).card ≤ K ∧
+              (∀ (N : ℕ) (a : ℤ),
+                  n ≤ N → OddZeta.Search.cost n N a ≤ Real.exp (↑n / 4) → (N, a) ∈ OddZeta.Search.Split.answers Y n) ∧
+                (∀ (N : ℕ) (a : ℤ), (N, a) ∈ OddZeta.Search.Split.answers Y n → n ≤ N ∧ N < 3 * n) ∧
+                  ∀ (N : ℕ), {z ∈ OddZeta.Search.Split.answers Y n | z.1 = N}.card ≤ 2) ∧
+    (∃ C, 0 < C ∧ ∀ (Y : ℕ), 2 ≤ Y → ↑(OddZeta.Search.Split.batch Y).card ≤ C * Real.log ↑Y) ∧
+      ∃ δ,
+        0 < δ ∧
+          ∀ (Y : ℕ) (X : ℝ),
+            0 < X →
+              ∀ (n N m M : ℕ),
+                (n, N) ∈ OddZeta.Search.Split.allDen Y →
+                  (m, M) ∈ OddZeta.Search.Split.allDen Y →
+                    X ≤ ↑n → ↑n < 2 * X → X ≤ ↑m → ↑m < 2 * X → (n, N) ≠ (m, M) → δ * X < ↑(n.dist m) + ↑(N.dist M)
+'OddZeta.Search.Split.bounded_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.Split.cut_input_bound {X : ℕ} (hx : 0 < X) {z : ℕ × ℕ} (hz : z ∈ OddZeta.Search.retained X) :
+  have b := OddZeta.Search.cut X z;
+  OddZeta.Search.Split.cornerBits (OddZeta.Search.Split.evaluate b.left b.lo) + OddZeta.Search.Width.tileData X b ≤
+    OddZeta.Search.Work.rowWidth 15 X
+'OddZeta.Search.Split.cut_input_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.Queries.clipped_dyadic {d : ℕ} (hd : 0 < d) : (OddZeta.Search.Queries.clipped (2 ^ d)).2 ≤ 460 * d ^ 6
+'OddZeta.Search.Queries.clipped_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.Search.Work.total_bound {A r : ℕ} (c : OddZeta.Search.Work.Rates A r) (k : ℕ) {Y : ℕ} (hy : 0 < Y) :
+  OddZeta.Search.Work.total c k Y ≤
+    962 * OddZeta.Search.Work.factor A r (k + 13) * Y * (OddZeta.Search.E Y + 1) ^ (r + 8)
+'OddZeta.Search.Work.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Binary.Paths.Selection.reach {K V W U : Type} [Field K] [AddCommGroup V] [_root_.Module K V] [AddCommGroup W]
+  [_root_.Module K W] [AddCommGroup U] [_root_.Module K U] {I O T : Type} {S : Set (Module.Dual K V)}
+  {P : OddZeta.V3.Binary.Paths K V W U I O T} {N n : ℕ} {L : OddZeta.V3.Binary.Truncation P.F P.Z N} [Fintype I]
+  [CharZero K] {v : Fin n → V} (A : OddZeta.V3.Binary.Paths.Selection L v)
+  (hs : ∀ (u : T), P.move u ∈ OddZeta.V3.TensorRow.stable S) (hw : P.Separated)
+  (ht : OddZeta.V3.Binary.Paths.Spanning L) {f : Module.Dual K V} (hf : f ∈ S)
+  (h0 : ∀ (i : I), f ((P.target i) (L.col [])) = 1) (b : Fin n → K) :
+  ∃ g ∈ OddZeta.V3.TensorRow.envelope S, (∀ (i : Fin n), g (v i) = b i) ∧ ∀ x ∈ P.fixedSpace, g x = f x
+'OddZeta.V3.Binary.Paths.Selection.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.TensorRow.move_nilpotent {K V : Type} [Field K] [AddCommGroup V] [_root_.Module K V] [CharZero K]
+  {S : Set (Module.Dual K V)} {M : Module.End K V} {d : ℕ} (hm : M ∈ OddZeta.V3.TensorRow.stable S)
+  (h : M ^ (d + 1) = 0) {f : Module.Dual K V} (hf : f ∈ OddZeta.V3.TensorRow.envelope S) (t : K) :
+  OddZeta.V3.TensorRow.orbitRow M f d t ∈ OddZeta.V3.TensorRow.envelope S
+'OddZeta.V3.TensorRow.move_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.GammaWeight.Arguments.degree {N : ℕ} [NeZero N] {J I : Type} [Fintype J] [Fintype I]
+  {B : IntermediateField ℚ ℂ} (hn : 2 ≤ N) (hp : ↑Real.pi ∈ B) (ha : OddZeta.V3.GammaToric.Available B N) (x : J → ℚ)
+  (hx : ∀ (j : J), OddZeta.V3.GammaWeight.Nonpole (x j)) (h : ∀ (j : J), (x j).den ∣ N) (e : I → J → ℤ) :
+  Algebra.trdeg ↥B ↥(OddZeta.V3.Beta.generated (↥B) (OddZeta.V3.GammaWeight.Arguments.value x ∘ e)) =
+    ↑(Module.finrank ℚ ↥(Submodule.span ℚ (Set.range (OddZeta.V3.GammaWeight.Arguments.weights hn x h ∘ e))))
+'OddZeta.V3.GammaWeight.Arguments.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.IncompleteBeta.level_eq {q : ℕ} {t : ℝ} {B : IntermediateField ℚ ℂ} (hB : algebraicClosure ℚ ℂ ≤ B)
+  (hlog : ∀ z ∈ algebraicClosure ℚ ℂ, z ≠ 0 → Complex.log z ∈ B) (hq : 0 < q) (ht : t ∈ Set.Ioo 0 1)
+  (ht' : ↑t ∈ algebraicClosure ℚ ℂ) :
+  IntermediateField.adjoin (↥B) (OddZeta.V3.IncompleteBeta.level q t) =
+    IntermediateField.adjoin (↥B) (OddZeta.V3.IncompleteBeta.reduced q t)
+'OddZeta.V3.IncompleteBeta.level_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.OrdinaryMix.WindowValues.Seven.selected {p : ℕ} (C : OddZeta.Curve.CoordinateSubspace) (hp : Nat.Prime p)
+  (ho : 2 < p) (A : OddZeta.V3.Character.Systems)
+  (t : ∀ (p : Finset Nat.Primes) (J : Finset OddZeta.V3.Character.Index), (A.rows p J).FixedLine)
+  (L : OddZeta.V3.Lerch.Canonical.DirectOrdinary) :
+  OddZeta.V3.OrdinaryMix.Examples.Selected 14
+      (OddZeta.V3.OrdinaryMix.WindowValues.labels (OddZeta.V3.OrdinaryMix.WindowValues.Seven.readings p)) ∧
+    OddZeta.V3.OrdinaryMix.Examples.Selected 15
+      (OddZeta.V3.OrdinaryMix.extend OddZeta.V3.OrdinaryMix.Examples.two
+        (OddZeta.V3.OrdinaryMix.WindowValues.labels (OddZeta.V3.OrdinaryMix.WindowValues.Seven.readings p)))
+'OddZeta.V3.OrdinaryMix.WindowValues.Seven.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Symplectic.Planes.joint {Γ K I B : Type} [Group Γ] [Field K] {J : I → Type}
+  {ρ : OddZeta.V3.Elliptic.Action Γ K I} {c : Γ → OddZeta.V3.Elliptic.Block K J} {r : Γ → B → K} [CharZero K]
+  [Fintype I] [(i : I) → Fintype (J i)] [(i : I) → LinearOrder (J i)] {z : Γ → OddZeta.V3.Elliptic.Centre K J}
+  [Fintype B] (old : OddZeta.V3.Symplectic.Covered 0 r)
+  (hr : ∀ (H : Subgroup Γ), H.index ≠ 0 → OddZeta.V3.Period.Cyclic H r) (hc : OddZeta.V3.Elliptic.Crossed ρ c)
+  (hz : OddZeta.V3.Elliptic.Lifted ρ c z) (ho : OddZeta.V3.Elliptic.OpenImage ρ)
+  (hi : OddZeta.V3.Elliptic.KummerIndependent ρ c)
+  (hR : ∀ (H : Subgroup Γ), H.index ≠ 0 → OddZeta.V3.Elliptic.OpenImage (OddZeta.V3.Symplectic.Planes.restrict ρ H))
+  (n : ℕ) (tr : OddZeta.V3.Period.Transport (OddZeta.V3.Period.geometricRow ρ c z n)) (H : Subgroup Γ)
+  (hH : H.index ≠ 0) : OddZeta.V3.Period.Cyclic H fun g j => r g j.1 * OddZeta.V3.Period.geometricRow ρ c z n g j.2
+'OddZeta.V3.Symplectic.Planes.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.FermatDisk.coefficient_bound {p a q : ℕ} [Fact (Nat.Prime p)] (ha : 0 < a) (haq : a < q) {t : ℚ_[p]}
+  (ht : ‖t‖ ≤ (↑p)⁻¹) (z : ℤ_[p]) {n : ℕ} (hn : 1 ≤ n) : ‖OddZeta.V3.FermatDisk.summand q a t z n‖ ≤ (2 * ↑q / ↑p) ^ n
+'OddZeta.V3.FermatDisk.coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.symmetry {m s t : ℝ} (hm : m ∈ Set.Ioo 0 1) (hs : s ∈ Set.Icc 0 1) (ht : t ∈ Set.Icc 0 1) :
+  OddZeta.V3.Legendre.Forms.A m t * OddZeta.V3.Legendre.Forms.P m s t -
+      (OddZeta.V3.Legendre.Forms.A m t + OddZeta.V3.Legendre.Forms.G m t) * OddZeta.V3.Legendre.Forms.F m s =
+    OddZeta.V3.Legendre.Forms.A m s * OddZeta.V3.Legendre.Forms.P m t s -
+      (OddZeta.V3.Legendre.Forms.A m s + OddZeta.V3.Legendre.Forms.G m s) * OddZeta.V3.Legendre.Forms.F m t
+'OddZeta.V3.Legendre.Forms.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.complete_third {m t : ℝ} (hm : m ∈ Set.Ioo 0 1) (ht : t ∈ Set.Ioo 0 1) :
+  OddZeta.V3.Legendre.Forms.P m 1 t =
+    ((OddZeta.V3.Legendre.Forms.A m t + OddZeta.V3.Legendre.Forms.G m t) * OddZeta.V3.Legendre.Forms.K m -
+        OddZeta.V3.Legendre.Forms.E m * OddZeta.V3.Legendre.Forms.F m t) /
+      OddZeta.V3.Legendre.Forms.A m t
+'OddZeta.V3.Legendre.Forms.complete_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.relative_field {I L : Type} {J : I → Type} [(i : I) → LinearOrder (J i)]
+  {B : IntermediateField ℚ ℂ} (D : OddZeta.V3.Legendre.Samples J) (hB : algebraicClosure ℚ ℂ ≤ B)
+  (b : L → OddZeta.V3.Legendre.Third.Square J) :
+  OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.base B D)) (OddZeta.V3.Legendre.Third.value D ∘ b) =
+    OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.base B D))
+      (OddZeta.V3.Legendre.Third.chosen D (Set.range (OddZeta.V3.Legendre.Third.forget ∘ b)))
+'OddZeta.V3.Legendre.Third.relative_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.chosen_independent {I : Type} {J : I → Type} [(i : I) → LinearOrder (J i)]
+  {B : IntermediateField ℚ ℂ} {D : OddZeta.V3.Legendre.Samples J} (hi : AlgebraicIndependent (↥B) D.numbers)
+  (S : Set (OddZeta.V3.Legendre.Third.Pair J)) :
+  AlgebraicIndependent (↥(OddZeta.V3.Legendre.Third.base B D)) (OddZeta.V3.Legendre.Third.chosen D S)
+'OddZeta.V3.Legendre.Third.chosen_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.relative_rank {I L : Type} {J : I → Type} [(i : I) → LinearOrder (J i)]
+  {B : IntermediateField ℚ ℂ} {D : OddZeta.V3.Legendre.Samples J} [Fintype I] [(i : I) → Fintype (J i)]
+  (hB : algebraicClosure ℚ ℂ ≤ B) (hi : AlgebraicIndependent (↥B) D.numbers)
+  (b : L → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.base B D)
+      ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.base B D)) (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+    ↑(Set.range (OddZeta.V3.Legendre.Third.forget ∘ b)).ncard
+'OddZeta.V3.Legendre.Third.relative_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.square_increment {I : Type} {J : I → Type} [(i : I) → LinearOrder (J i)]
+  {B : IntermediateField ℚ ℂ} [Fintype I] [(i : I) → Fintype (J i)] (D : OddZeta.V3.Legendre.Samples J)
+  (hB : algebraicClosure ℚ ℂ ≤ B) (hT : 2 * ↑Real.pi * Complex.I ∈ B)
+  (data :
+    ∀ (N : ℕ) (d : OddZeta.V3.Period.Slice I (OddZeta.V3.Period.Affine J) N → ↥B),
+      Nonempty (OddZeta.V3.Period.GeometricTest D.M (OddZeta.V3.Period.pathValues D) N d)) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.base B D)
+      ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.base B D)) (OddZeta.V3.Legendre.Third.value D)) =
+    ↑(∑ i, (Fintype.card (J i) + 1).choose 2)
+'OddZeta.V3.Legendre.Third.square_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.explicit_three_kinds {B : IntermediateField ℚ ℂ} {I : Type} {J : I → Type}
+  [(i : I) → LinearOrder (J i)] [Fintype I] [(i : I) → Fintype (J i)] {p : I → ℕ} (hp : ∀ (i : I), Nat.Prime (p i))
+  (ho : ∀ (i : I), 2 < p i) (hd : Function.Injective p) (f : (i : I) → J i → ℕ)
+  (hi : ∀ (i : I), Function.Injective (f i)) (hB : algebraicClosure ℚ ℂ ≤ B) (hT : 2 * ↑Real.pi * Complex.I ∈ B)
+  (cm : ∀ (N : ℕ), Nonempty (OddZeta.V3.CM.Cover B OddZeta.V3.CM.periods N)) {isCM : WeierstrassCurve ℚ → Prop}
+  {isogenous : WeierstrassCurve ℚ → WeierstrassCurve ℚ → Prop} (crit : OddZeta.V3.Legendre.Criteria isCM isogenous)
+  (data :
+    (∀ (i : I), ¬isCM (OddZeta.V3.Legendre.curve (p i))) →
+      (∀ (i j : I), i ≠ j → ¬isogenous (OddZeta.V3.Legendre.curve (p i)) (OddZeta.V3.Legendre.curve (p j))) →
+        OddZeta.V3.Legendre.Prepared hp f →
+          OddZeta.V3.Legendre.Shared.Geometry B OddZeta.V3.CM.periods (OddZeta.V3.Legendre.samples hp f)) :
+  OddZeta.V3.Legendre.Shared.Joint B (OddZeta.V3.Legendre.samples hp f)
+'OddZeta.V3.Legendre.explicit_three_kinds' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.arbitrary_bound {B : IntermediateField ℚ ℂ} {I : Type} {J : I → Type} [(i : I) → LinearOrder (J i)]
+  [Fintype I] [(i : I) → Fintype (J i)] (D : OddZeta.V3.Legendre.Samples J) (hB : algebraicClosure ℚ ℂ ≤ B)
+  (hT : 2 * ↑Real.pi * Complex.I ∈ B) {L : Type} (b : L → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥B
+      ↥(OddZeta.V3.Beta.generated (↥B) (OddZeta.V3.Legendre.Third.table D OddZeta.V3.Legendre.gammaPair b)) ≤
+    ↑(2 + ∑ i, (3 + 2 * OddZeta.V3.Legendre.Forms.Abel.pointRank ⋯ (D.t i)) +
+        (Set.range (OddZeta.V3.Legendre.Third.forget ∘ b)).ncard)
+'OddZeta.V3.Legendre.arbitrary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Character.joint (D : OddZeta.V3.Character.Systems)
+  (test : ∀ (p : Finset Nat.Primes) (s : Finset OddZeta.V3.Character.Index), (D.rows p s).FixedLine) :
+  AlgebraicIndependent (↥OddZeta.AlgNumbers) OddZeta.V3.Character.values
+'OddZeta.V3.Character.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Lerch.Canonical.finite_degree {J : Finset OddZeta.V3.Lerch.Index}
+  {A : OddZeta.V3.Lerch.Selection (OddZeta.V3.Lerch.Canonical.first J)}
+  {B : OddZeta.V3.Lerch.Selection (OddZeta.V3.Lerch.Canonical.second J)} (G : OddZeta.V3.Lerch.Canonical.Comparisons)
+  (rows : OddZeta.V3.Lerch.Canonical.Rows ⋯ A B) :
+  Algebra.trdeg ↥OddZeta.V3.Lerch.comparisonField
+      ↥(IntermediateField.adjoin (↥OddZeta.V3.Lerch.comparisonField) (Set.range (OddZeta.V3.Lerch.entries J))) =
+    ↑(OddZeta.V3.Lerch.newCount J (OddZeta.V3.Lerch.Canonical.valuations J).matrix
+        (OddZeta.V3.Lerch.Canonical.exteriorReadings J).matrix)
+'OddZeta.V3.Lerch.Canonical.finite_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Lerch.Canonical.finite_joint {J : Finset OddZeta.V3.Lerch.Index}
+  {A : OddZeta.V3.Lerch.Selection (OddZeta.V3.Lerch.Canonical.first J)}
+  {B : OddZeta.V3.Lerch.Selection (OddZeta.V3.Lerch.Canonical.second J)} (C : OddZeta.V3.Character.Systems)
+  (tc : ∀ (p : Finset Nat.Primes) (s : Finset OddZeta.V3.Character.Index), (C.rows p s).FixedLine)
+  (G : OddZeta.V3.Lerch.Canonical.Comparisons) (rows : OddZeta.V3.Lerch.Canonical.Rows ⋯ A B) :
+  AlgebraicIndependent (↥OddZeta.AlgNumbers) (Sum.elim (OddZeta.V3.Lerch.entries J) OddZeta.V3.Character.values) ↔
+    (∀ i ∈ J, ¬i.Cubic) ∧
+      LinearIndependent (↥OddZeta.AlgNumbers) (OddZeta.V3.Lerch.Canonical.valuations J).matrix ∧
+        LinearIndependent (↥OddZeta.AlgNumbers) (OddZeta.V3.Lerch.Canonical.exteriorReadings J).matrix
+'OddZeta.V3.Lerch.Canonical.finite_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Lerch.Primitive.full_list {m n : ℕ} {q : Nat.Primes} (hm : 3 ≤ m) (ha : Odd m ∨ 4 ∣ m)
+  (H : OddZeta.V3.Lerch.Primitive.Divisor q m n) (hF : OddZeta.V3.Lerch.Primitive.FullFactor q m n)
+  (hs : OddZeta.V3.Lerch.Primitive.Short (↑q) m n) : OddZeta.V3.Lerch.Primitive.FullList (↑q) m n
+'OddZeta.V3.Lerch.Primitive.full_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.clearing_exists {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] (s : D.Selection) (i : I) (k : J i) :
+  Nonempty (OddZeta.V3.Legendre.Third.Dependent.Clearing s i k)
+'OddZeta.V3.Legendre.Third.Dependent.clearing_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Principal.differential {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection}
+  {C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k}
+  (f : OddZeta.V3.Legendre.Third.Dependent.Principal C) : OddZeta.V3.Legendre.Third.Dependent.Differential s
+'OddZeta.V3.Legendre.Third.Dependent.Principal.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Principal.Closed.exact_twice {I : Type} {J : I → Type}
+  {D : OddZeta.V3.Legendre.Samples J} [(i : I) → Fintype (J i)] {s : D.Selection}
+  {C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k}
+  {f : OddZeta.V3.Legendre.Third.Dependent.Principal C} (hf : f.Closed) (i : I) (j k : J i) :
+  OddZeta.V3.Legendre.Third.Dependent.T D ⟨i, (j, k)⟩ =
+    OddZeta.V3.Legendre.Third.Dependent.quad s ⟨i, (j, k)⟩ + f.differential.total ⟨i, (j, k)⟩ -
+          ↑(hf.q i k) * ↑(OddZeta.V3.Legendre.Forms.E (D.m i)) * OddZeta.V3.Legendre.Third.Dependent.first D i j -
+        ↑(hf.q i j) * ↑(OddZeta.V3.Legendre.Forms.E (D.m i)) * OddZeta.V3.Legendre.Third.Dependent.first D i k +
+      ↑(hf.q i j) * ↑(hf.q i k) * ↑(OddZeta.V3.Legendre.Forms.E (D.m i)) * ↑(OddZeta.V3.Legendre.Forms.K (D.m i))
+'OddZeta.V3.Legendre.Third.Dependent.Principal.Closed.exact_twice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Principal.Closed.symmetric {I : Type} {J : I → Type}
+  {D : OddZeta.V3.Legendre.Samples J} [(i : I) → Fintype (J i)] {s : D.Selection}
+  {C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k}
+  {f : OddZeta.V3.Legendre.Third.Dependent.Principal C} (hf : f.Closed) (i : I) (j k : J i) :
+  f.differential.total ⟨i, (j, k)⟩ = f.differential.total ⟨i, (k, j)⟩
+'OddZeta.V3.Legendre.Third.Dependent.Principal.Closed.symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Differential.geometric_adjoined {I : Type} {J : I → Type}
+  {D : OddZeta.V3.Legendre.Samples J} [(i : I) → Fintype (J i)] {s : D.Selection} [(i : I) → LinearOrder (J i)]
+  [Fintype I] {U : Type} [Fintype U] {E : IntermediateField ℚ ℂ} {W : Type} {w : W → ℂ}
+  (g : OddZeta.V3.Legendre.Third.Dependent.Differential s) (t : OddZeta.V3.Legendre.Third.Dependent.Tests s E w)
+  (hE : algebraicClosure ℚ ℂ ≤ E) (hT : 2 * ↑Real.pi * Complex.I ∈ E)
+  (hL :
+    ∀ (p : OddZeta.V3.Legendre.Third.Square J),
+      g.L p ∈ OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)) w)
+  (b : U → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)) w)
+      ↥(OddZeta.V3.Beta.generated
+          (↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)) w))
+          (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+    ↑(Module.finrank ℚ ↥(Submodule.span ℚ (Set.range (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b))))
+'OddZeta.V3.Legendre.Third.Dependent.Differential.geometric_adjoined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Complement.rank {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection} {g : OddZeta.V3.Legendre.Third.Dependent.Differential s}
+  {H : Submodule ↥OddZeta.AlgNumbers ℂ} {E : IntermediateField ℚ ℂ} [(i : I) → LinearOrder (J i)] [Fintype I]
+  {G K : Type} [Group G] [Field K] {R : OddZeta.RowTheory G K} (c : OddZeta.V3.Legendre.Third.Dependent.Complement g H)
+  (t : OddZeta.V3.Legendre.Third.Dependent.Tests s E c.w) (hE : algebraicClosure ℚ ℂ ≤ E)
+  (hT : 2 * ↑Real.pi * Complex.I ∈ E) (hH : ∀ x ∈ H, x ∈ E) (test : R.FixedLine)
+  (present : OddZeta.V3.RowExpansion R (↥E) c.w c.move) {U : Type} [Fintype U]
+  (b : U → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)
+      ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D))
+          (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+    ↑(Module.finrank ↥OddZeta.AlgNumbers ↥(Submodule.span (↥OddZeta.AlgNumbers) (Set.range (c.matrix ∘ b))))
+'OddZeta.V3.Legendre.Third.Dependent.Complement.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Complement.full {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection} {g : OddZeta.V3.Legendre.Third.Dependent.Differential s}
+  {H : Submodule ↥OddZeta.AlgNumbers ℂ} {E : IntermediateField ℚ ℂ} [(i : I) → LinearOrder (J i)] [Fintype I]
+  {G K : Type} [Group G] [Field K] {R : OddZeta.RowTheory G K} (c : OddZeta.V3.Legendre.Third.Dependent.Complement g H)
+  (t : OddZeta.V3.Legendre.Third.Dependent.Tests s E c.w) (hE : algebraicClosure ℚ ℂ ≤ E)
+  (hT : 2 * ↑Real.pi * Complex.I ∈ E) (hH : ∀ x ∈ H, x ∈ E) (test : R.FixedLine)
+  (present : OddZeta.V3.RowExpansion R (↥E) c.w c.move) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)
+      ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D))
+          (OddZeta.V3.Legendre.Third.value D)) =
+    ↑(∑ i, (OddZeta.V3.Legendre.Forms.Abel.pointRank ⋯ (D.t i) + 1).choose 2 +
+        Module.finrank ↥OddZeta.AlgNumbers ↥(Submodule.span (↥OddZeta.AlgNumbers) (Set.range (⇑H.mkQ ∘ g.L))))
+'OddZeta.V3.Legendre.Third.Dependent.Complement.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Differential.early_kernel {I : Type} {J : I → Type}
+  {D : OddZeta.V3.Legendre.Samples J} [(i : I) → Fintype (J i)] {s : D.Selection} [(i : I) → LinearOrder (J i)]
+  [Fintype I] {U : Type} [Fintype U] {E : IntermediateField ℚ ℂ}
+  (g : OddZeta.V3.Legendre.Third.Dependent.Differential s) (hE : algebraicClosure ℚ ℂ ≤ E)
+  (hT : 2 * ↑Real.pi * Complex.I ∈ E) (t : OddZeta.V3.Legendre.Third.Dependent.Tests s E g.L)
+  (b : U → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)
+      ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D))
+          (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+    ↑(Module.finrank ℚ ↥(Submodule.span ℚ (Set.range (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b)))) +
+      Algebra.trdeg ↥E
+        ↥(OddZeta.V3.Beta.generated (↥E)
+            (OddZeta.V3.Legendre.Third.Dependent.Kernel.remainder
+              (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b) (g.total ∘ b)))
+'OddZeta.V3.Legendre.Third.Dependent.Differential.early_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.Legendre.LogBridge.selected {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection} {E : IntermediateField ℚ ℂ} [Fintype I] [(i : I) → LinearOrder (J i)]
+  (g : OddZeta.V3.Legendre.Third.Dependent.Differential s) (h : OddZeta.V3.Legendre.LogBridge.Tower E)
+  (t : OddZeta.V3.Legendre.LogBridge.Comparison)
+  (data : OddZeta.V3.Legendre.Third.Dependent.Tests s E (OddZeta.V3.Legendre.LogBridge.chosen g).w) {U : Type}
+  [Fintype U] (b : U → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)
+      ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D))
+          (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+    ↑(Module.finrank ↥OddZeta.AlgNumbers
+        ↥(Submodule.span (↥OddZeta.AlgNumbers) (Set.range (OddZeta.V3.Legendre.LogBridge.formalRow g ∘ b))))
+'OddZeta.V3.Legendre.LogBridge.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.full {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection} {E : IntermediateField ℚ ℂ} [Fintype I] [(i : I) → LinearOrder (J i)]
+  (g : OddZeta.V3.Legendre.Third.Dependent.Differential s) (h : OddZeta.V3.Legendre.LogBridge.Tower E)
+  (t : OddZeta.V3.Legendre.LogBridge.Comparison)
+  (data : OddZeta.V3.Legendre.Third.Dependent.Tests s E (OddZeta.V3.Legendre.LogBridge.chosen g).w) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)
+      ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D))
+          (OddZeta.V3.Legendre.Third.value D)) =
+    ↑(∑ i, (OddZeta.V3.Legendre.Forms.Abel.pointRank ⋯ (D.t i) + 1).choose 2 +
+        Module.finrank ↥OddZeta.AlgNumbers
+          ↥(Submodule.span (↥OddZeta.AlgNumbers)
+              (Set.range (⇑OddZeta.V3.Legendre.LogBridge.prior.mkQ ∘ OddZeta.V3.Legendre.LogBridge.poleClass g))))
+'OddZeta.V3.Legendre.LogBridge.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.Tower.complement {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection} {g : OddZeta.V3.Legendre.Third.Dependent.Differential s}
+  {E : IntermediateField ℚ ℂ} (h : OddZeta.V3.Legendre.LogBridge.Tower E) (t : OddZeta.V3.Legendre.LogBridge.Comparison)
+  (c : OddZeta.V3.Legendre.Third.Dependent.Complement g OddZeta.V3.Legendre.LogBridge.known) :
+  AlgebraicIndependent (↥E) c.w
+'OddZeta.V3.Legendre.LogBridge.Tower.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.formal_independent {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection} {g : OddZeta.V3.Legendre.Third.Dependent.Differential s}
+  (c : OddZeta.V3.Legendre.Third.Dependent.Complement g OddZeta.V3.Legendre.LogBridge.known) :
+  LinearIndependent (↥OddZeta.AlgNumbers)
+    (⇑OddZeta.V3.Legendre.LogBridge.prior.mkQ ∘ OddZeta.V3.Legendre.LogBridge.poleClass g ∘ ⇑c.pick)
+'OddZeta.V3.Legendre.LogBridge.formal_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.Quarter.third_tangent {m s : ℝ} (hm : m ∈ Set.Ioo 0 1) (hs : s ∈ Set.Icc 0 1) :
+  4 * OddZeta.V3.Legendre.Forms.Quarter.d m * OddZeta.V3.Legendre.Forms.P m s (OddZeta.V3.Legendre.Forms.Quarter.t m) =
+    Real.log (-OddZeta.V3.Legendre.Forms.Quarter.g m s) +
+      2 * (1 + OddZeta.V3.Legendre.Forms.Quarter.d m) * OddZeta.V3.Legendre.Forms.F m s
+'OddZeta.V3.Legendre.Forms.Quarter.third_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.Quarter.F_t {m : ℝ} (hm : m ∈ Set.Ioo 0 1) :
+  OddZeta.V3.Legendre.Forms.F m (OddZeta.V3.Legendre.Forms.Quarter.t m) = OddZeta.V3.Legendre.Forms.K m / 2
+'OddZeta.V3.Legendre.Forms.Quarter.F_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.Quarter.G_t {m : ℝ} (hm : m ∈ Set.Ioo 0 1) :
+  OddZeta.V3.Legendre.Forms.G m (OddZeta.V3.Legendre.Forms.Quarter.t m) =
+    (OddZeta.V3.Legendre.Forms.E m + 1 - OddZeta.V3.Legendre.Forms.Quarter.d m) / 2
+'OddZeta.V3.Legendre.Forms.Quarter.G_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.Quarter.diagonal {m : ℝ} (hm : m ∈ Set.Ioo 0 1) :
+  OddZeta.V3.Legendre.Forms.F m (OddZeta.V3.Legendre.Forms.Quarter.t m) = OddZeta.V3.Legendre.Forms.K m / 2 ∧
+    OddZeta.V3.Legendre.Forms.G m (OddZeta.V3.Legendre.Forms.Quarter.t m) =
+        (OddZeta.V3.Legendre.Forms.E m + 1 - OddZeta.V3.Legendre.Forms.Quarter.d m) / 2 ∧
+      OddZeta.V3.Legendre.Forms.P m (OddZeta.V3.Legendre.Forms.Quarter.t m) (OddZeta.V3.Legendre.Forms.Quarter.t m) =
+        (Real.log (OddZeta.V3.Legendre.Forms.Quarter.d m) +
+            (1 + OddZeta.V3.Legendre.Forms.Quarter.d m) * OddZeta.V3.Legendre.Forms.K m) /
+          (4 * OddZeta.V3.Legendre.Forms.Quarter.d m)
+'OddZeta.V3.Legendre.Forms.Quarter.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.Quarter.log_third :
+  Real.log (-OddZeta.V3.Legendre.Forms.Quarter.g (1 / 3) (OddZeta.V3.Legendre.Forms.Quarter.t (1 / 3))) / 4 =
+    (Real.log 2 - Real.log 3) / 8
+'OddZeta.V3.Legendre.Forms.Quarter.log_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.Quarter.log_three_fourths :
+  Real.log (-OddZeta.V3.Legendre.Forms.Quarter.g (3 / 4) (OddZeta.V3.Legendre.Forms.Quarter.t (3 / 4))) / 4 =
+    -Real.log 2 / 4
+'OddZeta.V3.Legendre.Forms.Quarter.log_three_fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.Quarter.log_five_ninths :
+  Real.log (-OddZeta.V3.Legendre.Forms.Quarter.g (5 / 9) (OddZeta.V3.Legendre.Forms.Quarter.t (5 / 9))) / 4 =
+    (Real.log 2 - Real.log 3) / 4
+'OddZeta.V3.Legendre.Forms.Quarter.log_five_ninths' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.LogProduct.readings_degree {K E : Type} [Field K] [Field E] [Algebra K E] {x y : E} [CharZero E]
+  (h : AlgebraicIndependent K ![x, y]) : Algebra.trdeg ↥K⟮x * y⟯ ↥(↥K⟮x * y⟯)⟮-x / 4, (x - y) / 4⟯ = 1
+'OddZeta.V3.LogProduct.readings_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.LogProduct.readings_linear {K E : Type} [Field K] [Field E] [Algebra K E] {x y : E} [CharZero E] [CharZero K]
+  (h : AlgebraicIndependent K ![x, y]) {a b : K} (hne : a ≠ 0 ∨ b ≠ 0) :
+  Transcendental (↥K⟮x * y⟯) (a • (-x / 4) + b • ((x - y) / 4))
+'OddZeta.V3.LogProduct.readings_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Shear.normalized {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection}
+  {C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k}
+  {f : OddZeta.V3.Legendre.Third.Dependent.Principal C} (hf : f.Closed) (p : OddZeta.V3.Legendre.Third.Square J) :
+  OddZeta.V3.Legendre.Third.Dependent.Shear.U D p =
+    OddZeta.V3.Legendre.Third.Dependent.Shear.project s (OddZeta.V3.Legendre.Third.Dependent.Shear.U D) p +
+      f.differential.total p
+'OddZeta.V3.Legendre.Third.Dependent.Shear.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Shear.change_reading {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s t : D.Selection}
+  {C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k}
+  {C' : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing t i k}
+  {f : OddZeta.V3.Legendre.Third.Dependent.Principal C} {g : OddZeta.V3.Legendre.Third.Dependent.Principal C'}
+  (hf : f.Closed) (hg : g.Closed) (p : OddZeta.V3.Legendre.Third.Square J) :
+  g.differential.total p =
+    f.differential.total p - OddZeta.V3.Legendre.Third.Dependent.Shear.project t f.differential.total p
+'OddZeta.V3.Legendre.Third.Dependent.Shear.change_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Shear.change_class {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s t : D.Selection}
+  {C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k}
+  {C' : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing t i k}
+  {f : OddZeta.V3.Legendre.Third.Dependent.Principal C} {g : OddZeta.V3.Legendre.Third.Dependent.Principal C'}
+  (hf : f.Closed) (hg : g.Closed) (p : OddZeta.V3.Legendre.Third.Square J) :
+  OddZeta.V3.Legendre.LogBridge.totalClass g.differential p =
+    OddZeta.V3.Legendre.LogBridge.totalClass f.differential p -
+      OddZeta.V3.Legendre.Third.Dependent.Shear.project t (OddZeta.V3.Legendre.LogBridge.totalClass f.differential) p
+'OddZeta.V3.Legendre.Third.Dependent.Shear.change_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Shear.class_kernel {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s t : D.Selection}
+  {C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k}
+  {C' : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing t i k}
+  {f : OddZeta.V3.Legendre.Third.Dependent.Principal C} {g : OddZeta.V3.Legendre.Third.Dependent.Principal C'}
+  [(i : I) → LinearOrder (J i)] [Fintype I] (hf : f.Closed) (hg : g.Closed) {A : Type} [Fintype A]
+  (b : A → OddZeta.V3.Legendre.Third.Square J)
+  (a : OddZeta.V3.Legendre.Third.Dependent.Kernel.Relations (OddZeta.V3.Legendre.Third.Dependent.symmetricRow t ∘ b)) :
+  (OddZeta.V3.Legendre.Third.Dependent.Kernel.evaluate (OddZeta.V3.Legendre.LogBridge.totalClass g.differential ∘ b))
+      ↑a =
+    (OddZeta.V3.Legendre.Third.Dependent.Kernel.evaluate (OddZeta.V3.Legendre.LogBridge.totalClass f.differential ∘ b))
+      ↑a
+'OddZeta.V3.Legendre.Third.Dependent.Shear.class_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Shear.algebraic_kernel {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s t : D.Selection}
+  {C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k}
+  {C' : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing t i k}
+  {f : OddZeta.V3.Legendre.Third.Dependent.Principal C} {g : OddZeta.V3.Legendre.Third.Dependent.Principal C'}
+  [(i : I) → LinearOrder (J i)] [Fintype I] (hf : f.Closed) (hg : g.Closed) {A : Type} [Fintype A]
+  (b : A → OddZeta.V3.Legendre.Third.Square J) (c : A → ↥OddZeta.AlgNumbers)
+  (hc : ∑ a, c a • (OddZeta.V3.Legendre.LogBridge.formalRow g.differential (b a)).1 = 0) :
+  ∑ a, c a • OddZeta.V3.Legendre.LogBridge.totalClass g.differential (b a) =
+    ∑ a, c a • OddZeta.V3.Legendre.LogBridge.totalClass f.differential (b a)
+'OddZeta.V3.Legendre.Third.Dependent.Shear.algebraic_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Shear.equivalence {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s t : D.Selection}
+  {C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k}
+  {C' : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing t i k}
+  {f : OddZeta.V3.Legendre.Third.Dependent.Principal C} {g : OddZeta.V3.Legendre.Third.Dependent.Principal C'}
+  [(i : I) → LinearOrder (J i)] [Fintype I] (hf : f.Closed) (hg : g.Closed) :
+  OddZeta.V3.Legendre.Third.Dependent.Shear.Space s ≃ₗ[↥OddZeta.AlgNumbers]
+    OddZeta.V3.Legendre.Third.Dependent.Shear.Space t
+'OddZeta.V3.Legendre.Third.Dependent.Shear.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Shear.transport_row {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s t : D.Selection}
+  {C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k}
+  {C' : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing t i k}
+  {f : OddZeta.V3.Legendre.Third.Dependent.Principal C} {g : OddZeta.V3.Legendre.Third.Dependent.Principal C'}
+  [(i : I) → LinearOrder (J i)] [Fintype I] (hf : f.Closed) (hg : g.Closed) (p : OddZeta.V3.Legendre.Third.Square J) :
+  (OddZeta.V3.Legendre.Third.Dependent.Shear.transport s g.differential)
+      (OddZeta.V3.Legendre.LogBridge.formalRow f.differential p) =
+    OddZeta.V3.Legendre.LogBridge.formalRow g.differential p
+'OddZeta.V3.Legendre.Third.Dependent.Shear.transport_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Shear.rank_eq {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s t : D.Selection}
+  {C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k}
+  {C' : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing t i k}
+  {f : OddZeta.V3.Legendre.Third.Dependent.Principal C} {g : OddZeta.V3.Legendre.Third.Dependent.Principal C'}
+  [(i : I) → LinearOrder (J i)] [Fintype I] (hf : f.Closed) (hg : g.Closed) {A : Type}
+  (b : A → OddZeta.V3.Legendre.Third.Square J) :
+  Module.finrank ↥OddZeta.AlgNumbers
+      ↥(Submodule.span (↥OddZeta.AlgNumbers) (Set.range (OddZeta.V3.Legendre.LogBridge.formalRow f.differential ∘ b))) =
+    Module.finrank ↥OddZeta.AlgNumbers
+      ↥(Submodule.span (↥OddZeta.AlgNumbers) (Set.range (OddZeta.V3.Legendre.LogBridge.formalRow g.differential ∘ b)))
+'OddZeta.V3.Legendre.Third.Dependent.Shear.rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.quintic_infinite.{u_1} {K : Type u_1} [Field K] [CharZero K] [DecidableEq K] {a : K}
+  (ha : a ^ 5 - a - 1 = 0) {P : OddZeta.V3.Legendre.Points K 3}
+  (hx : OddZeta.V3.Legendre.QuinticDyadic.coord P = 1 / (6 * a)) : ¬IsOfFinAddOrder P
+'OddZeta.V3.Legendre.QuinticDyadic.quintic_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.real_infinite {a : ℝ} (ha : a ^ 5 - a - 1 = 0) (hm : 1 / 3 ∈ Set.Ioo 0 1)
+  (hs : 1 / (2 * a) ∈ Set.Ioo 0 1) : ¬IsOfFinAddOrder (OddZeta.V3.Legendre.Forms.Abel.affine hm ⋯)
+'OddZeta.V3.Legendre.QuinticDyadic.real_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.marked_infinite {a : ℝ} (ha : a ^ 5 - a - 1 = 0) (ha1 : 1 < a) :
+  ¬IsOfFinAddOrder
+      (OddZeta.V3.Legendre.Forms.Abel.marked OddZeta.V3.Legendre.QuinticDyadic.marked_infinite._proof_1 (1 / (2 * a)))
+'OddZeta.V3.Legendre.QuinticDyadic.marked_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.marked_eq_pole {m : ℝ} (hm : m ∈ Set.Ioo 0 1) :
+  OddZeta.V3.Legendre.Forms.Abel.marked hm (OddZeta.V3.Legendre.Forms.Quarter.t m) =
+    OddZeta.V3.Legendre.QuinticDyadic.quarterPole hm
+'OddZeta.V3.Legendre.QuinticDyadic.marked_eq_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.double_pole {m : ℝ} (hm : m ∈ Set.Ioo 0 1) :
+  2 • OddZeta.V3.Legendre.QuinticDyadic.quarterPole hm = OddZeta.V3.Legendre.QuinticDyadic.branch hm
+'OddZeta.V3.Legendre.QuinticDyadic.double_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.double_endpoint {m : ℝ} (hm : m ∈ Set.Ioo 0 1) :
+  2 • OddZeta.V3.Legendre.QuinticDyadic.quarterEndpoint hm = OddZeta.V3.Legendre.QuinticDyadic.branch hm
+'OddZeta.V3.Legendre.QuinticDyadic.double_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.endpoint_order {m : ℝ} (hm : m ∈ Set.Ioo 0 1) :
+  addOrderOf (OddZeta.V3.Legendre.QuinticDyadic.quarterEndpoint hm) = 4
+'OddZeta.V3.Legendre.QuinticDyadic.endpoint_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.pole_order {m : ℝ} (hm : m ∈ Set.Ioo 0 1) :
+  addOrderOf (OddZeta.V3.Legendre.QuinticDyadic.quarterPole hm) = 4
+'OddZeta.V3.Legendre.QuinticDyadic.pole_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.marked_order {m : ℝ} (hm : m ∈ Set.Ioo 0 1) :
+  addOrderOf (OddZeta.V3.Legendre.Forms.Abel.marked hm (OddZeta.V3.Legendre.Forms.Quarter.t m)) = 4
+'OddZeta.V3.Legendre.QuinticDyadic.marked_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.pair_span (a : ℝ) (hm : 1 / 3 ∈ Set.Ioo 0 1) :
+  Submodule.span ℚ
+      (Set.range
+        (OddZeta.V3.Legendre.Forms.Abel.rationalPoint hm ∘
+          ![1 / (2 * a), OddZeta.V3.Legendre.Forms.Quarter.t (1 / 3)])) =
+    ℚ ∙ OddZeta.V3.Legendre.Forms.Abel.rationalPoint hm (1 / (2 * a))
+'OddZeta.V3.Legendre.QuinticDyadic.pair_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.pair_rank {a : ℝ} (ha : a ^ 5 - a - 1 = 0) (ha1 : 1 < a) :
+  OddZeta.V3.Legendre.Forms.Abel.pointRank OddZeta.V3.Legendre.QuinticDyadic.quintic_rational_ne._proof_1
+      ![1 / (2 * a), OddZeta.V3.Legendre.Forms.Quarter.t (1 / 3)] =
+    1
+'OddZeta.V3.Legendre.QuinticDyadic.pair_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.third_j_nonintegral : ¬IsIntegral ℤ (OddZeta.V3.Legendre.curve 3).j
+'OddZeta.V3.Legendre.QuinticDyadic.third_j_nonintegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.QuinticDyadic.third_nonCM {CM : WeierstrassCurve ℚ → Prop}
+  {Isogenous : WeierstrassCurve ℚ → WeierstrassCurve ℚ → Prop} (H : OddZeta.V3.Legendre.Criteria CM Isogenous) :
+  ¬CM (OddZeta.V3.Legendre.curve 3)
+'OddZeta.V3.Legendre.QuinticDyadic.third_nonCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Quintic.irreducible : Irreducible OddZeta.V3.Legendre.Quintic.poly
+'OddZeta.V3.Legendre.Quintic.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Quintic.exists_swap.{u_1, u_2} {K : Type u_1} [Field K] [NumberField K] [IsGalois ℚ K]
+  {T : Type u_2} [Fintype T] [DecidableEq T] (hc : Fintype.card T = 5) (r : T → K) (hr : Function.Injective r)
+  (hp : ∀ (i : T), r i ^ 5 - r i - 1 = 0) (ρ : Gal(K/ℚ) →* Equiv.Perm T)
+  (ha : ∀ (σ : Gal(K/ℚ)) (i : T), r ((ρ σ) i) = σ (r i)) : ∃ σ, (ρ σ).IsSwap
+'OddZeta.V3.Legendre.Quintic.exists_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Quintic.full_symmetric : ∃ ρ, Function.Bijective ⇑ρ
+'OddZeta.V3.Legendre.Quintic.full_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Quintic.gal_not_solvable : ¬Group.IsSolvable OddZeta.V3.Legendre.Quintic.poly.Gal
+'OddZeta.V3.Legendre.Quintic.gal_not_solvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Quintic.not_radical.{u_1} {E : Type u_1} [Field E] [Algebra ℚ E] {x : E} (hx : x ^ 5 - x - 1 = 0) :
+  x ∉ solvableByRad ℚ E
+'OddZeta.V3.Legendre.Quintic.not_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.Quarter.quintic_tangent_exclusion {a : ℝ} (ha : 1 < a) (har : ↑a ∉ solvableByRad ℚ ℂ) {n : ℤ}
+  (hn : n ≠ 0) :
+  ↑(OddZeta.V3.Legendre.Forms.Quarter.g (1 / 3) (1 / (2 * a)) / OddZeta.V3.Legendre.Forms.Quarter.g (1 / 3) 0) ^ n ∉
+    solvableByRad ℚ ℂ
+'OddZeta.V3.Legendre.Forms.Quarter.quintic_tangent_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.Quarter.quintic_example :
+  ∃ a ∈ Set.Ioo 1 2,
+    a ^ 5 - a - 1 = 0 ∧
+      0 < OddZeta.V3.Legendre.Forms.Quarter.quinticArgument a ∧
+        ↑(OddZeta.V3.Legendre.Forms.Quarter.quinticArgument a) ∈ algebraicClosure ℚ ℂ ∧
+          ∀ (n : ℤ), n ≠ 0 → ↑(OddZeta.V3.Legendre.Forms.Quarter.quinticArgument a) ^ n ∉ solvableByRad ℚ ℂ
+'OddZeta.V3.Legendre.Forms.Quarter.quintic_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.Quarter.branch_exp {m x : ℝ} (hm : m ∈ Set.Ioo 0 1) (hx : x ∈ Set.Icc 0 1) :
+  Complex.exp (OddZeta.V3.Legendre.Forms.Quarter.branch m x - OddZeta.V3.Legendre.Forms.Quarter.branch m 0) =
+    ↑(OddZeta.V3.Legendre.Forms.Quarter.g m x / OddZeta.V3.Legendre.Forms.Quarter.g m 0)
+'OddZeta.V3.Legendre.Forms.Quarter.branch_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Forms.Quarter.branch_deriv {m x : ℝ} (hm : m ∈ Set.Ioo 0 1) (hx : x ∈ Set.Ioo 0 1) :
+  HasDerivAt (OddZeta.V3.Legendre.Forms.Quarter.branch m)
+    (2 * ↑(OddZeta.V3.Legendre.Forms.xi m (OddZeta.V3.Legendre.Forms.Quarter.t m) x) -
+      2 * (1 + ↑(OddZeta.V3.Legendre.Forms.Quarter.d m)) * ↑(OddZeta.V3.Legendre.Forms.omega m x))
+    x
+'OddZeta.V3.Legendre.Forms.Quarter.branch_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.prior_le_radical_kernel :
+  OddZeta.V3.Legendre.LogBridge.prior ≤ OddZeta.V3.Legendre.LogBridge.radicalProjection.ker
+'OddZeta.V3.Legendre.LogBridge.prior_le_radical_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.quarterPole_mark_mem :
+  OddZeta.V3.Legendre.LogBridge.quarterPole (OddZeta.V3.Legendre.Forms.Quarter.t (1 / 3)) ∈
+    OddZeta.V3.Legendre.LogBridge.prior
+'OddZeta.V3.Legendre.LogBridge.quarterPole_mark_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.quarterPole_quintic_not_mem {a : ℝ} (ha : 1 < a) (hp : a ^ 5 - a - 1 = 0) :
+  OddZeta.V3.Legendre.LogBridge.quarterPole (1 / (2 * a)) ∉ OddZeta.V3.Legendre.LogBridge.prior
+'OddZeta.V3.Legendre.LogBridge.quarterPole_quintic_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.read_quarterPole_quintic {a : ℝ} (ha : 1 < a) (hp : a ^ 5 - a - 1 = 0) :
+  OddZeta.V3.Legendre.LogBridge.reading (OddZeta.V3.Legendre.LogBridge.quarterPole (1 / (2 * a))) =
+    ↑(Real.log (OddZeta.V3.Legendre.Forms.Quarter.quinticArgument a)) / 4
+'OddZeta.V3.Legendre.LogBridge.read_quarterPole_quintic' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.read_quarterPole_integral {a : ℝ} (ha : 1 < a) (hp : a ^ 5 - a - 1 = 0) :
+  OddZeta.V3.Legendre.LogBridge.reading (OddZeta.V3.Legendre.LogBridge.quarterPole (1 / (2 * a))) =
+    ↑(OddZeta.V3.Legendre.Forms.Quarter.d (1 / 3) *
+          OddZeta.V3.Legendre.Forms.P (1 / 3) (1 / (2 * a)) (OddZeta.V3.Legendre.Forms.Quarter.t (1 / 3)) -
+        (1 + OddZeta.V3.Legendre.Forms.Quarter.d (1 / 3)) / 2 * OddZeta.V3.Legendre.Forms.F (1 / 3) (1 / (2 * a)))
+'OddZeta.V3.Legendre.LogBridge.read_quarterPole_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.quintic_pole_rank.{u_1} {a : ℝ} {I : Type u_1} (ha : 1 < a) (hp : a ^ 5 - a - 1 = 0)
+  (L : I → OddZeta.V3.Legendre.LogBridge.V) (hs : OddZeta.V3.Legendre.LogBridge.quarterPole (1 / (2 * a)) ∈ Set.range L)
+  (he :
+    ∀ (i : I),
+      L i = 0 ∨
+        L i = OddZeta.V3.Legendre.LogBridge.quarterPole (OddZeta.V3.Legendre.Forms.Quarter.t (1 / 3)) ∨
+          L i = OddZeta.V3.Legendre.LogBridge.quarterPole (1 / (2 * a))) :
+  Module.finrank ↥OddZeta.AlgNumbers
+      ↥(Submodule.span (↥OddZeta.AlgNumbers) (Set.range (⇑OddZeta.V3.Legendre.LogBridge.prior.mkQ ∘ L))) =
+    1
+'OddZeta.V3.Legendre.LogBridge.quintic_pole_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.quintic_log_transcendental {a : ℝ} {E : IntermediateField ℚ ℂ}
+  (h : OddZeta.V3.Legendre.LogBridge.Tower E) (c : OddZeta.V3.Legendre.LogBridge.Comparison) (ha : 1 < a)
+  (hp : a ^ 5 - a - 1 = 0) : Transcendental (↥E) (↑(Real.log (OddZeta.V3.Legendre.Forms.Quarter.quinticArgument a)) / 4)
+'OddZeta.V3.Legendre.LogBridge.quintic_log_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.quintic_difference_transcendental {a : ℝ} {E : IntermediateField ℚ ℂ}
+  (h : OddZeta.V3.Legendre.LogBridge.Tower E) (c : OddZeta.V3.Legendre.LogBridge.Comparison) (ha : 1 < a)
+  (hp : a ^ 5 - a - 1 = 0) :
+  Transcendental ↥E
+    ↑(OddZeta.V3.Legendre.Forms.Quarter.d (1 / 3) *
+          OddZeta.V3.Legendre.Forms.P (1 / 3) (1 / (2 * a)) (OddZeta.V3.Legendre.Forms.Quarter.t (1 / 3)) -
+        (1 + OddZeta.V3.Legendre.Forms.Quarter.d (1 / 3)) / 2 * OddZeta.V3.Legendre.Forms.F (1 / 3) (1 / (2 * a)))
+'OddZeta.V3.Legendre.LogBridge.quintic_difference_transcendental' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.OrdinaryMix.free_product {ι : Type} [Fintype ι] {l : ι → OddZeta.V3.OrdinaryMix.Coordinate}
+  (C : OddZeta.Curve.CoordinateSubspace) (hL : OddZeta.V3.OrdinaryMix.Periods l)
+  (hi : OddZeta.V3.OrdinaryMix.InitialLI l) (S : Finset Nat.Primes) :
+  OddZeta.Witness.FreeProduct S (OddZeta.V3.OrdinaryMix.values l)
+'OddZeta.V3.OrdinaryMix.free_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.OrdinaryMix.simultaneous {ι : Type} [Fintype ι] [Nonempty ι] {G : Finset (Option ι × Option ι)}
+  {l : ι → OddZeta.V3.OrdinaryMix.Coordinate} {δ ε : ℝ} (C : OddZeta.Curve.CoordinateSubspace)
+  (hL : OddZeta.V3.OrdinaryMix.Periods l) (hi : OddZeta.V3.OrdinaryMix.InitialLI l) (S : Finset Nat.Primes)
+  (hG : ∀ z ∈ G, z.1 ≠ z.2) (hδ : 0 < δ) (hε : 0 < ε) :
+  OddZeta.Witness.FreeProduct S (OddZeta.V3.OrdinaryMix.values l) ∧
+    OddZeta.Asym.Ray.RealInfima G S (OddZeta.V3.OrdinaryMix.values l) δ ε ∧
+      OddZeta.Asym.Ray.Infima G S (OddZeta.V3.OrdinaryMix.values l) δ ε ∧
+        OddZeta.V3.OrdinaryMix.RealRows G S l δ ε ∧
+          ∀ (e : ι → OddZeta.V3.OrdinaryMix.Enclosure),
+            OddZeta.V3.OrdinaryMix.Encloses l e → OddZeta.V3.OrdinaryMix.ComputedRows G S l e δ ε
+'OddZeta.V3.OrdinaryMix.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.OrdinaryMix.computed_rows {ι : Type} [Fintype ι] [Nonempty ι] {G : Finset (Option ι × Option ι)}
+  {l : ι → OddZeta.V3.OrdinaryMix.Coordinate} {e : ι → OddZeta.V3.OrdinaryMix.Enclosure} {δ ε : ℝ}
+  (C : OddZeta.Curve.CoordinateSubspace) (hL : OddZeta.V3.OrdinaryMix.Periods l)
+  (hi : OddZeta.V3.OrdinaryMix.InitialLI l) (he : OddZeta.V3.OrdinaryMix.Encloses l e) (S : Finset Nat.Primes)
+  (hG : ∀ z ∈ G, z.1 ≠ z.2) (hδ : 0 < δ) (hε : 0 < ε) : OddZeta.V3.OrdinaryMix.ComputedRows G S l e δ ε
+'OddZeta.V3.OrdinaryMix.computed_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Differential.kernel_degree {I : Type} {J : I → Type}
+  {D : OddZeta.V3.Legendre.Samples J} [(i : I) → Fintype (J i)] {s : D.Selection} [(i : I) → LinearOrder (J i)]
+  [Fintype I] {B : IntermediateField ℚ ℂ} {U : Type} [Fintype U]
+  (g : OddZeta.V3.Legendre.Third.Dependent.Differential s) (h : OddZeta.V3.Legendre.Third.Dependent.Ground D B)
+  (hi : AlgebraicIndependent (↥(OddZeta.V3.Beta.generated (↥B) g.L)) (OddZeta.V3.Legendre.Third.Dependent.triangle s))
+  (b : U → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥B ↥(OddZeta.V3.Beta.generated (↥B) (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+    ↑(Module.finrank ℚ ↥(Submodule.span ℚ (Set.range (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b)))) +
+      Algebra.trdeg ↥B
+        ↥(OddZeta.V3.Beta.generated (↥B)
+            (OddZeta.V3.Legendre.Third.Dependent.Kernel.remainder
+              (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b) (g.total ∘ b)))
+'OddZeta.V3.Legendre.Third.Dependent.Differential.kernel_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Differential.decomposition {I : Type} {J : I → Type}
+  {D : OddZeta.V3.Legendre.Samples J} [(i : I) → Fintype (J i)] {s : D.Selection} [(i : I) → LinearOrder (J i)]
+  [Fintype I] {B : IntermediateField ℚ ℂ} {U : Type} [Fintype U]
+  (g : OddZeta.V3.Legendre.Third.Dependent.Differential s) (h : OddZeta.V3.Legendre.Third.Dependent.Ground D B)
+  {L : IntermediateField ↥B ℂ} (hL : ∀ (p : OddZeta.V3.Legendre.Third.Square J), g.L p ∈ L)
+  (hi : AlgebraicIndependent (↥L) (OddZeta.V3.Legendre.Third.Dependent.triangle s))
+  (b : U → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥B ↥(OddZeta.V3.Beta.generated (↥B) (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+    ↑(Module.finrank ℚ ↥(Submodule.span ℚ (Set.range (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b)))) +
+      Algebra.trdeg ↥B
+        ↥(OddZeta.V3.Beta.generated (↥B)
+            (OddZeta.V3.Legendre.Third.Dependent.Kernel.remainder
+              (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b) (g.total ∘ b)))
+'OddZeta.V3.Legendre.Third.Dependent.Differential.decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Differential.relative_kernel {I : Type} {J : I → Type}
+  {D : OddZeta.V3.Legendre.Samples J} [(i : I) → Fintype (J i)] {s : D.Selection} [(i : I) → LinearOrder (J i)]
+  [Fintype I] {U : Type} [Fintype U] {E H : IntermediateField ℚ ℂ}
+  (g : OddZeta.V3.Legendre.Third.Dependent.Differential s) (hE : algebraicClosure ℚ ℂ ≤ E)
+  (hT : 2 * ↑Real.pi * Complex.I ∈ E) (h : E ≤ H) (hL : ∀ (p : OddZeta.V3.Legendre.Third.Square J), g.L p ∈ H)
+  (hi : AlgebraicIndependent (↥H) (D.restrict s.S).numbers) (b : U → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)
+      ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D))
+          (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+    ↑(Module.finrank ℚ ↥(Submodule.span ℚ (Set.range (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b)))) +
+      Algebra.trdeg ↥E
+        ↥(OddZeta.V3.Beta.generated (↥E)
+            (OddZeta.V3.Legendre.Third.Dependent.Kernel.remainder
+              (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b) (g.total ∘ b)))
+'OddZeta.V3.Legendre.Third.Dependent.Differential.relative_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Differential.arbitrary {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection} [(i : I) → LinearOrder (J i)] [Fintype I] {U : Type} [Fintype U]
+  {E H : IntermediateField ℚ ℂ} (g : OddZeta.V3.Legendre.Third.Dependent.Differential s) (hE : algebraicClosure ℚ ℂ ≤ E)
+  (hT : 2 * ↑Real.pi * Complex.I ∈ E) (h : E ≤ H) (hL : ∀ (p : OddZeta.V3.Legendre.Third.Square J), g.L p ∈ H)
+  (data :
+    (∀ (i : I), OddZeta.V3.Legendre.IndependentModTorsion fun j => OddZeta.V3.Legendre.Forms.Abel.marked ⋯ (D.t i ↑j)) →
+      ∀ (N : ℕ) (d : OddZeta.V3.Period.Slice I (OddZeta.V3.Period.Affine fun i => ↑(s.S i)) N → ↥H),
+        Nonempty
+          (OddZeta.V3.Period.GeometricTest (D.restrict s.S).M (OddZeta.V3.Period.pathValues (D.restrict s.S)) N d))
+  (b : U → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)
+      ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D))
+          (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+    ↑(Module.finrank ℚ ↥(Submodule.span ℚ (Set.range (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b)))) +
+      Algebra.trdeg ↥E
+        ↥(OddZeta.V3.Beta.generated (↥E)
+            (OddZeta.V3.Legendre.Third.Dependent.Kernel.remainder
+              (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b) (g.total ∘ b)))
+'OddZeta.V3.Legendre.Third.Dependent.Differential.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.preserve {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] [(i : I) → LinearOrder (J i)] [Fintype I] {E H : IntermediateField ℚ ℂ} (s : D.Selection)
+  (hE : algebraicClosure ℚ ℂ ≤ E) (h : E ≤ H) (hi : AlgebraicIndependent (↥H) (D.restrict s.S).numbers) {V : Type}
+  (r : V → ℂ) (hr : ∀ (a : V), r a ∈ H) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)
+      ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)) r) =
+    Algebra.trdeg ↥E ↥(OddZeta.V3.Beta.generated (↥E) r)
+'OddZeta.V3.Legendre.Third.Dependent.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Tests.compare {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection} [(i : I) → LinearOrder (J i)] [Fintype I] {E : IntermediateField ℚ ℂ}
+  {W : Type} {w : W → ℂ} (t : OddZeta.V3.Legendre.Third.Dependent.Tests s E w) (hE : algebraicClosure ℚ ℂ ≤ E)
+  (hT : 2 * ↑Real.pi * Complex.I ∈ E) :
+  AlgebraicIndependent (↥(OddZeta.V3.Beta.generated (↥E) w)) (D.restrict s.S).numbers
+'OddZeta.V3.Legendre.Third.Dependent.Tests.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Overlap.transcendental_fst {k E : Type} [Field k] [Field E] [Algebra k E] {x y : E}
+  (h : AlgebraicIndependent k ![x, y]) : Transcendental (↥k⟮y + x⟯) x
+'OddZeta.V3.Legendre.Overlap.transcendental_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Overlap.reading_degree {k E : Type} [Field k] [Field E] [Algebra k E] {x y : E} [CharZero E]
+  (h : AlgebraicIndependent k ![x, y]) : Algebra.trdeg ↥k⟮y + x⟯ ↥(↥k⟮y + x⟯)⟮-x / 4⟯ = 1
+'OddZeta.V3.Legendre.Overlap.reading_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Overlap.ordinary_degree {k E : Type} [Field k] [Field E] [Algebra k E] {x y : E}
+  (F : IntermediateField k E) (hs : y + x ∈ F) (hy : y ∈ F) : Algebra.trdeg ↥F ↥(↥F)⟮-x / 4⟯ = 0
+'OddZeta.V3.Legendre.Overlap.ordinary_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Overlap.quarter_parameter :
+  OddZeta.V3.Legendre.Forms.Quarter.t (3 / 4) = 2 / 3 ∧
+    OddZeta.V3.Legendre.Forms.P (3 / 4) (2 / 3) (2 / 3) =
+      (-Real.log 2 + 3 / 2 * OddZeta.V3.Legendre.Forms.K (3 / 4)) / 2
+'OddZeta.V3.Legendre.Overlap.quarter_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Overlap.quarter_ordinary (F : IntermediateField ℚ ℂ)
+  (hs : ↑(OddZeta.V3.Legendre.Forms.K (3 / 4)) + ↑(Real.log 2) ∈ F) (hk : ↑(OddZeta.V3.Legendre.Forms.K (3 / 4)) ∈ F) :
+  Algebra.trdeg ↥F ↥(↥F)⟮-↑(Real.log 2) / 4⟯ = 0 ∧
+    Algebra.trdeg ↥F ↥(↥F)⟮↑(OddZeta.V3.Legendre.Forms.P (3 / 4) (2 / 3) (2 / 3))⟯ = 0
+'OddZeta.V3.Legendre.Overlap.quarter_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Overlap.quarter_example (k F : IntermediateField ℚ ℂ)
+  (h : AlgebraicIndependent ↥k ![↑(Real.log 2), ↑(OddZeta.V3.Legendre.Forms.K (3 / 4))])
+  (hs : ↑(OddZeta.V3.Legendre.Forms.K (3 / 4)) + ↑(Real.log 2) ∈ F) (hk : ↑(OddZeta.V3.Legendre.Forms.K (3 / 4)) ∈ F) :
+  let L := (↥k)⟮↑(OddZeta.V3.Legendre.Forms.K (3 / 4)) + ↑(Real.log 2)⟯;
+  Algebra.trdeg ↥L ↥(↥L)⟮-↑(Real.log 2) / 4⟯ = 1 ∧
+    Algebra.trdeg ↥F ↥(↥F)⟮-↑(Real.log 2) / 4⟯ = 0 ∧
+      Algebra.trdeg ↥F ↥(↥F)⟮↑(OddZeta.V3.Legendre.Forms.P (3 / 4) (2 / 3) (2 / 3))⟯ = 0
+'OddZeta.V3.Legendre.Overlap.quarter_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Lerch.Primitive.actual_local {V P : Type} [AddCommGroup V] [_root_.Module ℂ V]
+  {D : OddZeta.V3.Lerch.Places V P} (U : OddZeta.V3.Lerch.Primitive.Universal D.v) (J : Finset OddZeta.V3.Lerch.Index) :
+  OddZeta.V3.Lerch.Rotation.Local J D
+'OddZeta.V3.Lerch.Primitive.actual_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Lerch.Rotation.Action.rank {V P I : Type} [AddCommGroup V] [_root_.Module ℂ V]
+  {J : Finset OddZeta.V3.Lerch.Index} {D : OddZeta.V3.Lerch.Places V P} (A : OddZeta.V3.Lerch.Rotation.Action J D)
+  (L : OddZeta.V3.Lerch.Rotation.Local J D) [Fintype I] (x : I → OddZeta.V3.Lerch.Index) (hx : Function.Injective x)
+  (hJ : ∀ (i : I), x i ∈ J) (hn : ∀ (i : I), ¬(x i).Endpoint) (k : ℕ) (hk : ∀ (i : I), (x i).k = k) :
+  LinearIndependent ℂ fun i => A.project ((x i).baseClass D.v)
+'OddZeta.V3.Lerch.Rotation.Action.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Lerch.Primitive.actualRanks {V P : Type} [AddCommGroup V] [_root_.Module ℂ V]
+  {D : OddZeta.V3.Lerch.Places V P} (U : OddZeta.V3.Lerch.Primitive.Universal D.v) (J : Finset OddZeta.V3.Lerch.Index) :
+  OddZeta.V3.Lerch.ArithmeticRanks J (OddZeta.V3.Lerch.Rotation.restrict D)
+'OddZeta.V3.Lerch.Primitive.actualRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.OrdinaryMix.Examples.double_eq : ↑OddZeta.V3.OrdinaryMix.Examples.double = OddZeta.V3.Depth.B (1 / 3) 3 2
+'OddZeta.V3.OrdinaryMix.Examples.double_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.OrdinaryMix.Examples.four_mem : OddZeta.V3.OrdinaryMix.Periods OddZeta.V3.OrdinaryMix.Examples.four
+'OddZeta.V3.OrdinaryMix.Examples.four_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.OrdinaryMix.Examples.four_initial {G K : Type} [Group G] [Field K] (H : OddZeta.V3.Lerch.OrdinaryConclusion)
+  (R : MvPolynomial (Fin 1) ↥OddZeta.V3.OrdinaryMix.Examples.firstField → OddZeta.RowTheory G K)
+  (test : ∀ (p : MvPolynomial (Fin 1) ↥OddZeta.V3.OrdinaryMix.Examples.firstField), (R p).FixedLine)
+  (data :
+    ∀ (p : MvPolynomial (Fin 1) ↥OddZeta.V3.OrdinaryMix.Examples.firstField),
+      Nonempty (OddZeta.V3.Binary.Test (R p) (fun x => ↑OddZeta.V3.OrdinaryMix.Examples.double) p))
+  (E : OddZeta.V3.OrdinaryMix.Examples.EllipticTests) :
+  OddZeta.V3.OrdinaryMix.InitialLI OddZeta.V3.OrdinaryMix.Examples.four
+'OddZeta.V3.OrdinaryMix.Examples.four_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.OrdinaryMix.Examples.four_selected (C : OddZeta.Curve.CoordinateSubspace) (A : OddZeta.V3.Character.Systems)
+  (t : ∀ (p : Finset Nat.Primes) (s : Finset OddZeta.V3.Character.Index), (A.rows p s).FixedLine)
+  (L : OddZeta.V3.Lerch.Canonical.DirectOrdinary) {G K : Type} [Group G] [Field K]
+  (R : MvPolynomial (Fin 1) ↥OddZeta.V3.OrdinaryMix.Examples.firstField → OddZeta.RowTheory G K)
+  (test : ∀ (p : MvPolynomial (Fin 1) ↥OddZeta.V3.OrdinaryMix.Examples.firstField), (R p).FixedLine)
+  (data :
+    ∀ (p : MvPolynomial (Fin 1) ↥OddZeta.V3.OrdinaryMix.Examples.firstField),
+      Nonempty (OddZeta.V3.Binary.Test (R p) (fun x => ↑OddZeta.V3.OrdinaryMix.Examples.double) p))
+  (E : OddZeta.V3.OrdinaryMix.Examples.EllipticTests) :
+  OddZeta.V3.OrdinaryMix.Examples.Selected 4 OddZeta.V3.OrdinaryMix.Examples.four
+'OddZeta.V3.OrdinaryMix.Examples.four_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.OrdinaryMix.Examples.mixed (C : OddZeta.Curve.CoordinateSubspace) (A : OddZeta.V3.Character.Systems)
+  (t : ∀ (p : Finset Nat.Primes) (s : Finset OddZeta.V3.Character.Index), (A.rows p s).FixedLine)
+  (L : OddZeta.V3.Lerch.Canonical.DirectOrdinary) {G K : Type} [Group G] [Field K]
+  (R : MvPolynomial (Fin 1) ↥OddZeta.V3.OrdinaryMix.Examples.firstField → OddZeta.RowTheory G K)
+  (test : ∀ (p : MvPolynomial (Fin 1) ↥OddZeta.V3.OrdinaryMix.Examples.firstField), (R p).FixedLine)
+  (data :
+    ∀ (p : MvPolynomial (Fin 1) ↥OddZeta.V3.OrdinaryMix.Examples.firstField),
+      Nonempty (OddZeta.V3.Binary.Test (R p) (fun x => ↑OddZeta.V3.OrdinaryMix.Examples.double) p))
+  (E : OddZeta.V3.OrdinaryMix.Examples.EllipticTests) :
+  OddZeta.V3.OrdinaryMix.Examples.Application 4 OddZeta.V3.OrdinaryMix.Examples.four
+    OddZeta.V3.OrdinaryMix.Examples.code4
+'OddZeta.V3.OrdinaryMix.Examples.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Differential.ordinary_formula {I : Type} {J : I → Type}
+  {D : OddZeta.V3.Legendre.Samples J} [(i : I) → Fintype (J i)] {s : D.Selection} [(i : I) → LinearOrder (J i)]
+  [Fintype I] {U : Type} [Fintype U] {E : IntermediateField ℚ ℂ}
+  (g : OddZeta.V3.Legendre.Third.Dependent.Differential s) (hE : algebraicClosure ℚ ℂ ≤ E)
+  (hT : 2 * ↑Real.pi * Complex.I ∈ E)
+  (hi :
+    AlgebraicIndependent (↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)) g.L))
+      (OddZeta.V3.Legendre.Third.Dependent.triangle s))
+  (b : U → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)
+      ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D))
+          (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+    ↑(Module.finrank ℚ ↥(Submodule.span ℚ (Set.range (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b)))) +
+      Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)
+        ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D))
+            (OddZeta.V3.Legendre.Third.Dependent.Kernel.remainder
+              (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b) (g.total ∘ b)))
+'OddZeta.V3.Legendre.Third.Dependent.Differential.ordinary_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Differential.residual_exchange {I : Type} {J : I → Type}
+  {D : OddZeta.V3.Legendre.Samples J} [(i : I) → Fintype (J i)] {s : D.Selection} [(i : I) → LinearOrder (J i)]
+  [Fintype I] {U : Type} [Fintype U] {E : IntermediateField ℚ ℂ}
+  (g : OddZeta.V3.Legendre.Third.Dependent.Differential s) (hE : algebraicClosure ℚ ℂ ≤ E)
+  (b : U → OddZeta.V3.Legendre.Third.Square J)
+  (h :
+    AlgebraicIndependent
+      (↥(OddZeta.V3.Beta.generated (↥E)
+          (OddZeta.V3.Legendre.Third.Dependent.Kernel.remainder (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b)
+            (g.total ∘ b))))
+      (D.restrict s.S).ordinary) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D)
+      ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase E D))
+          (OddZeta.V3.Legendre.Third.Dependent.Kernel.remainder (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b)
+            (g.total ∘ b))) =
+    Algebra.trdeg ↥E
+      ↥(OddZeta.V3.Beta.generated (↥E)
+          (OddZeta.V3.Legendre.Third.Dependent.Kernel.remainder (OddZeta.V3.Legendre.Third.Dependent.symmetricRow s ∘ b)
+            (g.total ∘ b)))
+'OddZeta.V3.Legendre.Third.Dependent.Differential.residual_exchange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.Kernel.exchange {E : Type} [Field E] [Algebra E ℂ] {U V : Type} [Fintype U]
+  {y : U → ℂ} {z : V → ℂ} (h : AlgebraicIndependent (↥(OddZeta.V3.Beta.generated E z)) y) :
+  Algebra.trdeg ↥(OddZeta.V3.Beta.generated E y) ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Beta.generated E y)) z) =
+    Algebra.trdeg E ↥(OddZeta.V3.Beta.generated E z)
+'OddZeta.V3.Legendre.Third.Dependent.Kernel.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OddZeta.V3.Legendre.LogBridge.Checks : Set ℂ → {J : Type} → [Fintype J] → (J → ℂ) → Prop :=
+fun S {J} [Fintype J] z =>
+  ∀ (s : Finset ↑(S ∪ Set.range OddZeta.V3.Legendre.LogBridge.principal)) (n : ℕ) (y : J → ℕ),
+    OddZeta.V3.Lerch.Products.Checked (OddZeta.V3.Lerch.Products.joint Subtype.val s z)
+      (fun x => OddZeta.V3.Lerch.Products.joint Subtype.val s fun j => ↑(y j)) n
+structure OddZeta.V3.Legendre.LogBridge.Presentations : Prop
+number of parameters: 0
+fields:
+  OddZeta.V3.Legendre.LogBridge.Presentations.lerch : ∀ (J : Type) [inst : Fintype J] (b : J → OddZeta.V3.Lerch.Index),
+      AlgebraicIndependent (↥OddZeta.V3.Legendre.LogBridge.baseField) (OddZeta.V3.Lerch.Index.value ∘ b) →
+        OddZeta.V3.Legendre.LogBridge.Checks OddZeta.V3.Legendre.LogBridge.old0 (OddZeta.V3.Lerch.Index.value ∘ b)
+  OddZeta.V3.Legendre.LogBridge.Presentations.binary : ∀ (J : Type) [inst : Fintype J]
+      (b : J → OddZeta.V3.Legendre.LogBridge.DoubleSlot),
+      Function.Injective b →
+        OddZeta.V3.Legendre.LogBridge.Checks OddZeta.V3.Legendre.LogBridge.old1
+          (OddZeta.V3.Legendre.LogBridge.doubleValue ∘ b)
+  OddZeta.V3.Legendre.LogBridge.Presentations.fermat : ∀ (N : ℕ) [inst : NeZero N],
+      3 ≤ N →
+        OddZeta.V3.GammaToric.Available
+          (OddZeta.V3.Legendre.LogBridge.extendBy OddZeta.V3.Legendre.LogBridge.D2
+            OddZeta.V3.Legendre.LogBridge.principal)
+          N
+  OddZeta.V3.Legendre.LogBridge.Presentations.beta : ∀ (J : Type) [inst : Fintype J]
+      (b : J → OddZeta.V3.Legendre.LogBridge.BetaSlot),
+      AlgebraicIndependent (↥OddZeta.V3.Legendre.LogBridge.D3) (OddZeta.V3.Legendre.LogBridge.betaValue ∘ b) →
+        OddZeta.V3.Legendre.LogBridge.Checks OddZeta.V3.Legendre.LogBridge.old3
+          (OddZeta.V3.Legendre.LogBridge.betaValue ∘ b)
+constructor:
+  OddZeta.V3.Legendre.LogBridge.Presentations.mk
+    (lerch :
+      ∀ (J : Type) [inst : Fintype J] (b : J → OddZeta.V3.Lerch.Index),
+        AlgebraicIndependent (↥OddZeta.V3.Legendre.LogBridge.baseField) (OddZeta.V3.Lerch.Index.value ∘ b) →
+          OddZeta.V3.Legendre.LogBridge.Checks OddZeta.V3.Legendre.LogBridge.old0 (OddZeta.V3.Lerch.Index.value ∘ b))
+    (binary :
+      ∀ (J : Type) [inst : Fintype J] (b : J → OddZeta.V3.Legendre.LogBridge.DoubleSlot),
+        Function.Injective b →
+          OddZeta.V3.Legendre.LogBridge.Checks OddZeta.V3.Legendre.LogBridge.old1
+            (OddZeta.V3.Legendre.LogBridge.doubleValue ∘ b))
+    (fermat :
+      ∀ (N : ℕ) [inst : NeZero N],
+        3 ≤ N →
+          OddZeta.V3.GammaToric.Available
+            (OddZeta.V3.Legendre.LogBridge.extendBy OddZeta.V3.Legendre.LogBridge.D2
+              OddZeta.V3.Legendre.LogBridge.principal)
+            N)
+    (beta :
+      ∀ (J : Type) [inst : Fintype J] (b : J → OddZeta.V3.Legendre.LogBridge.BetaSlot),
+        AlgebraicIndependent (↥OddZeta.V3.Legendre.LogBridge.D3) (OddZeta.V3.Legendre.LogBridge.betaValue ∘ b) →
+          OddZeta.V3.Legendre.LogBridge.Checks OddZeta.V3.Legendre.LogBridge.old3
+            (OddZeta.V3.Legendre.LogBridge.betaValue ∘ b)) :
+    OddZeta.V3.Legendre.LogBridge.Presentations
+OddZeta.V3.Legendre.LogBridge.logs_eq {E : IntermediateField ℚ ℂ} (h : OddZeta.V3.Legendre.LogBridge.Tower E) :
+  OddZeta.V3.Legendre.LogBridge.logs E =
+    OddZeta.V3.Legendre.LogBridge.extendBy E OddZeta.V3.Legendre.LogBridge.principal
+'OddZeta.V3.Legendre.LogBridge.logs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.Tower.extendByValues {E : IntermediateField ℚ ℂ} {I : Type} {v : I → ℂ}
+  (prev : OddZeta.V3.Legendre.LogBridge.Tower E) (test : OddZeta.V3.Legendre.LogBridge.Retains E v) :
+  OddZeta.V3.Legendre.LogBridge.Tower (OddZeta.V3.Legendre.LogBridge.extendBy E v)
+'OddZeta.V3.Legendre.LogBridge.Tower.extendByValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.RowTests.free {E : IntermediateField ℚ ℂ} {J : Type} [Fintype J] {z : J → ℂ}
+  (t : OddZeta.V3.Legendre.LogBridge.RowTests E z) : AlgebraicIndependent (↥(OddZeta.V3.Legendre.LogBridge.logs E)) z
+'OddZeta.V3.Legendre.LogBridge.RowTests.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.Checks.rows {S : Set ℂ} {E : IntermediateField ℚ ℂ} {J : Type} [Fintype J] {z : J → ℂ}
+  (tests : OddZeta.V3.Legendre.LogBridge.Checks S z) (ht : OddZeta.V3.Legendre.LogBridge.Tower E)
+  (he :
+    E ≤ IntermediateField.restrictScalars ℚ (algebraicClosure ↥(IntermediateField.adjoin (↥OddZeta.AlgNumbers) S) ℂ)) :
+  OddZeta.V3.Legendre.LogBridge.RowTests E z
+'OddZeta.V3.Legendre.LogBridge.Checks.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.d1_eq :
+  OddZeta.V3.Legendre.LogBridge.D1 =
+    OddZeta.V3.Legendre.LogBridge.extendBy OddZeta.V3.Legendre.LogBridge.baseField OddZeta.V3.Lerch.Index.value
+'OddZeta.V3.Legendre.LogBridge.d1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.gamma_retains {E : IntermediateField ℚ ℂ} (hp : ↑Real.pi ∈ E)
+  (packets :
+    ∀ (N : ℕ) [inst : NeZero N], 3 ≤ N → OddZeta.V3.GammaToric.Available (OddZeta.V3.Legendre.LogBridge.logs E) N) :
+  OddZeta.V3.Legendre.LogBridge.Retains E OddZeta.V3.Legendre.LogBridge.gammaValue
+'OddZeta.V3.Legendre.LogBridge.gamma_retains' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.raw_three :
+  OddZeta.V3.Legendre.LogBridge.D3 ≤
+    IntermediateField.restrictScalars ℚ
+      (algebraicClosure ↥(IntermediateField.adjoin (↥OddZeta.AlgNumbers) OddZeta.V3.Legendre.LogBridge.old3) ℂ)
+'OddZeta.V3.Legendre.LogBridge.raw_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.towerD4 (h : OddZeta.V3.Legendre.LogBridge.Presentations) :
+  OddZeta.V3.Legendre.LogBridge.Tower OddZeta.V3.Legendre.LogBridge.D4
+'OddZeta.V3.Legendre.LogBridge.towerD4' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.selectedD4 {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection} [Fintype I] [(i : I) → LinearOrder (J i)]
+  (g : OddZeta.V3.Legendre.Third.Dependent.Differential s) (h : OddZeta.V3.Legendre.LogBridge.Presentations)
+  (t : OddZeta.V3.Legendre.LogBridge.Comparison)
+  (data :
+    OddZeta.V3.Legendre.Third.Dependent.Tests s OddZeta.V3.Legendre.LogBridge.D4
+      (OddZeta.V3.Legendre.LogBridge.chosen g).w)
+  {U : Type} [Fintype U] (b : U → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase OddZeta.V3.Legendre.LogBridge.D4 D)
+      ↥(OddZeta.V3.Beta.generated
+          (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase OddZeta.V3.Legendre.LogBridge.D4 D))
+          (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+    ↑(Module.finrank ↥OddZeta.AlgNumbers
+        ↥(Submodule.span (↥OddZeta.AlgNumbers) (Set.range (OddZeta.V3.Legendre.LogBridge.formalRow g ∘ b))))
+'OddZeta.V3.Legendre.LogBridge.selectedD4' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.fullD4 {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection} [Fintype I] [(i : I) → LinearOrder (J i)]
+  (g : OddZeta.V3.Legendre.Third.Dependent.Differential s) (h : OddZeta.V3.Legendre.LogBridge.Presentations)
+  (t : OddZeta.V3.Legendre.LogBridge.Comparison)
+  (data :
+    OddZeta.V3.Legendre.Third.Dependent.Tests s OddZeta.V3.Legendre.LogBridge.D4
+      (OddZeta.V3.Legendre.LogBridge.chosen g).w) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase OddZeta.V3.Legendre.LogBridge.D4 D)
+      ↥(OddZeta.V3.Beta.generated
+          (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase OddZeta.V3.Legendre.LogBridge.D4 D))
+          (OddZeta.V3.Legendre.Third.value D)) =
+    ↑(∑ i, (OddZeta.V3.Legendre.Forms.Abel.pointRank ⋯ (D.t i) + 1).choose 2 +
+        Module.finrank ↥OddZeta.AlgNumbers
+          ↥(Submodule.span (↥OddZeta.AlgNumbers)
+              (Set.range (⇑OddZeta.V3.Legendre.LogBridge.prior.mkQ ∘ OddZeta.V3.Legendre.LogBridge.poleClass g))))
+'OddZeta.V3.Legendre.LogBridge.fullD4' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.quinticD4 (h : OddZeta.V3.Legendre.LogBridge.Presentations)
+  (tst : OddZeta.V3.Legendre.LogBridge.Comparison) {a : ℝ} (ha : 1 < a) (hp : a ^ 5 - a - 1 = 0) :
+  Transcendental ↥OddZeta.V3.Legendre.LogBridge.D4
+    ↑(OddZeta.V3.Legendre.Forms.Quarter.d (1 / 3) *
+          OddZeta.V3.Legendre.Forms.P (1 / 3) (1 / (2 * a)) (OddZeta.V3.Legendre.Forms.Quarter.t (1 / 3)) -
+        (1 + OddZeta.V3.Legendre.Forms.Quarter.d (1 / 3)) / 2 * OddZeta.V3.Legendre.Forms.F (1 / 3) (1 / (2 * a)))
+'OddZeta.V3.Legendre.LogBridge.quinticD4' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.constructedPrincipal {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection}
+  (C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k) :
+  OddZeta.V3.Legendre.Third.Dependent.Principal C
+'OddZeta.V3.Legendre.Third.Dependent.constructedPrincipal' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.constructedPrincipal_closed {I : Type} {J : I → Type}
+  {D : OddZeta.V3.Legendre.Samples J} [(i : I) → Fintype (J i)] {s : D.Selection}
+  (C : (i : I) → (k : J i) → OddZeta.V3.Legendre.Third.Dependent.Clearing s i k) :
+  (OddZeta.V3.Legendre.Third.Dependent.constructedPrincipal C).Closed
+'OddZeta.V3.Legendre.Third.Dependent.constructedPrincipal_closed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.canonicalDifferential {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] (s : D.Selection) : OddZeta.V3.Legendre.Third.Dependent.Differential s
+'OddZeta.V3.Legendre.Third.Dependent.canonicalDifferential' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.exact_twice_constructed {I : Type} {J : I → Type}
+  {D : OddZeta.V3.Legendre.Samples J} [(i : I) → Fintype (J i)] (s : D.Selection) (i : I) (j k : J i) :
+  have hf := ⋯;
+  OddZeta.V3.Legendre.Third.Dependent.T D ⟨i, (j, k)⟩ =
+    OddZeta.V3.Legendre.Third.Dependent.quad s ⟨i, (j, k)⟩ +
+            (OddZeta.V3.Legendre.Third.Dependent.canonicalDifferential s).total ⟨i, (j, k)⟩ -
+          ↑(hf.q i k) * ↑(OddZeta.V3.Legendre.Forms.E (D.m i)) * OddZeta.V3.Legendre.Third.Dependent.first D i j -
+        ↑(hf.q i j) * ↑(OddZeta.V3.Legendre.Forms.E (D.m i)) * OddZeta.V3.Legendre.Third.Dependent.first D i k +
+      ↑(hf.q i j) * ↑(hf.q i k) * ↑(OddZeta.V3.Legendre.Forms.E (D.m i)) * ↑(OddZeta.V3.Legendre.Forms.K (D.m i))
+'OddZeta.V3.Legendre.Third.Dependent.exact_twice_constructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.Third.Dependent.symmetric_constructed {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] (s : D.Selection) (i : I) (j k : J i) :
+  (OddZeta.V3.Legendre.Third.Dependent.canonicalDifferential s).total ⟨i, (j, k)⟩ =
+    (OddZeta.V3.Legendre.Third.Dependent.canonicalDifferential s).total ⟨i, (k, j)⟩
+'OddZeta.V3.Legendre.Third.Dependent.symmetric_constructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.AbelianSubvariety.compact_density {Γ K X U M : Type} [Group Γ] [Field K] [AddCommGroup X] [_root_.Module K X]
+  [AddCommGroup U] [_root_.Module K U] [AddCommGroup M] [_root_.Module K M] {ρ : Γ →* Module.End K X} {x : Γ → X}
+  {σ : Γ →* Module.End K U} {μ : Γ →* Module.End K M} {R E : Type} [Fintype R] [Fintype E] [Algebra ℚ_[2] K]
+  [CharZero K] [IsAlgClosed K] [FiniteDimensional K X] [FiniteDimensional K U] [FiniteDimensional K M]
+  {P : OddZeta.V3.GeneralMotion.Arithmetic Γ R E} (hcross : OddZeta.V3.GeneralMotion.Crossed ρ x)
+  (C : OddZeta.V3.GeneralMotion.Marking P ρ x) (hi : LinearIndependent ℤ P.points)
+  (G : OddZeta.V3.AbelianSubvariety.CompactGood ρ σ μ) {f : (Module.End K U × Module.End K M) × X → K}
+  (hf : OddZeta.V3.GeneralMotion.Regular f) (hz : ∀ (g : Γ), f ((σ g, μ g), x g) = 0) (g : Γ) (v : X) :
+  f ((σ g, μ g), v) = 0
+'OddZeta.V3.AbelianSubvariety.compact_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.AbelianSubvariety.compact_fibre {Γ K X U M : Type} [Group Γ] [Field K] [AddCommGroup X] [_root_.Module K X]
+  [AddCommGroup U] [_root_.Module K U] [AddCommGroup M] [_root_.Module K M] {H : Subgroup Γ} {B J R E : Type}
+  [Fintype B] [Fintype J] [Fintype R] [Fintype E] [Algebra ℚ_[2] K] [CharZero K] [IsAlgClosed K] [FiniteDimensional K X]
+  [FiniteDimensional K U] [FiniteDimensional K M] {ρH : ↥H →* Module.End K X} {xH : ↥H → X} {σH : ↥H →* Module.End K U}
+  {μH : ↥H →* Module.End K M} {P : OddZeta.V3.GeneralMotion.Arithmetic (↥H) R E} {r : Γ → B → K} {v : Γ → J → K}
+  (coord : X ≃ₗ[K] J → K) (hcross : OddZeta.V3.GeneralMotion.Crossed ρH xH)
+  (C : OddZeta.V3.GeneralMotion.Marking P ρH xH) (hi : LinearIndependent ℤ P.points)
+  (G : OddZeta.V3.AbelianSubvariety.CompactGood ρH σH μH)
+  (hr : ∀ (b : B), ∃ f, OddZeta.V3.GeneralMotion.Regular f ∧ ∀ (g : ↥H), r (↑g) b = f (σH g, μH g))
+  (hv : ∀ (g : ↥H), v ↑g = coord (xH g)) (N : ℕ) : OddZeta.V3.Period.Fibre H r v N
+'OddZeta.V3.AbelianSubvariety.compact_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.AbelianSubvariety.evaluation_injective_of_dense {A EndD E U : Type} [AddCommGroup A] [AddCommGroup EndD]
+  [AddCommGroup E] [_root_.Module ℚ E] [AddCommGroup U] [_root_.Module ℚ U] (act : EndD →+ A →+ A) (emb : EndD →+ E)
+  (clear : ∀ (e : E), ∃ n u, 0 < n ∧ ↑n • e = emb u) (P₀ : A)
+  (dense : ∀ (u : EndD) (k : ℕ), 0 < k → (act u) (k • P₀) = 0 → u = 0) (free : A →+ U) (eval : E →ₗ[ℚ] U)
+  (compat : ∀ (u : EndD), eval (emb u) = free ((act u) P₀))
+  (ker_tors : ∀ (a : A), free a = 0 → ∃ k, 0 < k ∧ k • a = 0) : Function.Injective ⇑eval
+'OddZeta.V3.AbelianSubvariety.evaluation_injective_of_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.AbelianSubvariety.compact_independent_of_lemma72 {Γ K : Type} [Group Γ] [Field K] [Infinite K]
+  [Algebra ℚ_[2] K] [CharZero K] [IsAlgClosed K] {R : OddZeta.RowTheory Γ K} {B : IntermediateField ℚ ℂ} {J : Type}
+  [Fintype J] {Z : J → ℂ} (h : OddZeta.V3.AbelianSubvariety.CompactLemma72Data Γ K R B J Z) :
+  AlgebraicIndependent (↥B) Z
+'OddZeta.V3.AbelianSubvariety.compact_independent_of_lemma72' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.AbelianSubvariety.CompactRankData.eq71 {B : IntermediateField ℚ ℂ} {I : Type} [Fintype I] {I_val : I → ℂ}
+  (D : OddZeta.V3.AbelianSubvariety.CompactRankData B I I_val) (hAlg : OddZeta.AlgNumbers ≤ B) :
+  Algebra.trdeg ↥B ↥(OddZeta.V3.Beta.generated (↥B) I_val) =
+      ↑(Module.finrank ↥B ↥(Submodule.span (↥B) (Set.range (⇑(OddZeta.V3.AbelianRank.reduce ↥B ℂ) ∘ I_val)))) ∧
+    Module.finrank ↥B ↥(Submodule.span (↥B) (Set.range (⇑(OddZeta.V3.AbelianRank.reduce ↥B ℂ) ∘ I_val))) =
+      Module.finrank ↥OddZeta.AlgNumbers ↥(Submodule.span (↥OddZeta.AlgNumbers) (Set.range D.u))
+'OddZeta.V3.AbelianSubvariety.CompactRankData.eq71' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.AbelianSubvariety.CompactRankData.basis_and_affine {B : IntermediateField ℚ ℂ} {I : Type} [Fintype I]
+  {I_val : I → ℂ} (D : OddZeta.V3.AbelianSubvariety.CompactRankData B I I_val) (hAlg : OddZeta.AlgNumbers ≤ B)
+  {L : Type} [Fintype L] (e : L → I) (hli : LinearIndependent (↥OddZeta.AlgNumbers) (D.u ∘ e))
+  (hspan :
+    Submodule.span (↥OddZeta.AlgNumbers) (Set.range (D.u ∘ e)) = Submodule.span (↥OddZeta.AlgNumbers) (Set.range D.u)) :
+  AlgebraicIndependent (↥B) (I_val ∘ e) ∧
+    ∀ (j : I), ∃ c₀ a, I_val j = (algebraMap ↥B ℂ) c₀ + ∑ l, (algebraMap ↥OddZeta.AlgNumbers ℂ) (a l) * I_val (e l)
+'OddZeta.V3.AbelianSubvariety.CompactRankData.basis_and_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.AbelianSubvariety.poincare_full_rank {I H1dR_A H1dR_D : Type} [AddCommGroup H1dR_A]
+  [_root_.Module (↥OddZeta.AlgNumbers) H1dR_A] [AddCommGroup H1dR_D] [_root_.Module (↥OddZeta.AlgNumbers) H1dR_D]
+  {g : ℕ} (hfin : Module.finrank (↥OddZeta.AlgNumbers) H1dR_D = 2 * g) (η : I → H1dR_A)
+  (hη : Submodule.span (↥OddZeta.AlgNumbers) (Set.range η) = ⊤) (res : H1dR_A →ₗ[↥OddZeta.AlgNumbers] H1dR_D)
+  (p_pull : H1dR_D →ₗ[↥OddZeta.AlgNumbers] H1dR_A) (N : ℕ) (hN : 0 < N)
+  (hsplit : ∀ (x : H1dR_D), res (p_pull x) = ↑N • x) :
+  Function.Surjective ⇑res ∧
+    Submodule.span (↥OddZeta.AlgNumbers) (Set.range (⇑res ∘ η)) = ⊤ ∧
+      Module.finrank ↥OddZeta.AlgNumbers ↥(Submodule.span (↥OddZeta.AlgNumbers) (Set.range (⇑res ∘ η))) = 2 * g
+'OddZeta.V3.AbelianSubvariety.poincare_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.IncompleteBetaRank.card_fermatIndex {q : ℕ} (hq : 3 ≤ q) :
+  Fintype.card (OddZeta.V3.IncompleteBetaRank.FermatIndex q) = (q - 1) * (q - 2)
+'OddZeta.V3.IncompleteBetaRank.card_fermatIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.IncompleteBetaRank.FullCompactBetaData.full_table_trdeg {B : IntermediateField ℚ ℂ} {K : Type} [Fintype K]
+  {q : K → ℕ} {t : K → ℝ} {hq : ∀ (k : K), 3 ≤ q k} {ht : ∀ (k : K), t k ∈ Set.Ioo 0 1}
+  {halg : ∀ (k : K), IsAlgebraic ℚ (t k)} (F : OddZeta.V3.IncompleteBetaRank.FullCompactBetaData B K q t hq ht halg)
+  (hAlg : OddZeta.AlgNumbers ≤ B) :
+  Algebra.trdeg ↥B ↥(OddZeta.V3.Beta.generated (↥B) (OddZeta.V3.Legendre.LogBridge.betaValue ∘ F.slotOf)) =
+      ↑(2 * F.rank.g) ∧
+    Module.finrank ↥B
+        ↥(Submodule.span (↥B)
+            (Set.range (⇑(OddZeta.V3.AbelianRank.reduce ↥B ℂ) ∘ OddZeta.V3.Legendre.LogBridge.betaValue ∘ F.slotOf))) =
+      2 * F.rank.g
+'OddZeta.V3.IncompleteBetaRank.FullCompactBetaData.full_table_trdeg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.IncompleteBetaRank.FullCompactBetaData.subtable_rank {B : IntermediateField ℚ ℂ} {K : Type} [Fintype K]
+  {q : K → ℕ} {t : K → ℝ} {hq : ∀ (k : K), 3 ≤ q k} {ht : ∀ (k : K), t k ∈ Set.Ioo 0 1}
+  {halg : ∀ (k : K), IsAlgebraic ℚ (t k)} (F : OddZeta.V3.IncompleteBetaRank.FullCompactBetaData B K q t hq ht halg)
+  (hAlg : OddZeta.AlgNumbers ≤ B) {L : Type} [Fintype L]
+  (e : L → (k : K) × OddZeta.V3.IncompleteBetaRank.FermatIndex (q k)) :
+  Algebra.trdeg ↥B ↥(OddZeta.V3.Beta.generated (↥B) (OddZeta.V3.Legendre.LogBridge.betaValue ∘ F.slotOf ∘ e)) =
+      ↑(Module.finrank ↥OddZeta.AlgNumbers ↥(Submodule.span (↥OddZeta.AlgNumbers) (Set.range (F.rank.u ∘ e)))) ∧
+    Module.finrank ↥B
+        ↥(Submodule.span (↥B)
+            (Set.range
+              (⇑(OddZeta.V3.AbelianRank.reduce ↥B ℂ) ∘ OddZeta.V3.Legendre.LogBridge.betaValue ∘ F.slotOf ∘ e))) =
+      Module.finrank ↥OddZeta.AlgNumbers ↥(Submodule.span (↥OddZeta.AlgNumbers) (Set.range (F.rank.u ∘ e)))
+'OddZeta.V3.IncompleteBetaRank.FullCompactBetaData.subtable_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.IncompleteBetaRank.FullCompactBetaData.regularized_trdeg {B : IntermediateField ℚ ℂ} {K : Type} [Fintype K]
+  {q : K → ℕ} {t : K → ℝ} {hq : ∀ (k : K), 3 ≤ q k} {ht : ∀ (k : K), t k ∈ Set.Ioo 0 1}
+  {halg : ∀ (k : K), IsAlgebraic ℚ (t k)} (F : OddZeta.V3.IncompleteBetaRank.FullCompactBetaData B K q t hq ht halg)
+  (hAlg : OddZeta.AlgNumbers ≤ B) (complete : (k : K) × OddZeta.V3.IncompleteBetaRank.FermatIndex (q k) → ↥B)
+  (hcomp : ∀ (j : (k : K) × OddZeta.V3.IncompleteBetaRank.FermatIndex (q k)), complete j ≠ 0) :
+  Algebra.trdeg ↥B
+      ↥(OddZeta.V3.Beta.generated ↥B fun j =>
+          OddZeta.V3.Legendre.LogBridge.betaValue (F.slotOf j) / (algebraMap ↥B ℂ) (complete j)) =
+    ↑(2 * F.rank.g)
+'OddZeta.V3.IncompleteBetaRank.FullCompactBetaData.regularized_trdeg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.IncompleteBetaRank.beta_retains_of_compact
+  (tables :
+    ∀ (J : Type) [inst : Fintype J] (b : J → OddZeta.V3.Legendre.LogBridge.BetaSlot),
+      Nonempty (OddZeta.V3.IncompleteBetaRank.FiniteBetaTableOverLogs J b)) :
+  OddZeta.V3.Legendre.LogBridge.Retains OddZeta.V3.Legendre.LogBridge.D3 OddZeta.V3.Legendre.LogBridge.betaValue
+'OddZeta.V3.IncompleteBetaRank.beta_retains_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.FermatExplicit.rotation_char_injective {q : ℕ} (hq : 3 ≤ q) :
+  Function.Injective fun p => (OddZeta.V3.FermatExplicit.xi q ^ ↑(↑p).1, OddZeta.V3.FermatExplicit.xi q ^ ↑(↑p).2)
+'OddZeta.V3.FermatExplicit.rotation_char_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.FermatExplicit.rotation_period_ne_zero {q : ℕ} (hq : 3 ≤ q)
+  (p : OddZeta.V3.IncompleteBetaRank.FermatIndex q) :
+  (1 - OddZeta.V3.FermatExplicit.xi q ^ ↑(↑p).1) * (1 - OddZeta.V3.FermatExplicit.xi q ^ ↑(↑p).2) *
+      (↑(Real.Gamma (↑↑(↑p).1 / ↑q) * Real.Gamma (↑↑(↑p).2 / ↑q) / Real.Gamma (↑↑(↑p).1 / ↑q + ↑↑(↑p).2 / ↑q)) / ↑q) ≠
+    0
+'OddZeta.V3.FermatExplicit.rotation_period_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.FermatExplicit.beta_add_complement {a b t : ℝ} (ha : 0 < a) (hb : 0 < b) (ht : t ∈ Set.Ioo 0 1) :
+  OddZeta.V3.IncompleteBeta.value a b t + OddZeta.V3.IncompleteBeta.value b a (1 - t) =
+    Real.Gamma a * Real.Gamma b / Real.Gamma (a + b)
+'OddZeta.V3.FermatExplicit.beta_add_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.FermatExplicit.value_half_third_third :
+  OddZeta.V3.IncompleteBeta.value (1 / 3) (1 / 3) (1 / 2) = √3 * Real.Gamma (1 / 3) ^ 3 / (4 * Real.pi)
+'OddZeta.V3.FermatExplicit.value_half_third_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.FermatExplicit.counterexample_7_18_11_18 {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
+  OddZeta.V3.IncompleteBeta.value (↑a / 3) (↑b / 3) (7 / 18) +
+      OddZeta.V3.IncompleteBeta.value (↑b / 3) (↑a / 3) (11 / 18) =
+    Real.Gamma (↑a / 3) * Real.Gamma (↑b / 3) / Real.Gamma (↑a / 3 + ↑b / 3)
+'OddZeta.V3.FermatExplicit.counterexample_7_18_11_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.FermatTwoPrime.X_pow_sub_one_eq_prod {K : Type} [Field K] {q : ℕ} (hq : 0 < q) {ξ : K}
+  (hξ : IsPrimitiveRoot ξ q) : Polynomial.X ^ q - 1 = ∏ k ∈ Finset.range q, (Polynomial.X - Polynomial.C (ξ ^ k))
+'OddZeta.V3.FermatTwoPrime.X_pow_sub_one_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.FermatTwoPrime.eisenstein_binom_irreducible_rat {p q : ℕ} (hp : Nat.Prime p) (hq : 1 ≤ q) {c d : ℤ}
+  (hpdvd : ↑p ∣ c) (hp2 : ¬↑p ^ 2 ∣ c) (hndvd : ¬↑p ∣ d) (hcop : IsCoprime c d) :
+  Irreducible (Polynomial.X ^ q - Polynomial.C (↑c / ↑d))
+'OddZeta.V3.FermatTwoPrime.eisenstein_binom_irreducible_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.FermatTwoPrime.disk_series_summable_and_unit {ℓ q a : ℕ} [Fact (Nat.Prime ℓ)] (hq : 2 * q < ℓ) (ha : 0 < a)
+  (haq : a < q) {t : ℚ_[ℓ]} (ht : ‖t‖ ≤ (↑ℓ)⁻¹) (z : ℤ_[ℓ]) :
+  Summable (OddZeta.V3.FermatDisk.summand q a t z) ∧
+    ‖∑' (n : ℕ), OddZeta.V3.FermatDisk.summand q a t z n‖ = 1 ∧ ∑' (n : ℕ), OddZeta.V3.FermatDisk.summand q a t z n ≠ 0
+'OddZeta.V3.FermatTwoPrime.disk_series_summable_and_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.FermatTwoPrime.cor75_sequence_exists (q : ℕ → ℕ) (hq : ∀ (i : ℕ), 3 ≤ q i) :
+  ∃ ℓ r,
+    (∀ (i : ℕ), Nat.Prime (ℓ i)) ∧
+      (∀ (i : ℕ), Nat.Prime (r i)) ∧
+        (∀ (i : ℕ), 2 * q i < ℓ i) ∧
+          (∀ (i : ℕ), ¬r i ∣ q i) ∧
+            (∀ (i : ℕ), ℓ i ≠ r i) ∧
+              (∀ (i : ℕ), (ℓ i).Coprime (ℓ i + r i)) ∧
+                (∀ (i : ℕ), (r i).Coprime (ℓ i + r i)) ∧
+                  ∀ (i j : ℕ),
+                    j < i → (ℓ i).Coprime (q j) ∧ (ℓ i).Coprime (ℓ j) ∧ (ℓ i).Coprime (r j) ∧ (ℓ i).Coprime (ℓ j + r j)
+'OddZeta.V3.FermatTwoPrime.cor75_sequence_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.FermatCounting.proposition_7_6 {h : ℕ} (q : Fin h → ℕ) (hq : ∀ (i : Fin h), 3 ≤ q i) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ (H : ℕ),
+        1 ≤ H →
+          ↑{tup ∈ OddZeta.V3.FermatCounting.allTuples H h | ¬OddZeta.V3.FermatCounting.PassesCor75 q tup}.card ≤
+            C * ↑H ^ (2 * ↑h - 1 / 2)
+'OddZeta.V3.FermatCounting.proposition_7_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.EllipticCM.eq_7_10_F {t : ℝ} (ht : t ∈ Set.Ioo 0 1) :
+  have z := OddZeta.V3.IncompleteBeta.radical 4 t;
+  OddZeta.V3.Legendre.Forms.F (1 / 2) (OddZeta.V3.EllipticCM.phi z) =
+    √2 / 4 * OddZeta.V3.IncompleteBeta.value (1 / 4) (1 / 2) t
+'OddZeta.V3.EllipticCM.eq_7_10_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.EllipticCM.eq_7_10_G {t : ℝ} (ht : t ∈ Set.Ioo 0 1) :
+  have z := OddZeta.V3.IncompleteBeta.radical 4 t;
+  2 * OddZeta.V3.Legendre.Forms.G (1 / 2) (OddZeta.V3.EllipticCM.phi z) -
+      OddZeta.V3.Legendre.Forms.F (1 / 2) (OddZeta.V3.EllipticCM.phi z) =
+    √2 * (z * √(1 - z ^ 4) / (1 + z ^ 2) + 1 / 4 * OddZeta.V3.IncompleteBeta.value (3 / 4) (1 / 2) t)
+'OddZeta.V3.EllipticCM.eq_7_10_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.EllipticCM.endpoint_11_14_passes_7_7 :
+  Nat.Prime 11 ∧
+    2 * 4 < 11 ∧
+      Nat.Prime 3 ∧
+        ¬3 ∣ 4 ∧
+          11 / 14 ∈ Set.Ioo 0 1 ∧
+            1 - 11 / 14 = 3 / 14 ∧ (11 ∣ 11 ∧ ¬11 ^ 2 ∣ 11 ∧ ¬11 ∣ 14) ∧ 3 ∣ 3 ∧ ¬3 ^ 2 ∣ 3 ∧ ¬3 ∣ 14
+'OddZeta.V3.EllipticCM.endpoint_11_14_passes_7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.EllipticCM.cm_periods_mem_D3 {Ω η₂ : ℂ} (hΩ : Ω ≠ 0) {d h w : ℕ} (hh : 0 < h) (ε : ℕ → ℤ) {α β : ℂ}
+  (hα : α ∈ OddZeta.AlgNumbers) (hβ : β ∈ OddZeta.AlgNumbers)
+  (h711 :
+    Ω ^ (24 * h) =
+      α * (2 * ↑Real.pi) ^ (12 * h) * ∏ a ∈ Finset.Ioo 0 d with a.Coprime d, Complex.Gamma ↑(↑a / ↑d) ^ (6 * ↑w * ε a))
+  (hcup : Ω * η₂ = β * (2 * ↑Real.pi * Complex.I)) :
+  Ω ∈ OddZeta.V3.Legendre.LogBridge.D3 ∧ η₂ ∈ OddZeta.V3.Legendre.LogBridge.D3
+'OddZeta.V3.EllipticCM.cm_periods_mem_D3' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.EllipticCM.real_cm_linearIndependent {K V I : Type} [Field K] [CharZero K] [AddCommGroup V]
+  [_root_.Module ℚ V] [_root_.Module K V] [IsScalarTower ℚ K V] (conj : K →+* K) (θ : K) (hθ : conj θ ≠ θ)
+  (hbasis : ∀ (c : K), ∃ a b, c = ↑a + ↑b * θ) (σ : V →+ V) (hσ_smul : ∀ (c : K) (x : V), σ (c • x) = conj c • σ x)
+  (v : I → V) (hreal : ∀ (i : I), σ (v i) = v i) (hQ : LinearIndependent ℚ v) : LinearIndependent K v
+'OddZeta.V3.EllipticCM.real_cm_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.lerch_retains_of_section4 (G : OddZeta.V3.Lerch.Canonical.Geometry)
+  (H : OddZeta.V3.Legendre.LogBridge.LerchHigherTests) :
+  OddZeta.V3.Legendre.LogBridge.Retains OddZeta.V3.Legendre.LogBridge.baseField OddZeta.V3.Lerch.Index.value
+'OddZeta.V3.Legendre.LogBridge.lerch_retains_of_section4' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.double_retains_of_section5 (H : OddZeta.V3.Legendre.LogBridge.Section5BinaryData) :
+  OddZeta.V3.Legendre.LogBridge.Retains OddZeta.V3.Legendre.LogBridge.D1 OddZeta.V3.Legendre.LogBridge.doubleValue
+'OddZeta.V3.Legendre.LogBridge.double_retains_of_section5' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.towerD4_from_sections (h : OddZeta.V3.Legendre.LogBridge.SectionInputs) :
+  OddZeta.V3.Legendre.LogBridge.Tower OddZeta.V3.Legendre.LogBridge.D4
+'OddZeta.V3.Legendre.LogBridge.towerD4_from_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.selectedD4_constructed {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection} [Fintype I] [(i : I) → LinearOrder (J i)]
+  (h : OddZeta.V3.Legendre.LogBridge.SectionInputs) (t : OddZeta.V3.Legendre.LogBridge.Comparison)
+  (data :
+    OddZeta.V3.Legendre.Third.Dependent.Tests s OddZeta.V3.Legendre.LogBridge.D4
+      (OddZeta.V3.Legendre.LogBridge.chosen (OddZeta.V3.Legendre.Third.Dependent.canonicalDifferential s)).w)
+  {U : Type} [Fintype U] (b : U → OddZeta.V3.Legendre.Third.Square J) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase OddZeta.V3.Legendre.LogBridge.D4 D)
+      ↥(OddZeta.V3.Beta.generated
+          (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase OddZeta.V3.Legendre.LogBridge.D4 D))
+          (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+    ↑(Module.finrank ↥OddZeta.AlgNumbers
+        ↥(Submodule.span (↥OddZeta.AlgNumbers)
+            (Set.range
+              (OddZeta.V3.Legendre.LogBridge.formalRow (OddZeta.V3.Legendre.Third.Dependent.canonicalDifferential s) ∘
+                b))))
+'OddZeta.V3.Legendre.LogBridge.selectedD4_constructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.fullD4_constructed {I : Type} {J : I → Type} {D : OddZeta.V3.Legendre.Samples J}
+  [(i : I) → Fintype (J i)] {s : D.Selection} [Fintype I] [(i : I) → LinearOrder (J i)]
+  (h : OddZeta.V3.Legendre.LogBridge.SectionInputs) (t : OddZeta.V3.Legendre.LogBridge.Comparison)
+  (data :
+    OddZeta.V3.Legendre.Third.Dependent.Tests s OddZeta.V3.Legendre.LogBridge.D4
+      (OddZeta.V3.Legendre.LogBridge.chosen (OddZeta.V3.Legendre.Third.Dependent.canonicalDifferential s)).w) :
+  Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase OddZeta.V3.Legendre.LogBridge.D4 D)
+      ↥(OddZeta.V3.Beta.generated
+          (↥(OddZeta.V3.Legendre.Third.Dependent.ordinaryBase OddZeta.V3.Legendre.LogBridge.D4 D))
+          (OddZeta.V3.Legendre.Third.value D)) =
+    ↑(∑ i, (OddZeta.V3.Legendre.Forms.Abel.pointRank ⋯ (D.t i) + 1).choose 2 +
+        Module.finrank ↥OddZeta.AlgNumbers
+          ↥(Submodule.span (↥OddZeta.AlgNumbers)
+              (Set.range
+                (⇑OddZeta.V3.Legendre.LogBridge.prior.mkQ ∘
+                  OddZeta.V3.Legendre.LogBridge.poleClass
+                    (OddZeta.V3.Legendre.Third.Dependent.canonicalDifferential s)))))
+'OddZeta.V3.Legendre.LogBridge.fullD4_constructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.Legendre.LogBridge.quinticD4_constructed (h : OddZeta.V3.Legendre.LogBridge.SectionInputs)
+  (tst : OddZeta.V3.Legendre.LogBridge.Comparison) {a : ℝ} (ha : 1 < a) (hp : a ^ 5 - a - 1 = 0) :
+  Transcendental ↥OddZeta.V3.Legendre.LogBridge.D4
+    ↑(OddZeta.V3.Legendre.Forms.Quarter.d (1 / 3) *
+          OddZeta.V3.Legendre.Forms.P (1 / 3) (1 / (2 * a)) (OddZeta.V3.Legendre.Forms.Quarter.t (1 / 3)) -
+        (1 + OddZeta.V3.Legendre.Forms.Quarter.d (1 / 3)) / 2 * OddZeta.V3.Legendre.Forms.F (1 / 3) (1 / (2 * a)))
+'OddZeta.V3.Legendre.LogBridge.quinticD4_constructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.JointMain.joint_union_independent {I₀ I₁ I₂ I₃ I₄ I₅ : Type} {x₀ : I₀ → ℂ} {x₁ : I₁ → ℂ} {x₂ : I₂ → ℂ}
+  {x₃ : I₃ → ℂ} {x₄ : I₄ → ℂ} {x₅ : I₅ → ℂ} (h₀ : AlgebraicIndependent (↥OddZeta.AlgNumbers) x₀)
+  (m₀ : ∀ (i : I₀), x₀ i ∈ OddZeta.V3.Legendre.LogBridge.D0)
+  (h₁ : AlgebraicIndependent (↥OddZeta.V3.Legendre.LogBridge.D0) x₁)
+  (m₁ : ∀ (i : I₁), x₁ i ∈ OddZeta.V3.Legendre.LogBridge.D1)
+  (h₂ : AlgebraicIndependent (↥OddZeta.V3.Legendre.LogBridge.D1) x₂)
+  (m₂ : ∀ (i : I₂), x₂ i ∈ OddZeta.V3.Legendre.LogBridge.D2)
+  (h₃ : AlgebraicIndependent (↥OddZeta.V3.Legendre.LogBridge.D2) x₃)
+  (m₃ : ∀ (i : I₃), x₃ i ∈ OddZeta.V3.Legendre.LogBridge.D3)
+  (h₄ : AlgebraicIndependent (↥OddZeta.V3.Legendre.LogBridge.D3) x₄)
+  (m₄ : ∀ (i : I₄), x₄ i ∈ OddZeta.V3.Legendre.LogBridge.D4)
+  (h₅ : AlgebraicIndependent (↥OddZeta.V3.Legendre.LogBridge.D4) x₅) :
+  AlgebraicIndependent (↥OddZeta.AlgNumbers) (Sum.elim x₀ (Sum.elim x₁ (Sum.elim x₂ (Sum.elim x₃ (Sum.elim x₄ x₅)))))
+'OddZeta.V3.JointMain.joint_union_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.JointMain.theorem_1_1_part1 (C : OddZeta.V3.Character.Systems)
+  (tc : ∀ (p : Finset Nat.Primes) (s : Finset OddZeta.V3.Character.Index), (C.rows p s).FixedLine)
+  (G : OddZeta.V3.Lerch.Canonical.Comparisons)
+  (rows :
+    ∀ (J : Finset OddZeta.V3.Lerch.Index) (A : OddZeta.V3.Lerch.Selection (OddZeta.V3.Lerch.Canonical.first J))
+      (B : OddZeta.V3.Lerch.Selection (OddZeta.V3.Lerch.Canonical.second J)), OddZeta.V3.Lerch.Canonical.Rows ⋯ A B) :
+  AlgebraicIndependent (↥OddZeta.AlgNumbers) OddZeta.V3.Character.values ∧
+    ∀ (J : Finset OddZeta.V3.Lerch.Index) (A : OddZeta.V3.Lerch.Selection (OddZeta.V3.Lerch.Canonical.first J))
+      (B : OddZeta.V3.Lerch.Selection (OddZeta.V3.Lerch.Canonical.second J)),
+      Algebra.trdeg ↥OddZeta.V3.Legendre.LogBridge.D0
+            ↥(OddZeta.V3.Beta.generated (↥OddZeta.V3.Legendre.LogBridge.D0) (OddZeta.V3.Lerch.entries J)) =
+          ↑(OddZeta.V3.Lerch.newCount J (OddZeta.V3.Lerch.Canonical.valuations J).matrix
+              (OddZeta.V3.Lerch.Canonical.exteriorReadings J).matrix) ∧
+        AlgebraicIndependent (↥OddZeta.V3.Legendre.LogBridge.D0)
+            (OddZeta.V3.Lerch.entries J ∘ OddZeta.V3.Lerch.selected A B) ∧
+          OddZeta.V3.Beta.generated (↥OddZeta.V3.Legendre.LogBridge.D0) (OddZeta.V3.Lerch.entries J) =
+            OddZeta.V3.Beta.generated (↥OddZeta.V3.Legendre.LogBridge.D0)
+              (OddZeta.V3.Lerch.entries J ∘ OddZeta.V3.Lerch.selected A B)
+'OddZeta.V3.JointMain.theorem_1_1_part1' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.JointMain.theorem_1_1_part2 (H5 : OddZeta.V3.JointMain.DepthFiveOverD1)
+  (H6 : ∀ (N : ℕ) [inst : NeZero N], 2 ≤ N → OddZeta.V3.GammaToric.Available OddZeta.V3.Legendre.LogBridge.D2 N) :
+  AlgebraicIndependent (↥OddZeta.V3.Legendre.LogBridge.D1) OddZeta.V3.Legendre.LogBridge.doubleValue ∧
+    (∀ (J I : Type) [inst : Fintype J] [Fintype I] (N : ℕ) [inst_2 : NeZero N] (hN : 2 ≤ N) (x : J → ℚ),
+        (∀ (j : J), OddZeta.V3.GammaWeight.Nonpole (x j)) →
+          ∀ (hd : ∀ (j : J), (x j).den ∣ N) (e : I → J → ℤ),
+            Algebra.trdeg ↥OddZeta.V3.Legendre.LogBridge.D2
+                ↥(OddZeta.V3.Beta.generated (↥OddZeta.V3.Legendre.LogBridge.D2)
+                    (OddZeta.V3.GammaWeight.Arguments.value x ∘ e)) =
+              ↑(Module.finrank ℚ
+                  ↥(Submodule.span ℚ (Set.range (OddZeta.V3.GammaWeight.Arguments.weights hN x hd ∘ e))))) ∧
+      ∀ (N : ℕ) [NeZero N],
+        3 ≤ N →
+          Algebra.trdeg ↥OddZeta.V3.Legendre.LogBridge.D2
+              ↥(OddZeta.V3.Beta.generated (↥OddZeta.V3.Legendre.LogBridge.D2) OddZeta.V3.GammaWeight.gamma) =
+            ↑(N.totient / 2)
+'OddZeta.V3.JointMain.theorem_1_1_part2' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.JointMain.theorem_1_1_part3 {K : Type} [Fintype K] {q : K → ℕ} {t : K → ℝ} {hq : ∀ (k : K), 3 ≤ q k}
+  {ht : ∀ (k : K), t k ∈ Set.Ioo 0 1} {halg : ∀ (k : K), IsAlgebraic ℚ (t k)}
+  (F : OddZeta.V3.IncompleteBetaRank.FullCompactBetaData OddZeta.V3.Legendre.LogBridge.D3 K q t hq ht halg) :
+  Algebra.trdeg ↥OddZeta.V3.Legendre.LogBridge.D3
+        ↥(OddZeta.V3.Beta.generated (↥OddZeta.V3.Legendre.LogBridge.D3)
+            (OddZeta.V3.Legendre.LogBridge.betaValue ∘ F.slotOf)) =
+      ↑(2 * F.rank.g) ∧
+    ∀ (L : Type) [Fintype L] (e : L → (k : K) × OddZeta.V3.IncompleteBetaRank.FermatIndex (q k)),
+      Algebra.trdeg ↥OddZeta.V3.Legendre.LogBridge.D3
+          ↥(OddZeta.V3.Beta.generated (↥OddZeta.V3.Legendre.LogBridge.D3)
+              (OddZeta.V3.Legendre.LogBridge.betaValue ∘ F.slotOf ∘ e)) =
+        ↑(Module.finrank ↥OddZeta.AlgNumbers ↥(Submodule.span (↥OddZeta.AlgNumbers) (Set.range (F.rank.u ∘ e))))
+'OddZeta.V3.JointMain.theorem_1_1_part3' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.JointMain.theorem_1_1_part4 {I : Type} [Fintype I] {r p : I → ℕ} (hp : ∀ (i : I), Nat.Prime (p i))
+  (ho : ∀ (i : I), 2 < p i) (f : (i : I) → Fin (r i) → ℕ) (hf : ∀ (i : I), Function.Injective (f i))
+  (H8 : OddZeta.V3.JointMain.EllipticExplicitOverD4 hp f) :
+  have D := OddZeta.V3.Legendre.samples hp f;
+  AlgebraicIndependent (↥OddZeta.V3.Legendre.LogBridge.D4) D.numbers ∧
+    (∀ (L : Type) (b : L → OddZeta.V3.Legendre.Third.Square fun i => Fin (r i)),
+        Algebra.trdeg ↥(OddZeta.V3.Legendre.Third.base OddZeta.V3.Legendre.LogBridge.D4 D)
+            ↥(OddZeta.V3.Beta.generated (↥(OddZeta.V3.Legendre.Third.base OddZeta.V3.Legendre.LogBridge.D4 D))
+                (OddZeta.V3.Legendre.Third.value D ∘ b)) =
+          ↑(Set.range (OddZeta.V3.Legendre.Third.forget ∘ b)).ncard) ∧
+      ∀ (i : I),
+        OddZeta.V3.Legendre.LogBridge.D4 ⊔
+            IntermediateField.adjoin ℚ (OddZeta.V3.Legendre.Forms.entries (D.m i) (D.t i) fun x1 x2 => x1 ≤ x2) =
+          OddZeta.V3.Legendre.LogBridge.D4 ⊔
+            IntermediateField.adjoin ℚ
+              ((OddZeta.V3.Legendre.Forms.entries (D.m i) (D.t i) fun x x_1 => True) ∪
+                OddZeta.V3.Legendre.Forms.extra (D.m i) (D.t i))
+'OddZeta.V3.JointMain.theorem_1_1_part4' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.JointMain.eq_9_1_linear_independent
+  (hjoint :
+    AlgebraicIndependent ↥OddZeta.AlgNumbers
+      ![↑(Real.log 2), OddZeta.V3.Lerch.li (1 / 3) 3, OddZeta.V3.Depth.B (1 / 3) 3 2,
+        ↑(OddZeta.V3.Legendre.Forms.K (1 / 3))]) :
+  LinearIndependent ℚ
+    ![1, OddZeta.V3.Lerch.li (1 / 3) 3, OddZeta.V3.Depth.B (1 / 3) 3 2, ↑(OddZeta.V3.Legendre.Forms.K (1 / 3)),
+      128 / 225 * ↑(Real.log 2) ^ 4]
+'OddZeta.V3.JointMain.eq_9_1_linear_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.DyadicInjection.sat_mod_two_pow_injective {M G : Type} [AddCommGroup M] [AddCommGroup G] (L : AddSubgroup M)
+  (hsat : OddZeta.V3.DyadicInjection.TwoSaturated L) (a : ℕ) (red : M →+ G)
+  (hinj : ∀ (x : M), red x = 0 → ∃ y, x = 2 ^ a • y) (x : ↥L) : red ↑x = 0 → ∃ y, x = 2 ^ a • y
+'OddZeta.V3.DyadicInjection.sat_mod_two_pow_injective' depends on axioms: [propext]
+OddZeta.V3.DyadicInjection.fg_two_adic_separated {L : Type} [AddCommGroup L] [Module.Finite ℤ L]
+  (x : TensorProduct ℤ ℤ_[2] L) (hdiv : ∀ (a : ℕ), ∃ y, x = 2 ^ a • y) : x = 0
+'OddZeta.V3.DyadicInjection.fg_two_adic_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.DyadicInjection.fg_mod_two_pow_limit_injective {L : Type} [AddCommGroup L] [Module.Finite ℤ L]
+  {T : OddZeta.V3.DyadicInjection.TorsionTower} (f : (a : ℕ) → L →+ T.H a)
+  (hcompat : ∀ (a : ℕ) (x : L), (T.step a) ((f (a + 1)) x) = (f a) x)
+  (hinj : ∀ (a : ℕ), 0 < a → ∀ (l : L), (f a) l = 0 → ∃ y, l = 2 ^ a • y) :
+  Function.Injective ⇑(OddZeta.V3.DyadicInjection.limitMap f hcompat)
+'OddZeta.V3.DyadicInjection.fg_mod_two_pow_limit_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.DyadicInjection.cochain_two_torsion_kernel {C0 C1 : Type} [AddCommGroup C0] [AddCommGroup C1]
+  [_root_.Module ℤ_[2] C0] [_root_.Module ℤ_[2] C1] {C0Q C1Q : Type} [AddCommGroup C0Q] [AddCommGroup C1Q]
+  [_root_.Module ℚ_[2] C0Q] [_root_.Module ℚ_[2] C1Q] [_root_.Module ℤ_[2] C0Q] [_root_.Module ℤ_[2] C1Q]
+  [IsScalarTower ℤ_[2] ℚ_[2] C1Q] (d : C0 →ₗ[ℤ_[2]] C1) (dQ : C0Q →ₗ[ℚ_[2]] C1Q) (i0 : C0 →ₗ[ℤ_[2]] C0Q)
+  (i1 : C1 →ₗ[ℤ_[2]] C1Q) (hcomm : ∀ (u : C0), dQ (i0 u) = i1 (d u)) (hbd : ∀ (v : C0Q), ∃ k u, i0 u = 2 ^ k • v)
+  (hker1 : ∀ (x : C1), i1 x = 0 → ∃ m, 2 ^ m • x = 0) (z : C1) (v : C0Q) (hv : i1 z = dQ v) :
+  ∃ k, 2 ^ k • d.range.mkQ z = 0
+'OddZeta.V3.DyadicInjection.cochain_two_torsion_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.DyadicInjection.fg_dyadic_rational_injective {L V : Type} [AddCommGroup L] [Module.Finite ℤ L]
+  [AddCommGroup V] [_root_.Module ℚ_[2] V] [_root_.Module ℤ_[2] V] [IsScalarTower ℤ_[2] ℚ_[2] V]
+  {T : OddZeta.V3.DyadicInjection.TorsionTower} (f : (a : ℕ) → L →+ T.H a)
+  (hcompat : ∀ (a : ℕ) (x : L), (T.step a) ((f (a + 1)) x) = (f a) x)
+  (hinj : ∀ (a : ℕ), 0 < a → ∀ (l : L), (f a) l = 0 → ∃ y, l = 2 ^ a • y)
+  (ι : OddZeta.V3.DyadicInjection.InvLimit T →ₗ[ℤ_[2]] V)
+  (hker : ∀ (x : OddZeta.V3.DyadicInjection.InvLimit T), ι x = 0 → ∃ k, 2 ^ k • x = 0) :
+  Function.Injective ⇑(OddZeta.V3.DyadicInjection.rationalizeMap (ι ∘ₗ OddZeta.V3.DyadicInjection.limitMap f hcompat))
+'OddZeta.V3.DyadicInjection.fg_dyadic_rational_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.DyadicInjection.directed_dyadic_rational_injective {M V : Type} [AddCommGroup M] [AddCommGroup V]
+  [_root_.Module ℚ_[2] V] [_root_.Module ℤ_[2] V] [IsScalarTower ℤ_[2] ℚ_[2] V]
+  {T : OddZeta.V3.DyadicInjection.TorsionTower} (red : (a : ℕ) → M →+ T.H a)
+  (hcompat : ∀ (a : ℕ) (x : M), (T.step a) ((red (a + 1)) x) = (red a) x)
+  (hinj : ∀ (a : ℕ), 0 < a → ∀ (x : M), (red a) x = 0 → ∃ y, x = 2 ^ a • y)
+  (hcov : ∀ (s : Finset M), ∃ L, Module.Finite ℤ ↥L ∧ OddZeta.V3.DyadicInjection.TwoSaturated L ∧ ∀ m ∈ s, m ∈ L)
+  (ι : OddZeta.V3.DyadicInjection.InvLimit T →ₗ[ℤ_[2]] V)
+  (hker : ∀ (x : OddZeta.V3.DyadicInjection.InvLimit T), ι x = 0 → ∃ k, 2 ^ k • x = 0) :
+  Function.Injective ⇑(OddZeta.V3.DyadicInjection.globalRealization red hcompat ι)
+'OddZeta.V3.DyadicInjection.directed_dyadic_rational_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.DyadicInjection.dyadic_linearIndependent_of_rat {E V ι : Type} [AddCommGroup E] [_root_.Module ℚ E]
+  [AddCommGroup V] [_root_.Module ℚ_[2] V] (Φ : TensorProduct ℚ ℚ_[2] E →ₗ[ℚ_[2]] V) (hΦ : Function.Injective ⇑Φ)
+  {x : ι → E} (hx : LinearIndependent ℚ x) : LinearIndependent ℚ_[2] fun i => Φ (1 ⊗ₜ[ℚ] x i)
+'OddZeta.V3.DyadicInjection.dyadic_linearIndependent_of_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.DyadicInjection.odd_nonsplit_of_dyadic_injection {G : Type} [Group G] (t : G →* ℚ_[2]) (s : ℕ)
+  (b : G → ℚ_[2]) (hchar : ∃ g, t g ^ s ≠ 1) (hnoncob : ¬∃ u, ∀ (g : G), b g = u * (1 - t g ^ s)) (x y : ℚ_[2])
+  (heq : ∀ (g : G), x * 1 = x ∧ x * b g + y * t g ^ s = y) : x = 0 ∧ y = 0
+'OddZeta.V3.DyadicInjection.odd_nonsplit_of_dyadic_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.TateObstruction.ker_baseChange_eq_span_of_injective {K VQ EQ WK HK : Type} [Field K] [Algebra ℚ K]
+  [AddCommGroup VQ] [_root_.Module ℚ VQ] [AddCommGroup EQ] [_root_.Module ℚ EQ] [AddCommGroup WK] [_root_.Module K WK]
+  [_root_.Module ℚ WK] [IsScalarTower ℚ K WK] [AddCommGroup HK] [_root_.Module K HK] (δQ : VQ →ₗ[ℚ] EQ)
+  (δK : WK →ₗ[K] HK) (α : VQ →ₗ[ℚ] WK) (hspan : Submodule.span K (Set.range ⇑α) = ⊤) (Φ : TensorProduct ℚ K EQ →ₗ[K] HK)
+  (hΦ : Function.Injective ⇑Φ) (hcomm : ∀ (v : VQ), δK (α v) = Φ (1 ⊗ₜ[ℚ] δQ v)) (w : WK) :
+  δK w = 0 → w ∈ Submodule.span K (⇑α '' ↑δQ.ker)
+'OddZeta.V3.TateObstruction.ker_baseChange_eq_span_of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OddZeta.V3.TateObstruction.eigen_support_le {ι G K : Type} [Group G] [Field K] (A : OddZeta.V3.FilteredAction ι G K)
+  (H : Subgroup G) (j : ℕ) (hsep : ∀ (m : ℕ), j < m → m ≤ A.height → ∃ g ∈ H, A.t g ^ j ≠ A.t g ^ m) (v : ι → K)
+  (hv : A.eigen H j v) (i : ι) : j < A.w i → v i = 0
+'OddZeta.V3.TateObstruction.eigen_support_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.TateObstruction.trunc_lift_unique {ι G K : Type} [Group G] [Field K] (A : OddZeta.V3.FilteredAction ι G K)
+  (H : Subgroup G) {j s : ℕ} (hsep : ∃ g ∈ H, A.t g ^ j ≠ A.t g ^ s) :
+  Function.Injective ⇑(OddZeta.V3.TateObstruction.stepResEigen A H j s)
+'OddZeta.V3.TateObstruction.trunc_lift_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.TateObstruction.lift_iff_obstruction_zero {ι G K : Type} [Group G] [Field K]
+  (A : OddZeta.V3.FilteredAction ι G K) (H : Subgroup G) {j s : ℕ} (hs : s < j)
+  (v' : ↥(OddZeta.V3.TateObstruction.truncEigenSub A H j (s + 1))) :
+  (∃ v, (OddZeta.V3.TateObstruction.stepResEigen A H j s) v = v') ↔
+    (OddZeta.V3.TateObstruction.arithObstruction A H j s) v' = 0
+'OddZeta.V3.TateObstruction.lift_iff_obstruction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.TateObstruction.descending_lifts_span {ι G K : Type} [Group G] [Field K] [Algebra ℚ K]
+  {A : OddZeta.V3.FilteredAction ι G K} {e : (ι → K) →ₗ[K] K} {H : Subgroup G} {j : ℕ} (hj : j ≤ A.height)
+  (D : OddZeta.V3.TateObstruction.ObstructionData A e H j) (s : ℕ) (hs : s ≤ j) :
+  Submodule.span K (Set.range ⇑(D.realize s hs)) = ⊤
+'OddZeta.V3.TateObstruction.descending_lifts_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.TateObstruction.tateComparisonOfObstructions {ι G K : Type} [Group G] [Field K] [Algebra ℚ K]
+  (A : OddZeta.V3.FilteredAction ι G K) (e : (ι → K) →ₗ[K] K) (H : Subgroup G) (j : ℕ) (hj : j ≤ A.height)
+  (D : OddZeta.V3.TateObstruction.ObstructionData A e H j) : A.TateComparison e H j
+'OddZeta.V3.TateObstruction.tateComparisonOfObstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.TateObstruction.span_of_obstructions {ι G K : Type} [Group G] [Field K] [Algebra ℚ K] [Fintype ι]
+  (A : OddZeta.V3.FilteredAction ι G K) (e : (ι → K) →ₗ[K] K) (H : Subgroup G)
+  (obs : (j : ℕ) → j ≤ A.height → OddZeta.V3.TateObstruction.ObstructionData A e H j) (u : G → ι → K)
+  (hu : ∀ (x : ι → K) (g : G), ∑ i, x i * u g i = e ((A.act g) x)) : Submodule.span K (Set.range fun g => u ↑g) = ⊤
+'OddZeta.V3.TateObstruction.span_of_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.TateObstruction.reducedRowOfObstructions {G K : Type} [Group G] [Field K] [Algebra ℚ K]
+  {R : OddZeta.RowTheory G K} (ι : Type) [Fintype ι] (A : OddZeta.V3.FilteredAction ι G K) (e : (ι → K) →ₗ[K] K)
+  (u : G → ι → K) (v : ι → ℂ) (pairing : ∀ (x : ι → K) (g : G), ∑ i, x i * u g i = e ((A.act g) x))
+  (adm : R.presented ι u v)
+  (obs : (H : Subgroup G) → H.index ≠ 0 → (j : ℕ) → j ≤ A.height → OddZeta.V3.TateObstruction.ObstructionData A e H j) :
+  OddZeta.V3.ReducedRow R
+'OddZeta.V3.TateObstruction.reducedRowOfObstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.TateObstruction.tateComparisonOfDyadicTowers {ι G : Type} [Group G] (A : OddZeta.V3.FilteredAction ι G ℚ_[2])
+  (e : (ι → ℚ_[2]) →ₗ[ℚ_[2]] ℚ_[2]) (H : Subgroup G) (j : ℕ) (hj : j ≤ A.height)
+  (D : OddZeta.V3.TateObstruction.DyadicObstructionData A e H j) : A.TateComparison e H j
+'OddZeta.V3.TateObstruction.tateComparisonOfDyadicTowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddZeta.V3.TateObstruction.span_of_dyadic_towers {ι G : Type} [Group G] [Fintype ι]
+  (A : OddZeta.V3.FilteredAction ι G ℚ_[2]) (e : (ι → ℚ_[2]) →ₗ[ℚ_[2]] ℚ_[2]) (H : Subgroup G)
+  (obs : (j : ℕ) → j ≤ A.height → OddZeta.V3.TateObstruction.DyadicObstructionData A e H j) (u : G → ι → ℚ_[2])
+  (hu : ∀ (x : ι → ℚ_[2]) (g : G), ∑ i, x i * u g i = e ((A.act g) x)) :
+  Submodule.span ℚ_[2] (Set.range fun g => u ↑g) = ⊤
+'OddZeta.V3.TateObstruction.span_of_dyadic_towers' depends on axioms: [propext, Classical.choice, Quot.sound]

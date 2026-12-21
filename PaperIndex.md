@@ -1,146 +1,299 @@
-# Guide to the Lean statements
+# Lean statements for version 3
 
-This index follows the numbering of the second version of *An Alternative Proof of the Transcendence of Odd Zeta Values and Rational Approximations by Polynomial Division* (English source SHA-256 `b7c7ce3a1d38d7001b6e42247cad5ff1fe47c08e35a2016ed0e05580ca6b400b`). Each name has the common prefix `OddZeta.`. The links point to the declarations in release v2. Some rows refer to definitions that specify the quantifiers or the executable function.
+Appendix C uses the numbering of the third version. This index links the named checks in [Audit.lean](Audit.lean) to their printed types in the [audit report](Reports/audit.txt). Each type includes the hypotheses of the result. Follow the parameter definitions for the precise comparison and geometric data.
 
-The premises column uses the [notation of Appendix B](README.md#mathematical-premises). A dash means the row does not invoke G, C or W. Local assumptions such as injectivity of a list of indices, the finite-type inequality or a bound on the volume still apply. A row with several declarations records the inputs needed for their combined conclusion. The Lean signatures give the exact hypotheses for each step. [Audit.lean](Audit.lean) checks all imported project declarations and displays selected statements separately.
+## Selected entry points
 
-**Where to start.** Compare the cost set and its two infima in the first row with the two witnesses in the opening example. Theorem 3.1 supplies the independence needed for mixed labels. Theorem 6.5 treats all delays in the lower bound. Sections 7 and 8 give the count from which §9 selects rows. The Appendix A search concerns small errors after multiplication by a reduced denominator, a separate question.
+| Paper | Lean declarations |
+| --- | --- |
+| Theorem 1.1 (i)–(iv) | [`V3.JointMain.theorem_1_1_part1`](Reports/audit.txt#L1951)<br>[`V3.JointMain.theorem_1_1_part2`](Reports/audit.txt#L1970)<br>[`V3.JointMain.theorem_1_1_part3`](Reports/audit.txt#L1987)<br>[`V3.JointMain.theorem_1_1_part4`](Reports/audit.txt#L2000) |
+| Union of independent selections | [`V3.JointMain.joint_union_independent`](Reports/audit.txt#L1937) |
+| Sections 2.4 and 3.4, Lemma 3.3 and equation (3.4) · [DyadicExtensionInjection](OddZeta/V3/DyadicExtensionInjection.lean) | [`V3.DyadicInjection.fg_mod_two_pow_limit_injective`](Reports/audit.txt#L2034)<br>[`V3.DyadicInjection.directed_dyadic_rational_injective`](Reports/audit.txt#L2057)<br>[`V3.DyadicInjection.odd_nonsplit_of_dyadic_injection`](Reports/audit.txt#L2073) |
+| Section 3.4, Lemma 3.4 · [TateQuotientObstruction](OddZeta/V3/TateQuotientObstruction.lean) | [`V3.TateObstruction.lift_iff_obstruction_zero`](Reports/audit.txt#L2094)<br>[`V3.TateObstruction.descending_lifts_span`](Reports/audit.txt#L2100)<br>[`V3.TateObstruction.tateComparisonOfDyadicTowers`](Reports/audit.txt#L2121)<br>[`V3.TateObstruction.span_of_dyadic_towers`](Reports/audit.txt#L2125) |
+| Section 7 | [`V3.IncompleteBetaRank.FullCompactBetaData.full_table_trdeg`](Reports/audit.txt#L1754)<br>[`V3.IncompleteBetaRank.FullCompactBetaData.subtable_rank`](Reports/audit.txt#L1767) |
+| Section 8 | [`V3.Legendre.Third.Dependent.exact_twice_constructed`](Reports/audit.txt#L1676)<br>[`V3.Legendre.LogBridge.towerD4_from_sections`](Reports/audit.txt#L1892)<br>[`V3.Legendre.LogBridge.selectedD4_constructed`](Reports/audit.txt#L1895)<br>[`V3.Legendre.LogBridge.fullD4_constructed`](Reports/audit.txt#L1912) |
+| Equation (9.1) from joint independence | [`V3.JointMain.eq_9_1_linear_independent`](Reports/audit.txt#L2018) |
+| Theorem 10.1 and Section 17 | [`V3.OrdinaryMix.simultaneous`](Reports/audit.txt#L1316)<br>[`V3.OrdinaryMix.computed_rows`](Reports/audit.txt#L1327) |
+| Corollary 18.3 | [`V3.OrdinaryMix.Examples.mixed`](Reports/audit.txt#L1479) |
+| Appendix A | [`V3.Lerch.Primitive.actual_local`](Reports/audit.txt#L1441)<br>[`V3.Lerch.Rotation.Action.rank`](Reports/audit.txt#L1445) |
+| Appendix B | [`Search.Split.bounded_list`](Reports/audit.txt#L763)<br>[`Search.Work.total_bound`](Reports/audit.txt#L790) |
 
-**Notation in the second version.** The integral group in §3.4 is $\mathcal M_s$ and the element with cyclotomic character $3$ in §3.6 is $g_0$. The product of the primes of $S$ is $\Pi_S$ in §8. The largest grid parameter in §9.1 is $B_{\max}$, with default value 2. Appendix A writes $\mathcal T_{N,n}=\binom{N+n}{n}$ and $\mathcal T_{n,n}=\binom{2n}{n}$. The change of notation leaves the Lean declarations unchanged.
+## Named checks in the audit
 
-**Conventions.** The index is `k = s − 3`, so `k = 0` is the third zeta value. For an arbitrary polynomial integral the index is `d = s − 1`. The first entry in a principal-part array corresponds to a simple pole. The arguments in `Kernel.J k u n` and `Kernel.R k u n` are the shifted order, starting index and row. The original signed phase is `Kernel.gridPhase k 0 n`. In the ray modules the base is `B = A + 1`. In the graph the vertex `none` represents the common denominator and `some i` represents coordinate $i$.
+The entries below are sorted by name. The recursive axiom audit also covers the other imported project declarations.
 
-
-## 1.1 and the introduction
-
-For (1.3), take $I=\{0\}$ in the [definition of the error set](OddZeta/RaysOpeningReal.lean#L42). The [two bounds on its infimum](OddZeta/RaysOpeningReal.lean#L47) and the [proof that the minimum is attained](OddZeta/RaysOpeningReal.lean#L85) use (G) and (C). Allowing every nonnegative delay gives the variant following (1.3). The single error in Theorem 4.5(ii) uses only (C).
-
-| Place | Premises | What to check | Declarations |
-| --- | --- | --- | --- |
-| Theorem 1.1 | G, C | Mixed family on real blocks. One zero-delay row realizes both estimates to within powers $X^{\pm\epsilon}$ and meets the height conditions. On integer blocks the theorem specifies a rational selector. | [`Asym.Ray.simultaneous`](OddZeta/RaysMain.lean#L110)<br>[`Asym.Ray.RealInfima`](OddZeta/RaysMain.lean#L45)<br>[`Asym.Ray.realCosts`](OddZeta/RaysMain.lean#L37)<br>[`Asym.Ray.Label`](OddZeta/RaysIndependence.lean#L125) |
-| Theorem 1.1 | C | Distinct polynomial orders at one arbitrary integer base $B\ge2$, including composite bases. | [`Asym.Ray.simultaneous_fixed`](OddZeta/RaysMain.lean#L124) |
-| §9.1 | G, C | The finite algorithm for the mixed family. The executable trial values agree with the inputs in the existence theorem. | [`Asym.Ray.Executable.mixed`](OddZeta/RaysExecutable.lean#L101)<br>[`Asym.Ray.Executable.choose`](OddZeta/RaysExecutable.lean#L87)<br>[`Asym.Ray.Executable.choose_eq`](OddZeta/RaysExecutable.lean#L94)<br>[`Asym.Ray.Executable.values_eq`](OddZeta/RaysExecutable.lean#L69)<br>[`Asym.Ray.Executable.gridTrial`](OddZeta/RaysExecutable.lean#L37) |
-| §9.1 | C | The specialization of the algorithm to a single base. | [`Asym.Ray.Executable.fixed`](OddZeta/RaysExecutable.lean#L112) |
-| Opening pair | — | The executable choice in the opening example. The cleared-error estimate and the simultaneous height below are existential on real blocks. | [`Asym.Ray.Executable.opening`](OddZeta/RaysExecutable.lean#L122)<br>[`Asym.Ray.Executable.opening_eq`](OddZeta/RaysExecutable.lean#L128) |
-| Opening pair | G, C | Bounds for the two errors, the reduced denominator and the cleared error at the same index. | [`Asym.Ray.cleared_real`](OddZeta/RaysClearedReal.lean#L81) |
-
-## 2. Polynomial division and the kernel
-
-| Place | Premises | What to check | Declarations |
-| --- | --- | --- | --- |
-| §2.1 | — | Fixed coefficient and division with the entire remainder retained. | [`fixed_quotient`](OddZeta/PolynomialDivision.lean#L69)<br>[`finite_division`](OddZeta/PolynomialDivision.lean#L80)<br>[`Kernel.Den.origin_finite`](OddZeta/PolynomialDivision.lean#L278) |
-| §2.1 | — | Integral and quotient formulas for arbitrary polynomial inputs. | [`Kernel.Den.arbitrary_integral`](OddZeta/Integrals.lean#L764)<br>[`Kernel.Den.arbitrary_quotient`](OddZeta/Integrals.lean#L790) |
-| Lemma 2.1 | — | Algebraic certificate, telescoping and the values at one. | [`Kernel.certificate`](OddZeta/Fractions.lean#L158)<br>[`Kernel.telescope`](OddZeta/Fractions.lean#L210)<br>[`Kernel.endpoint`](OddZeta/Fractions.lean#L1109) |
-| Proposition 2.2 | — | Finite rational expression, evaluated quotient and the identity $J=Z(\zeta-R)$. | [`Kernel.R_finite`](OddZeta/Fractions.lean#L631)<br>[`Kernel.quotient_actual`](OddZeta/Fractions.lean#L1207)<br>[`Kernel.rectangle`](OddZeta/Fractions.lean#L704) |
-| Proposition 2.2 | — | Integral representations, simplex and positivity estimates. | [`Kernel.two_integrals`](OddZeta/Integrals.lean#L288)<br>[`Kernel.Forward.lapK_simplex`](OddZeta/KernelBounds.lean#L736)<br>[`Kernel.Inverse.pointwise`](OddZeta/KernelBounds.lean#L211)<br>[`Kernel.Inverse.lapL_pos`](OddZeta/KernelBounds.lean#L229) |
-| Example 2.3 | — | The first integral and the second rational approximant at order seven. | [`Kernel.Den.J_one`](OddZeta/Arithmetic.lean#L852)<br>[`Kernel.Den.R_two`](OddZeta/Arithmetic.lean#L820) |
-| Proposition 2.4 | — | Differences in the starting index and in the order. The finite truncation includes $k=0$. | [`Kernel.Den.step_start`](OddZeta/Arithmetic.lean#L698)<br>[`Kernel.Den.step_order`](OddZeta/Arithmetic.lean#L712)<br>[`Kernel.Den.truncation`](OddZeta/Arithmetic.lean#L752) |
-| Proposition 2.5 | — | Uniform decay including $s=3$, and the optimal ratio. | [`Kernel.Entropy.uniform`](OddZeta/CoefficientBounds.lean#L447)<br>[`Kernel.Entropy.optimal_iff`](OddZeta/CoefficientBounds.lean#L720)<br>[`Kernel.Entropy.best_limit`](OddZeta/CoefficientBounds.lean#L770) |
-| Lemma 2.6 | — | Clearing the rational term and the linear form. | [`Kernel.Den.clears`](OddZeta/Arithmetic.lean#L532)<br>[`Kernel.Den.clearing_factor`](OddZeta/Arithmetic.lean#L686) |
-
-## 3. Joint algebraic independence
-
-| Place | Premises | What to check | Declarations |
-| --- | --- | --- | --- |
-| §3.4 | G | Data required for the integral comparison, before deducing nonsplitting. | [`IntegralExtension.Comparison`](OddZeta/IntegralRows.lean#L25)<br>[`IntegralExtension.Input`](OddZeta/IntegralRows.lean#L110) |
-| §3.4 | — | Algebra in a finitely generated group. These lemmas assume the stated transfer and nonvanishing hypotheses in their types. | [`IntegralExtension.separated`](OddZeta/IntegralExtension.lean#L42)<br>[`IntegralExtension.nontorsion`](OddZeta/IntegralExtension.lean#L132) |
-| §3.4 | G | The finite reductions rule out a splitting. Vanishing of the equivariant rows then supplies the earlier interface. | [`IntegralExtension.Comparison.nonsplit`](OddZeta/IntegralRows.lean#L70)<br>[`IntegralExtension.Comparison.zero_row`](OddZeta/IntegralRows.lean#L84)<br>[`IntegralExtension.Input.rows`](OddZeta/IntegralRows.lean#L130) |
-| Lemma 3.2 | — | Rank for the full cyclotomic kernel and its intersection with a finite-index subgroup, including the prime $2$. | [`PrimeLogs.prime_rank`](OddZeta/Realizations.lean#L301)<br>[`PrimeLogs.prime_rank_restricted`](OddZeta/Realizations.lean#L327) |
-| §§3.6–3.8 | — | Equivalence of the two tests. This equivalence alone does not establish either test. | [`RowTheory.dual_iff`](OddZeta/Realizations.lean#L626) |
-| §§3.6–3.8 | Fixed-line test | One-column argument for a regular triangular action with the specified rows. | [`Triangular.one_column`](OddZeta/BettiRows.lean#L692) |
-| Theorem 3.1 | G | The revised route with the integral comparison. The first declaration uses $2\pi i$, the second $\pi$. The third gives the separate two-dimensional proof for $\zeta(7)$. | [`IntegralExtension.Input.complex_dual`](OddZeta/IntegralRows.lean#L145)<br>[`IntegralExtension.Input.joint_dual`](OddZeta/IntegralRows.lean#L150)<br>[`IntegralExtension.Input.seventh_dual`](OddZeta/IntegralRows.lean#L155) |
-| Theorem 3.1 | G | Intermediate interface for the same row argument, filled by the preceding comparison. Both action conventions are available. | [`PrimeLogs.GeometricInput.complex_dual`](OddZeta/Realizations.lean#L634)<br>[`PrimeLogs.GeometricInput.joint_dual`](OddZeta/Realizations.lean#L639)<br>[`PrimeLogs.GeometricInput.seventh_dual`](OddZeta/Realizations.lean#L644)<br>[`PrimeLogs.GeometricInput.joint`](OddZeta/Realizations.lean#L445)<br>[`PrimeLogs.GeometricInput.seventh`](OddZeta/Realizations.lean#L456) |
-| Corollary 3.3 | G | Transfer to the kernel errors, including a fixed error of order seven. | [`Kernel.joint_errors`](OddZeta/Fractions.lean#L731)<br>[`Kernel.seven_errors`](OddZeta/Fractions.lean#L756) |
-
-## 4. Phases on the polynomial grids
-
-| Place | Premises | What to check | Declarations |
-| --- | --- | --- | --- |
-| Proposition 4.1 | — | Diagonal expansion, coefficients and transcendence of $\log 2$. | [`Asym.diagonal_expansion`](OddZeta/JointEstimates.lean#L409)<br>[`Asym.coefficients_log`](OddZeta/JointEstimates.lean#L392)<br>[`LogTwo.transcendental`](OddZeta/LogTwo.lean#L405) |
-| Corollary 4.2 | — | Uniform distribution on a progression, including the underlying moment argument. | [`Asym.unconditional_distribution`](OddZeta/JointEstimates.lean#L477)<br>[`Asym.Moments.uniform`](OddZeta/Equidistribution.lean#L799) |
-| Proposition 4.3 | — | Expansion on an arbitrary ray, with the degree and evaluation of the delay terms and a nonvanishing inverse-linear coefficient. | [`Asym.Ray.ray_phase`](OddZeta/RaysFamily.lean#L122)<br>[`Asym.Ray.delay_degrees`](OddZeta/RaysCoefficients.lean#L520)<br>[`Asym.Ray.delay_eval`](OddZeta/RaysCoefficients.lean#L535)<br>[`Asym.Ray.rho_ne`](OddZeta/RaysCoefficients.lean#L454)<br>[`Asym.Ray.actual`](OddZeta/RaysTail.lean#L118) |
-| Corollary 4.4 | — | Transcendence of a single slope and independence at one base. | [`Asym.Ray.slope_transcendental`](OddZeta/RaysJet.lean#L57)<br>[`Asym.Ray.single_base`](OddZeta/RaysJet.lean#L124) |
-| Corollary 4.4 | G | Rational linear independence with $1$ for the mixed labels. | [`Asym.Ray.joint_slopes`](OddZeta/RaysIndependence.lean#L194) |
-| Theorem 4.5(i) | — | Two-sided selection at order seven and the distribution of the rational predictor. | [`Asym.seventh_unconditional`](OddZeta/JointEstimates.lean#L419)<br>[`Asym.predictor_uniform`](OddZeta/JointEstimates.lean#L446) |
-| §4 | — | Exact least distance for a fixed row of the original grid. | [`Asym.grid_best`](OddZeta/JointEstimates.lean#L52) |
-| Theorem 4.5(ii) | C | Sharp exponent for the order-seven approximation. | [`Asym.seventh_conditional`](OddZeta/JointEstimates.lean#L437) |
-
-## 5. Reduced denominators
-
-| Place | Premises | What to check | Declarations |
-| --- | --- | --- | --- |
-| Theorem 5.1 | — | Grid valuation, primorial divisibility, denominator product, density one and the uncorrected pair. | [`Kernel.Den.grid_valuation`](OddZeta/Congruences.lean#L672)<br>[`Kernel.Den.primorial_divisibility`](OddZeta/Congruences.lean#L528)<br>[`Kernel.Den.adjacent_rows`](OddZeta/Congruences.lean#L642)<br>[`Approx.density_one`](OddZeta/Quadratic.lean#L957)<br>[`Kernel.Den.primitive_uncorrected`](OddZeta/Gap.lean#L513) |
-| Theorem 5.1 | C | Every pair of corrections on all sufficiently large rows. | [`Approx.every_correction`](OddZeta/Quadratic.lean#L965) |
-| Lemmas 5.2–5.3 | — | Row valuations, stability under correction, the full no-carry interval and positivity on the smaller row. | [`Kernel.Den.row_valuations`](OddZeta/Congruences.lean#L714)<br>[`Kernel.Den.corrected_valuations`](OddZeta/Congruences.lean#L730)<br>[`Kernel.Den.full_window`](OddZeta/Congruences.lean#L359)<br>[`Kernel.smaller_pos`](OddZeta/Integrals.lean#L725) |
-| §5 | — | Translation of the grid phase and its expansion. | [`Kernel.Den.phase_step`](OddZeta/Gap.lean#L425)<br>[`Kernel.Den.translated_expansion`](OddZeta/Gap.lean#L486) |
-| Theorem 5.4 | — | Comparison of two carry rows, local mass, and the uniform tail on real intervals. | [`SingleRow.two_carry`](OddZeta/SingleRowTwoCarry.lean#L88)<br>[`SingleRow.fixed_mass`](OddZeta/SingleRowFixedMass.lean#L42)<br>[`SingleRow.individual_rows_real`](OddZeta/SingleRowReal.lean#L69) |
-| Theorem 5.4 | — | Fixed-delay cost and the global bound obtained by summing over dyadic intervals. | [`SingleRow.single_cost_real`](OddZeta/SingleRowReal.lean#L88)<br>[`SingleRow.cost_global_real`](OddZeta/SingleRowRealGlobal.lean#L90) |
-| Corollary 5.5 | — | Three consecutive orders. Positivity of the displayed exponent depends on the order. | [`SingleRow.three_consecutive`](OddZeta/SingleRowTriple.lean#L53) |
-| Proposition 5.6 | — | Carry residue, criterion for its vanishing under the unit condition, and a simultaneous version. | [`SingleRow.carry_residue`](OddZeta/SingleRowCarry.lean#L79)<br>[`SingleRow.carry_zero_iff`](OddZeta/SingleRowVanish.lean#L49)<br>[`SingleRow.carry_simultaneous`](OddZeta/SingleRowSimultaneous.lean#L52) |
-| Proposition 5.6 | — | Mean, tail and local diagonal estimates. The moving-start mean has its own order hypothesis. | [`SingleRow.diagonal_mean_real`](OddZeta/SingleRowRealMean.lean#L26)<br>[`SingleRow.diagonal_tail_real`](OddZeta/SingleRowRealMean.lean#L78)<br>[`SingleRow.diagonal_local_real`](OddZeta/SingleRowRealLocal.lean#L45)<br>[`SingleRow.moving_mean`](OddZeta/SingleRowMovingMean.lean#L53) |
-| §§5 and 9.1 | — | Uniform column asymptotics and exclusions for logarithmically many delays. | [`SingleRow.column_uniform`](OddZeta/SingleRowColumnLimit.lean#L62)<br>[`SingleRow.all_delays_real`](OddZeta/SingleRowAllDelays.lean#L74) |
-
-## 6. Product bounds
-
-| Place | Premises | What to check | Declarations |
-| --- | --- | --- | --- |
-| §6 | Integer subspace theorem | Reduction from arbitrary nondegenerate local forms to the coordinate forms used below. | [`Curve.IntegerSubspace.toCoordinate`](OddZeta/Subspace.lean#L84) |
-| Proposition 6.1 | — | Ordinary loop formula, field membership and the seventh value. | [`Curve.curve_formula`](OddZeta/Prescribed.lean#L681)<br>[`Curve.zeta_mem`](OddZeta/CurvePeriods.lean#L859)<br>[`Curve.loop_seven`](OddZeta/Prescribed.lean#L711) |
-| Lemma 6.2 | C | Lower bound for the distance to the integers, given the expansion and transcendental slope. | [`Approx.quadratic`](OddZeta/Quadratic.lean#L426) |
-| Proposition 6.3 | C | Product bound including the finite-place factors. Related specializations handle an empty set of primes and shifted phases. | [`Approx.local_product_lower`](OddZeta/LocalProduct.lean#L79)<br>[`Approx.product`](OddZeta/Quadratic.lean#L816)<br>[`Approx.shifted_product`](OddZeta/Quadratic.lean#L977) |
-| Corollary 6.4 | C | Rounding the rational approximation. | [`Approx.rounding`](OddZeta/Quadratic.lean#L971) |
-| Theorem 6.5 | C | All delays and nonzero signed corrections at one polynomial base. | [`Asym.Ray.uniform_fixed`](OddZeta/RaysFamily.lean#L47) |
-| Theorem 6.5 | G, C | All delays and nonzero signed corrections in the full family. | [`Asym.Ray.uniform_starts`](OddZeta/RaysExtrema.lean#L108) |
-
-## 7. Local counting and extrema
-
-| Place | Premises | What to check | Declarations |
-| --- | --- | --- | --- |
-| Theorem 7.1 | C | Scaled boxes, congruence conditions and exact prime powers. | [`Asym.scaled_discrepancy`](OddZeta/ScaledCounting.lean#L65)<br>[`Asym.residue_discrepancy`](OddZeta/ScaledCounting.lean#L108)<br>[`Asym.exact_discrepancy`](OddZeta/ScaledCounting.lean#L115) |
-| Theorem 7.1 | C | The two extrema and the original grid specialization. | [`Asym.local_estimates`](OddZeta/LocalApplications.lean#L139)<br>[`Asym.grid_local_estimates`](OddZeta/LocalApplications.lean#L152) |
-| Lemma 7.2 | C | Scaled dual estimate and its unscaled version. | [`Asym.scaled_dual`](OddZeta/ScaledDual.lean#L370)<br>[`Asym.dual`](OddZeta/Dual.lean#L466) |
-| §7 | — | Weighted reciprocal sum with a spacing hypothesis. | [`Asym.weighted_reciprocal_power`](OddZeta/WeightedModes.lean#L142) |
-| Theorem 7.3 | C | Discrepancy and joint estimates, with a fixed set of primes on real blocks. | [`Asym.discrepancy`](OddZeta/Counting.lean#L1093)<br>[`Asym.joint_distribution`](OddZeta/JointEstimates.lean#L486) |
-| Corollary 7.4 | C | Rational selection with a prescribed parity. | [`Asym.selection_hits`](OddZeta/JointEstimates.lean#L452) |
-
-## 8. Reduced fractions and graph conditions
-
-| Place | Premises | What to check | Declarations |
-| --- | --- | --- | --- |
-| Theorem 8.1 | C | Counting and best approximation with prescribed parts. The two entries use the coordinate and integer versions of the subspace input. | [`Curve.CoordinateSubspace.prescribed`](OddZeta/Prescribed.lean#L571)<br>[`Curve.IntegerSubspace.prescribed`](OddZeta/Prescribed.lean#L577) |
-| Theorem 8.1 | Ridout | Variant under the weaker strip bound and its equivalence with the primitive formulation. | [`Curve.RidoutStrip.prescribed`](OddZeta/Prescribed.lean#L555)<br>[`Curve.ridout_iff_primitive`](OddZeta/Subspace.lean#L452) |
-| Theorem 8.2 | C | A primitive vector of numerators and denominator. This imposes one gcd on the whole vector. | [`Asym.Primitive.count`](OddZeta/PrimitiveVector.lean#L39)<br>[`Asym.Primitive.minima`](OddZeta/PrimitiveMinima.lean#L112) |
-| Theorem 8.3 | C | Fixed $S$. The graph gives pairwise gcd restrictions on selected edges. There are separate minima for phases and linear coordinates. | [`GraphSieve.fixed_real`](OddZeta/GraphSieveReal.lean#L120)<br>[`GraphSieve.phase_minima`](OddZeta/GraphSieveMinima.lean#L100)<br>[`GraphSieve.linear_minima`](OddZeta/GraphSieveMinima.lean#L110) |
-| Theorem 8.3, (8.10) | — | Variable $S$. The finite-type inequality, the affine error bound and the loop-free graph are explicit hypotheses. The proof uses finite group averaging for the sieve. | [`GraphSieve.TypedCount`](OddZeta/RaysFiniteCount.lean#L39)<br>[`GraphSieve.FiniteType.count`](OddZeta/RaysFiniteCount.lean#L55)<br>[`GraphSieve.Units.sieved`](OddZeta/UnitSieve.lean#L97)<br>[`GraphSieve.TypedCount.relative`](OddZeta/RaysRelative.lean#L64) |
-| Theorem 8.3, grids | W | The measure at $\log 2$ supplies the finite-type hypothesis for distinct orders on the original grids. | [`Asym.LogTwoMeasure`](OddZeta/RaysMeasure.lean#L30)<br>[`GraphSieve.grid_typed_orders`](OddZeta/RaysTypedGrid.lean#L95) |
-
-## 9. Applications
-
-| Place | Premises | What to check | Declarations |
-| --- | --- | --- | --- |
-| Corollary 9.1 | G, C | The irrationality exponent and prescribed parts for $\zeta(7)$ and every fixed error of order seven. The first entry uses the revised integral data. | [`Asym.Ray.fixed_errors`](OddZeta/RaysExecutable.lean#L140)<br>[`Curve.CoordinateSubspace.seven_corollary`](OddZeta/Prescribed.lean#L616)<br>[`Curve.IntegerSubspace.seven_corollary`](OddZeta/Prescribed.lean#L627)<br>[`Curve.CoordinateSubspace.seven_errors`](OddZeta/Subspace.lean#L779) |
-| Corollary 9.1 | C and irrationality | Alternative starting with irrationality of $\zeta(7)$ as a hypothesis. | [`Curve.CoordinateSubspace.seven_from_irrational`](OddZeta/Prescribed.lean#L599)<br>[`Curve.CoordinateSubspace.seven_of_irrational`](OddZeta/Subspace.lean#L758) |
-| Corollary 9.2 | G, C | Simultaneous estimates for the two coordinates of order seven. | [`Asym.Ray.seventh_estimates`](OddZeta/RaysExecutable.lean#L151)<br>[`Asym.together_local_estimates`](OddZeta/LocalApplications.lean#L163)<br>[`Curve.CoordinateSubspace.mixed_corollary`](OddZeta/Mixed.lean#L200)<br>[`Curve.IntegerSubspace.mixed_corollary`](OddZeta/Mixed.lean#L206) |
-| Corollary 9.3 | G, C | Individual exponents and common-denominator minima. The star graph enforces lowest terms for each fraction when the prescriptions allow it. | [`Asym.Primitive.periods`](OddZeta/SharedDenominator.lean#L100)<br>[`Curve.CoordinateSubspace.joint_exponent`](OddZeta/Subspace.lean#L773) |
-| Corollary 9.3 | C and independence | Version starting with the independence of the period family. | [`Asym.Primitive.for_periods`](OddZeta/SharedDenominator.lean#L93) |
-
-## Appendix A. Candidate search
-
-| Place | Premises | What to check | Declarations |
-| --- | --- | --- | --- |
-| Theorem A.1 | — | Local prime information, range exclusions, short clearing and the recovery ratio. | [`Search.horizontal_local`](OddZeta/SearchPrimeLocal.lean#L42)<br>[`Search.height_ranges`](OddZeta/SearchPrimeStrict.lean#L48)<br>[`Search.clearing_short`](OddZeta/SearchPrimeClearing.lean#L57)<br>[`Search.recovery_ratio`](OddZeta/SearchPrimeLocal.lean#L117) |
-| Theorem A.1 | — | Phase approximation and the alternative between the denominator and phase tests for all sufficiently large orders. | [`Search.Phase.approx_error`](OddZeta/PhaseSignal.lean#L75)<br>[`Search.Phase.cover`](OddZeta/PhaseMargin.lean#L55) |
-| Theorem A.1 | W | Sparse phase occurrences, uniqueness at a fixed large order and logarithmic output for the phase part. | [`Search.Phase.no_five`](OddZeta/PhaseConic.lean#L30)<br>[`Search.Phase.unique`](OddZeta/PhaseUnique.lean#L101)<br>[`Search.Phase.through_card`](OddZeta/PhaseEnumeration.lean#L81) |
-| Theorem A.1 | — | Enumeration of the rational test, width of the signal and the phase work sum. | [`Search.Phase.through_spec`](OddZeta/PhaseEnumeration.lean#L66)<br>[`Search.Phase.Bisect.dyadic_bits`](OddZeta/PhaseBisect.lean#L41)<br>[`Search.Phase.range_cost`](OddZeta/PhaseWork.lean#L82) |
-| Theorem A.1 | — | Recovery from bounded residues and identification of the two quotient digits under the stated arithmetic conditions. | [`Recovery.small_vector`](OddZeta/Recovery.lean#L113)<br>[`Recovery.unique_small_correction`](OddZeta/Recovery.lean#L151)<br>[`BlockDigits.weighted`](OddZeta/BlockDigits.lean#L25)<br>[`BlockDigits.two_digits`](OddZeta/BlockDigits.lean#L50) |
-| Theorem A.1 | — | Abstract monotone inversion under the specified tail identities and signs. | [`RowInverse.Tails.support`](OddZeta/RowInverse.lean#L98)<br>[`RowInverse.Tails.injective`](OddZeta/RowInverse.lean#L120)<br>[`RowInverse.Tails.decision`](OddZeta/RowInverse.lean#L139) |
-| Theorem A.1 | — | Exact denominator test on sufficiently late blocks and spacing of the denominator candidates. | [`Search.denominator_spec`](OddZeta/SearchList.lean#L36)<br>[`Search.denominator_spacing`](OddZeta/SearchTheorem.lean#L28) |
-| Theorem A.1 | — | Coverage for sufficiently large orders. The balanced and reference batches agree for every terminal bound. | [`Search.answers_complete`](OddZeta/SearchAnswers.lean#L102)<br>[`Search.Split.batch_eq`](OddZeta/SearchMatrixBatch.lean#L92)<br>[`Search.Split.answers_complete`](OddZeta/SearchMatrixBatch.lean#L111) |
-| Theorem A.1 | W | Full list guarantees for each implementation. These are supersets of the solutions. A returned candidate need not satisfy the cost cutoff. | [`Search.bounded_list`](OddZeta/SearchTheorem.lean#L55)<br>[`Search.Split.bounded_list`](OddZeta/SearchMatrixBatch.lean#L130) |
-| Theorem A.1, cost | Model | Width and query estimates and a sum in a cost model. The last declaration assumes a price bound for fast arithmetic. The complete bit analysis remains a paper proof. | [`Search.Split.cut_input_bound`](OddZeta/SearchMatrixWidths.lean#L79)<br>[`Search.Queries.clipped_dyadic`](OddZeta/SearchDyadic.lean#L74)<br>[`Search.Work.total_bound`](OddZeta/SearchCost.lean#L149) |
-
-## Limits of the correspondence
-
-* A proof can reach the same estimate by a different argument. In (8.10) compare the quantifier order in [`GraphSieve.TypedCount`](OddZeta/RaysFiniteCount.lean#L39) with the paper. One constant and one threshold work for every eligible finite set of primes after the block is chosen. The finite-group averaging argument does not verify every tiling step printed in §8.3.
-* The search returns a finite **set of candidates**. Coverage is asserted for all sufficiently large orders. The bound of two applies at each fixed starting index. Only the denominator branch has the stated separation estimate. The logarithmic count concerns the entire returned set.
-* The cost model and the inequalities for its components do not certify the running time of a compiled program. The proof of the full bit bound, the geometric construction of the inputs to §3, the external subspace theorem and the source of the fixed-degree transcendence measure remain outside this Lean package.
+- [`Approx.density_one`](Reports/audit.txt#L63)
+- [`Approx.every_correction`](Reports/audit.txt#L75)
+- [`Approx.local_product_lower`](Reports/audit.txt#L207)
+- [`Approx.rounding`](Reports/audit.txt#L85)
+- [`Approx.shifted_product`](Reports/audit.txt#L80)
+- [`Asym.Primitive.count`](Reports/audit.txt#L558)
+- [`Asym.Primitive.for_periods`](Reports/audit.txt#L566)
+- [`Asym.Primitive.minima`](Reports/audit.txt#L562)
+- [`Asym.Primitive.periods`](Reports/audit.txt#L571)
+- [`Asym.Ray.Executable.choose_eq`](Reports/audit.txt#L599)
+- [`Asym.Ray.Executable.fixed`](Reports/audit.txt#L605)
+- [`Asym.Ray.Executable.mixed`](Reports/audit.txt#L613)
+- [`Asym.Ray.cleared_real`](Reports/audit.txt#L621)
+- [`Asym.Ray.delay_degrees`](Reports/audit.txt#L353)
+- [`Asym.Ray.delay_eval`](Reports/audit.txt#L356)
+- [`Asym.Ray.joint_slopes`](Reports/audit.txt#L362)
+- [`Asym.Ray.ray_phase`](Reports/audit.txt#L339)
+- [`Asym.Ray.rho_ne`](Reports/audit.txt#L351)
+- [`Asym.Ray.simultaneous`](Reports/audit.txt#L580)
+- [`Asym.Ray.simultaneous_fixed`](Reports/audit.txt#L590)
+- [`Asym.Ray.uniform_fixed`](Reports/audit.txt#L366)
+- [`Asym.Ray.uniform_starts`](Reports/audit.txt#L370)
+- [`Asym.exact_discrepancy`](Reports/audit.txt#L260)
+- [`Asym.grid_local_estimates`](Reports/audit.txt#L271)
+- [`Asym.joint_distribution`](Reports/audit.txt#L30)
+- [`Asym.local_estimates`](Reports/audit.txt#L265)
+- [`Asym.residue_discrepancy`](Reports/audit.txt#L255)
+- [`Asym.scaled_discrepancy`](Reports/audit.txt#L250)
+- [`Asym.scaled_dual`](Reports/audit.txt#L215)
+- [`Asym.selection_hits`](Reports/audit.txt#L89)
+- [`Asym.seventh_conditional`](Reports/audit.txt#L22)
+- [`Asym.seventh_unconditional`](Reports/audit.txt#L5)
+- [`Asym.together_local_estimates`](Reports/audit.txt#L276)
+- [`Asym.weighted_reciprocal_power`](Reports/audit.txt#L232)
+- [`BlockDigits.two_digits`](Reports/audit.txt#L294)
+- [`BlockDigits.weighted`](Reports/audit.txt#L291)
+- [`Curve.CoordinateSubspace.mixed_corollary`](Reports/audit.txt#L125)
+- [`Curve.CoordinateSubspace.prescribed`](Reports/audit.txt#L36)
+- [`Curve.CoordinateSubspace.seven_corollary`](Reports/audit.txt#L113)
+- [`Curve.CoordinateSubspace.seven_from_irrational`](Reports/audit.txt#L101)
+- [`Curve.curve_formula`](Reports/audit.txt#L98)
+- [`GraphSieve.FiniteType.count`](Reports/audit.txt#L527)
+- [`GraphSieve.TypedCount.relative`](Reports/audit.txt#L532)
+- [`GraphSieve.Units.sieved`](Reports/audit.txt#L514)
+- [`GraphSieve.fixed_real`](Reports/audit.txt#L497)
+- [`GraphSieve.grid_typed_orders`](Reports/audit.txt#L551)
+- [`GraphSieve.linear_minima`](Reports/audit.txt#L509)
+- [`GraphSieve.phase_minima`](Reports/audit.txt#L504)
+- [`IntegralExtension.Comparison.nonsplit`](Reports/audit.txt#L320)
+- [`IntegralExtension.Comparison.zero_row`](Reports/audit.txt#L323)
+- [`IntegralExtension.Input.complex_dual`](Reports/audit.txt#L327)
+- [`IntegralExtension.Input.joint_dual`](Reports/audit.txt#L331)
+- [`IntegralExtension.Input.seventh_dual`](Reports/audit.txt#L335)
+- [`IntegralExtension.nontorsion`](Reports/audit.txt#L316)
+- [`IntegralExtension.separated`](Reports/audit.txt#L313)
+- [`Kernel.Den.adjacent_rows`](Reports/audit.txt#L56)
+- [`Kernel.joint_errors`](Reports/audit.txt#L49)
+- [`Kernel.rectangle`](Reports/audit.txt#L39)
+- [`PrimeLogs.GeometricInput.joint_dual`](Reports/audit.txt#L43)
+- [`PrimeLogs.GeometricInput.seventh_dual`](Reports/audit.txt#L46)
+- [`PrimeLogs.prime_rank`](Reports/audit.txt#L41)
+- [`Recovery.small_vector`](Reports/audit.txt#L281)
+- [`Recovery.unique_small_correction`](Reports/audit.txt#L286)
+- [`RowInverse.Tails.decision`](Reports/audit.txt#L308)
+- [`RowInverse.Tails.injective`](Reports/audit.txt#L305)
+- [`RowInverse.Tails.support`](Reports/audit.txt#L302)
+- [`Search.Phase.Bisect.dyadic_bits`](Reports/audit.txt#L706)
+- [`Search.Phase.approx_error`](Reports/audit.txt#L686)
+- [`Search.Phase.no_five`](Reports/audit.txt#L689)
+- [`Search.Phase.range_cost`](Reports/audit.txt#L712)
+- [`Search.Phase.through_card`](Reports/audit.txt#L703)
+- [`Search.Phase.through_spec`](Reports/audit.txt#L700)
+- [`Search.Phase.unique`](Reports/audit.txt#L697)
+- [`Search.Queries.clipped_dyadic`](Reports/audit.txt#L788)
+- [`Search.Split.batch_eq`](Reports/audit.txt#L761)
+- [`Search.Split.bounded_list`](Reports/audit.txt#L763)
+- [`Search.Split.cut_input_bound`](Reports/audit.txt#L783)
+- [`Search.Work.total_bound`](Reports/audit.txt#L790)
+- [`Search.answers_complete`](Reports/audit.txt#L734)
+- [`Search.bounded_list`](Reports/audit.txt#L741)
+- [`Search.clearing_short`](Reports/audit.txt#L667)
+- [`Search.denominator_spacing`](Reports/audit.txt#L724)
+- [`Search.denominator_spec`](Reports/audit.txt#L718)
+- [`Search.height_ranges`](Reports/audit.txt#L659)
+- [`Search.horizontal_local`](Reports/audit.txt#L641)
+- [`Search.recovery_ratio`](Reports/audit.txt#L671)
+- [`SingleRow.all_delays_real`](Reports/audit.txt#L480)
+- [`SingleRow.carry_simultaneous`](Reports/audit.txt#L458)
+- [`SingleRow.cost_global_real`](Reports/audit.txt#L417)
+- [`SingleRow.diagonal_local_real`](Reports/audit.txt#L437)
+- [`SingleRow.diagonal_mean_real`](Reports/audit.txt#L420)
+- [`SingleRow.diagonal_tail_real`](Reports/audit.txt#L426)
+- [`SingleRow.fixed_mass`](Reports/audit.txt#L472)
+- [`SingleRow.individual_rows_real`](Reports/audit.txt#L389)
+- [`SingleRow.moving_mean`](Reports/audit.txt#L452)
+- [`SingleRow.single_cost_real`](Reports/audit.txt#L401)
+- [`SingleRow.three_consecutive`](Reports/audit.txt#L413)
+- [`SingleRow.two_carry`](Reports/audit.txt#L379)
+- [`V3.AbelianSubvariety.CompactRankData.basis_and_affine`](Reports/audit.txt#L1731)
+- [`V3.AbelianSubvariety.CompactRankData.eq71`](Reports/audit.txt#L1724)
+- [`V3.AbelianSubvariety.compact_density`](Reports/audit.txt#L1691)
+- [`V3.AbelianSubvariety.compact_fibre`](Reports/audit.txt#L1701)
+- [`V3.AbelianSubvariety.compact_independent_of_lemma72`](Reports/audit.txt#L1719)
+- [`V3.AbelianSubvariety.evaluation_injective_of_dense`](Reports/audit.txt#L1712)
+- [`V3.AbelianSubvariety.poincare_full_rank`](Reports/audit.txt#L1741)
+- [`V3.Binary.Paths.Selection.reach`](Reports/audit.txt#L794)
+- [`V3.Character.joint`](Reports/audit.txt#L907)
+- [`V3.DyadicInjection.cochain_two_torsion_kernel`](Reports/audit.txt#L2040)
+- [`V3.DyadicInjection.directed_dyadic_rational_injective`](Reports/audit.txt#L2057)
+- [`V3.DyadicInjection.dyadic_linearIndependent_of_rat`](Reports/audit.txt#L2069)
+- [`V3.DyadicInjection.fg_dyadic_rational_injective`](Reports/audit.txt#L2048)
+- [`V3.DyadicInjection.fg_mod_two_pow_limit_injective`](Reports/audit.txt#L2034)
+- [`V3.DyadicInjection.fg_two_adic_separated`](Reports/audit.txt#L2031)
+- [`V3.DyadicInjection.odd_nonsplit_of_dyadic_injection`](Reports/audit.txt#L2073)
+- [`V3.DyadicInjection.sat_mod_two_pow_injective`](Reports/audit.txt#L2027)
+- [`V3.EllipticCM.cm_periods_mem_D3`](Reports/audit.txt#L1872)
+- [`V3.EllipticCM.endpoint_11_14_passes_7_7`](Reports/audit.txt#L1864)
+- [`V3.EllipticCM.eq_7_10_F`](Reports/audit.txt#L1853)
+- [`V3.EllipticCM.eq_7_10_G`](Reports/audit.txt#L1858)
+- [`V3.EllipticCM.real_cm_linearIndependent`](Reports/audit.txt#L1880)
+- [`V3.FermatCounting.proposition_7_6`](Reports/audit.txt#L1845)
+- [`V3.FermatDisk.coefficient_bound`](Reports/audit.txt#L841)
+- [`V3.FermatExplicit.beta_add_complement`](Reports/audit.txt#L1809)
+- [`V3.FermatExplicit.counterexample_7_18_11_18`](Reports/audit.txt#L1816)
+- [`V3.FermatExplicit.rotation_char_injective`](Reports/audit.txt#L1800)
+- [`V3.FermatExplicit.rotation_period_ne_zero`](Reports/audit.txt#L1803)
+- [`V3.FermatExplicit.value_half_third_third`](Reports/audit.txt#L1813)
+- [`V3.FermatTwoPrime.X_pow_sub_one_eq_prod`](Reports/audit.txt#L1821)
+- [`V3.FermatTwoPrime.cor75_sequence_exists`](Reports/audit.txt#L1833)
+- [`V3.FermatTwoPrime.disk_series_summable_and_unit`](Reports/audit.txt#L1828)
+- [`V3.FermatTwoPrime.eisenstein_binom_irreducible_rat`](Reports/audit.txt#L1824)
+- [`V3.GammaWeight.Arguments.degree`](Reports/audit.txt#L808)
+- [`V3.IncompleteBeta.level_eq`](Reports/audit.txt#L814)
+- [`V3.IncompleteBetaRank.FullCompactBetaData.full_table_trdeg`](Reports/audit.txt#L1754)
+- [`V3.IncompleteBetaRank.FullCompactBetaData.regularized_trdeg`](Reports/audit.txt#L1782)
+- [`V3.IncompleteBetaRank.FullCompactBetaData.subtable_rank`](Reports/audit.txt#L1767)
+- [`V3.IncompleteBetaRank.beta_retains_of_compact`](Reports/audit.txt#L1794)
+- [`V3.IncompleteBetaRank.card_fermatIndex`](Reports/audit.txt#L1751)
+- [`V3.JointMain.eq_9_1_linear_independent`](Reports/audit.txt#L2018)
+- [`V3.JointMain.joint_union_independent`](Reports/audit.txt#L1937)
+- [`V3.JointMain.theorem_1_1_part1`](Reports/audit.txt#L1951)
+- [`V3.JointMain.theorem_1_1_part2`](Reports/audit.txt#L1970)
+- [`V3.JointMain.theorem_1_1_part3`](Reports/audit.txt#L1987)
+- [`V3.JointMain.theorem_1_1_part4`](Reports/audit.txt#L2000)
+- [`V3.Legendre.Forms.Quarter.F_t`](Reports/audit.txt#L1065)
+- [`V3.Legendre.Forms.Quarter.G_t`](Reports/audit.txt#L1068)
+- [`V3.Legendre.Forms.Quarter.branch_deriv`](Reports/audit.txt#L1260)
+- [`V3.Legendre.Forms.Quarter.branch_exp`](Reports/audit.txt#L1256)
+- [`V3.Legendre.Forms.Quarter.diagonal`](Reports/audit.txt#L1072)
+- [`V3.Legendre.Forms.Quarter.log_five_ninths`](Reports/audit.txt#L1089)
+- [`V3.Legendre.Forms.Quarter.log_third`](Reports/audit.txt#L1081)
+- [`V3.Legendre.Forms.Quarter.log_three_fourths`](Reports/audit.txt#L1085)
+- [`V3.Legendre.Forms.Quarter.quintic_example`](Reports/audit.txt#L1249)
+- [`V3.Legendre.Forms.Quarter.quintic_tangent_exclusion`](Reports/audit.txt#L1244)
+- [`V3.Legendre.Forms.Quarter.third_tangent`](Reports/audit.txt#L1060)
+- [`V3.Legendre.Forms.complete_third`](Reports/audit.txt#L850)
+- [`V3.Legendre.Forms.symmetry`](Reports/audit.txt#L844)
+- [`V3.Legendre.LogBridge.Checks.rows`](Reports/audit.txt#L1600)
+- [`V3.Legendre.LogBridge.RowTests.free`](Reports/audit.txt#L1597)
+- [`V3.Legendre.LogBridge.Tower.complement`](Reports/audit.txt#L1048)
+- [`V3.Legendre.LogBridge.Tower.extendByValues`](Reports/audit.txt#L1593)
+- [`V3.Legendre.LogBridge.d1_eq`](Reports/audit.txt#L1606)
+- [`V3.Legendre.LogBridge.double_retains_of_section5`](Reports/audit.txt#L1889)
+- [`V3.Legendre.LogBridge.formal_independent`](Reports/audit.txt#L1054)
+- [`V3.Legendre.LogBridge.full`](Reports/audit.txt#L1035)
+- [`V3.Legendre.LogBridge.fullD4`](Reports/audit.txt#L1638)
+- [`V3.Legendre.LogBridge.fullD4_constructed`](Reports/audit.txt#L1912)
+- [`V3.Legendre.LogBridge.gamma_retains`](Reports/audit.txt#L1610)
+- [`V3.Legendre.LogBridge.lerch_retains_of_section4`](Reports/audit.txt#L1885)
+- [`V3.Legendre.LogBridge.logs_eq`](Reports/audit.txt#L1589)
+- [`V3.Legendre.LogBridge.prior_le_radical_kernel`](Reports/audit.txt#L1266)
+- [`V3.Legendre.LogBridge.quarterPole_mark_mem`](Reports/audit.txt#L1269)
+- [`V3.Legendre.LogBridge.quarterPole_quintic_not_mem`](Reports/audit.txt#L1273)
+- [`V3.Legendre.LogBridge.quinticD4`](Reports/audit.txt#L1654)
+- [`V3.Legendre.LogBridge.quinticD4_constructed`](Reports/audit.txt#L1930)
+- [`V3.Legendre.LogBridge.quintic_difference_transcendental`](Reports/audit.txt#L1301)
+- [`V3.Legendre.LogBridge.quintic_log_transcendental`](Reports/audit.txt#L1297)
+- [`V3.Legendre.LogBridge.quintic_pole_rank`](Reports/audit.txt#L1286)
+- [`V3.Legendre.LogBridge.raw_three`](Reports/audit.txt#L1615)
+- [`V3.Legendre.LogBridge.read_quarterPole_integral`](Reports/audit.txt#L1280)
+- [`V3.Legendre.LogBridge.read_quarterPole_quintic`](Reports/audit.txt#L1276)
+- [`V3.Legendre.LogBridge.selected`](Reports/audit.txt#L1023)
+- [`V3.Legendre.LogBridge.selectedD4`](Reports/audit.txt#L1623)
+- [`V3.Legendre.LogBridge.selectedD4_constructed`](Reports/audit.txt#L1895)
+- [`V3.Legendre.LogBridge.towerD4`](Reports/audit.txt#L1620)
+- [`V3.Legendre.LogBridge.towerD4_from_sections`](Reports/audit.txt#L1892)
+- [`V3.Legendre.Overlap.ordinary_degree`](Reports/audit.txt#L1420)
+- [`V3.Legendre.Overlap.quarter_example`](Reports/audit.txt#L1433)
+- [`V3.Legendre.Overlap.quarter_ordinary`](Reports/audit.txt#L1428)
+- [`V3.Legendre.Overlap.quarter_parameter`](Reports/audit.txt#L1423)
+- [`V3.Legendre.Overlap.reading_degree`](Reports/audit.txt#L1417)
+- [`V3.Legendre.Overlap.transcendental_fst`](Reports/audit.txt#L1414)
+- [`V3.Legendre.Quintic.exists_swap`](Reports/audit.txt#L1232)
+- [`V3.Legendre.Quintic.full_symmetric`](Reports/audit.txt#L1237)
+- [`V3.Legendre.Quintic.gal_not_solvable`](Reports/audit.txt#L1239)
+- [`V3.Legendre.Quintic.irreducible`](Reports/audit.txt#L1230)
+- [`V3.Legendre.Quintic.not_radical`](Reports/audit.txt#L1241)
+- [`V3.Legendre.QuinticDyadic.double_endpoint`](Reports/audit.txt#L1200)
+- [`V3.Legendre.QuinticDyadic.double_pole`](Reports/audit.txt#L1197)
+- [`V3.Legendre.QuinticDyadic.endpoint_order`](Reports/audit.txt#L1203)
+- [`V3.Legendre.QuinticDyadic.marked_eq_pole`](Reports/audit.txt#L1193)
+- [`V3.Legendre.QuinticDyadic.marked_infinite`](Reports/audit.txt#L1189)
+- [`V3.Legendre.QuinticDyadic.marked_order`](Reports/audit.txt#L1209)
+- [`V3.Legendre.QuinticDyadic.pair_rank`](Reports/audit.txt#L1219)
+- [`V3.Legendre.QuinticDyadic.pair_span`](Reports/audit.txt#L1212)
+- [`V3.Legendre.QuinticDyadic.pole_order`](Reports/audit.txt#L1206)
+- [`V3.Legendre.QuinticDyadic.quintic_infinite`](Reports/audit.txt#L1182)
+- [`V3.Legendre.QuinticDyadic.real_infinite`](Reports/audit.txt#L1186)
+- [`V3.Legendre.QuinticDyadic.third_j_nonintegral`](Reports/audit.txt#L1224)
+- [`V3.Legendre.QuinticDyadic.third_nonCM`](Reports/audit.txt#L1226)
+- [`V3.Legendre.Third.Dependent.Complement.full`](Reports/audit.txt#L993)
+- [`V3.Legendre.Third.Dependent.Complement.rank`](Reports/audit.txt#L980)
+- [`V3.Legendre.Third.Dependent.Differential.arbitrary`](Reports/audit.txt#L1381)
+- [`V3.Legendre.Third.Dependent.Differential.decomposition`](Reports/audit.txt#L1348)
+- [`V3.Legendre.Third.Dependent.Differential.early_kernel`](Reports/audit.txt#L1006)
+- [`V3.Legendre.Third.Dependent.Differential.geometric_adjoined`](Reports/audit.txt#L963)
+- [`V3.Legendre.Third.Dependent.Differential.kernel_degree`](Reports/audit.txt#L1333)
+- [`V3.Legendre.Third.Dependent.Differential.ordinary_formula`](Reports/audit.txt#L1491)
+- [`V3.Legendre.Third.Dependent.Differential.relative_kernel`](Reports/audit.txt#L1364)
+- [`V3.Legendre.Third.Dependent.Differential.residual_exchange`](Reports/audit.txt#L1511)
+- [`V3.Legendre.Third.Dependent.Kernel.exchange`](Reports/audit.txt#L1533)
+- [`V3.Legendre.Third.Dependent.Principal.Closed.exact_twice`](Reports/audit.txt#L943)
+- [`V3.Legendre.Third.Dependent.Principal.Closed.symmetric`](Reports/audit.txt#L955)
+- [`V3.Legendre.Third.Dependent.Principal.differential`](Reports/audit.txt#L938)
+- [`V3.Legendre.Third.Dependent.Shear.algebraic_kernel`](Reports/audit.txt#L1140)
+- [`V3.Legendre.Third.Dependent.Shear.change_class`](Reports/audit.txt#L1117)
+- [`V3.Legendre.Third.Dependent.Shear.change_reading`](Reports/audit.txt#L1108)
+- [`V3.Legendre.Third.Dependent.Shear.class_kernel`](Reports/audit.txt#L1127)
+- [`V3.Legendre.Third.Dependent.Shear.equivalence`](Reports/audit.txt#L1151)
+- [`V3.Legendre.Third.Dependent.Shear.normalized`](Reports/audit.txt#L1100)
+- [`V3.Legendre.Third.Dependent.Shear.rank_eq`](Reports/audit.txt#L1170)
+- [`V3.Legendre.Third.Dependent.Shear.transport_row`](Reports/audit.txt#L1160)
+- [`V3.Legendre.Third.Dependent.Tests.compare`](Reports/audit.txt#L1408)
+- [`V3.Legendre.Third.Dependent.canonicalDifferential`](Reports/audit.txt#L1673)
+- [`V3.Legendre.Third.Dependent.clearing_exists`](Reports/audit.txt#L934)
+- [`V3.Legendre.Third.Dependent.constructedPrincipal`](Reports/audit.txt#L1661)
+- [`V3.Legendre.Third.Dependent.constructedPrincipal_closed`](Reports/audit.txt#L1666)
+- [`V3.Legendre.Third.Dependent.exact_twice_constructed`](Reports/audit.txt#L1676)
+- [`V3.Legendre.Third.Dependent.preserve`](Reports/audit.txt#L1400)
+- [`V3.Legendre.Third.Dependent.symmetric_constructed`](Reports/audit.txt#L1686)
+- [`V3.Legendre.Third.chosen_independent`](Reports/audit.txt#L863)
+- [`V3.Legendre.Third.relative_field`](Reports/audit.txt#L856)
+- [`V3.Legendre.Third.relative_rank`](Reports/audit.txt#L868)
+- [`V3.Legendre.Third.square_increment`](Reports/audit.txt#L876)
+- [`V3.Legendre.arbitrary_bound`](Reports/audit.txt#L899)
+- [`V3.Legendre.explicit_three_kinds`](Reports/audit.txt#L886)
+- [`V3.Lerch.Canonical.finite_degree`](Reports/audit.txt#L911)
+- [`V3.Lerch.Canonical.finite_joint`](Reports/audit.txt#L920)
+- [`V3.Lerch.Primitive.actualRanks`](Reports/audit.txt#L1451)
+- [`V3.Lerch.Primitive.actual_local`](Reports/audit.txt#L1441)
+- [`V3.Lerch.Primitive.full_list`](Reports/audit.txt#L930)
+- [`V3.Lerch.Rotation.Action.rank`](Reports/audit.txt#L1445)
+- [`V3.LogProduct.readings_degree`](Reports/audit.txt#L1093)
+- [`V3.LogProduct.readings_linear`](Reports/audit.txt#L1096)
+- [`V3.OrdinaryMix.Examples.double_eq`](Reports/audit.txt#L1455)
+- [`V3.OrdinaryMix.Examples.four_initial`](Reports/audit.txt#L1459)
+- [`V3.OrdinaryMix.Examples.four_mem`](Reports/audit.txt#L1457)
+- [`V3.OrdinaryMix.Examples.four_selected`](Reports/audit.txt#L1468)
+- [`V3.OrdinaryMix.Examples.mixed`](Reports/audit.txt#L1479)
+- [`V3.OrdinaryMix.WindowValues.Seven.selected`](Reports/audit.txt#L820)
+- [`V3.OrdinaryMix.computed_rows`](Reports/audit.txt#L1327)
+- [`V3.OrdinaryMix.free_product`](Reports/audit.txt#L1311)
+- [`V3.OrdinaryMix.simultaneous`](Reports/audit.txt#L1316)
+- [`V3.Symplectic.Planes.joint`](Reports/audit.txt#L830)
+- [`V3.TateObstruction.descending_lifts_span`](Reports/audit.txt#L2100)
+- [`V3.TateObstruction.eigen_support_le`](Reports/audit.txt#L2086)
+- [`V3.TateObstruction.ker_baseChange_eq_span_of_injective`](Reports/audit.txt#L2077)
+- [`V3.TateObstruction.lift_iff_obstruction_zero`](Reports/audit.txt#L2094)
+- [`V3.TateObstruction.reducedRowOfObstructions`](Reports/audit.txt#L2114)
+- [`V3.TateObstruction.span_of_dyadic_towers`](Reports/audit.txt#L2125)
+- [`V3.TateObstruction.span_of_obstructions`](Reports/audit.txt#L2109)
+- [`V3.TateObstruction.tateComparisonOfDyadicTowers`](Reports/audit.txt#L2121)
+- [`V3.TateObstruction.tateComparisonOfObstructions`](Reports/audit.txt#L2105)
+- [`V3.TateObstruction.trunc_lift_unique`](Reports/audit.txt#L2090)
+- [`V3.TensorRow.move_nilpotent`](Reports/audit.txt#L803)
